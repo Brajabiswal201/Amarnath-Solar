@@ -3,528 +3,206 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#071b17" />
-  <meta name="description" content="Amarnath Solar provides rooftop solar consultation, installation and PM Surya Ghar support across Odisha." />
-  <title>Amarnath Solar | Premium Rooftop Solar Solutions in Odisha</title>
+  <meta name="theme-color" content="#10243a" />
+  <title>Amarnath Solar | Employee Management</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
-
-    :root {
-      --ink: #10231f;
-      --muted: #64756f;
-      --green: #0b3d30;
-      --green-2: #14634b;
-      --mint: #b8f3d4;
-      --gold: #f4b942;
-      --gold-2: #ffd477;
-      --paper: #f3f7f4;
-      --glass: rgba(255,255,255,.72);
-      --glass-strong: rgba(255,255,255,.88);
-      --line: rgba(20, 65, 51, .12);
-      --shadow: 0 20px 60px rgba(11, 45, 34, .10);
-      --radius: 22px;
-      --max: 1200px;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-    body {
-      font-family: "DM Sans", system-ui, sans-serif;
-      color: var(--ink);
-      line-height: 1.65;
-      background:
-        radial-gradient(circle at 8% 8%, rgba(184,243,212,.42), transparent 28rem),
-        radial-gradient(circle at 92% 18%, rgba(244,185,66,.18), transparent 25rem),
-        linear-gradient(180deg, #f8fbf8 0%, #edf4ef 55%, #f8faf8 100%);
-      overflow-x: hidden;
-    }
-    a { color: inherit; }
-    button, input, select { font: inherit; }
-    button, a { -webkit-tap-highlight-color: transparent; }
-    .wrap { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
-    .announcement {
-      padding: 9px 16px; text-align: center; color: #34250a;
-      background: linear-gradient(90deg, #f5c85f, #ffe3a0, #f5c85f);
-      font-size: .82rem; font-weight: 800; letter-spacing: .01em;
-    }
-    .site-header {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(248,251,248,.76);
-      border-bottom: 1px solid rgba(255,255,255,.75);
-      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-    }
-    .nav {
-      min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px;
-    }
-    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; color: var(--green); font: 800 1.2rem Manrope,sans-serif; white-space: nowrap; }
-    .brand-mark {
-      width: 42px; height: 42px; display: grid; place-items: center; border-radius: 14px;
-      color: #13271f; background: linear-gradient(145deg, #ffe29a, #f1b83f);
-      box-shadow: 0 8px 22px rgba(244,185,66,.28);
-    }
-    .brand-mark svg { width: 27px; height: 27px; }
-    .nav-links { display: flex; align-items: center; gap: clamp(14px,2vw,27px); }
-    .nav-links a, .mobile-nav a { text-decoration: none; font-size: .91rem; font-weight: 700; color: #334b43; transition: color .2s; }
-    .nav-links a:hover, .mobile-nav a:hover { color: #0b8b60; }
-    .btn {
-      display: inline-flex; justify-content: center; align-items: center; gap: 9px;
-      min-height: 47px; padding: 12px 20px; border: 1px solid transparent; border-radius: 13px;
-      background: linear-gradient(135deg, #0b4937, #147052); color: #fff !important;
-      text-decoration: none; font-weight: 800; font-size: .93rem; cursor: pointer;
-      box-shadow: 0 10px 24px rgba(11,73,55,.18); transition: transform .2s, box-shadow .2s, filter .2s;
-    }
-    .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(11,73,55,.24); filter: brightness(1.05); }
-    .btn-gold { color: #2b210d !important; background: linear-gradient(135deg, #ffdc89, #f2b83d); box-shadow: 0 10px 25px rgba(242,184,61,.22); }
-    .btn-ghost { background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.55); color: #fff !important; box-shadow: none; }
-    .menu-toggle {
-      display: none; width: 44px; height: 44px; border: 1px solid var(--line);
-      border-radius: 13px; background: rgba(255,255,255,.7); color: var(--green); font-size: 1.35rem; cursor: pointer;
-    }
-    .mobile-nav { display: none; padding: 8px 20px 20px; border-top: 1px solid var(--line); }
-    .mobile-nav.open { display: grid; gap: 14px; }
-    .mobile-nav a { padding: 5px 0; }
-
-    .hero {
-      position: relative; isolation: isolate; overflow: hidden; color: #fff;
-      padding: clamp(64px,8vw,108px) 0 86px;
-      background:
-        radial-gradient(circle at 82% 20%, rgba(244,185,66,.22), transparent 23rem),
-        radial-gradient(circle at 12% 100%, rgba(61,173,125,.22), transparent 26rem),
-        linear-gradient(130deg, #061f19 0%, #0b4937 55%, #12634a 100%);
-    }
-    .hero::before, .hero::after { content:""; position:absolute; z-index:-1; border:1px solid rgba(255,255,255,.10); border-radius:50%; }
-    .hero::before { width:540px; height:540px; right:-170px; top:-260px; box-shadow:0 0 0 45px rgba(255,255,255,.025),0 0 0 95px rgba(255,255,255,.02); }
-    .hero::after { width:260px; height:260px; left:-140px; bottom:-160px; }
-    .hero-grid { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(280px,.75fr); gap: clamp(32px,6vw,76px); align-items: center; }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px; margin-bottom: 20px;
-      border: 1px solid rgba(255,255,255,.22); border-radius: 999px;
-      background: rgba(255,255,255,.10); color: #ffe2a0; font-size: .8rem; font-weight: 800;
-      backdrop-filter: blur(10px);
-    }
-    h1,h2,h3 { font-family: Manrope, "DM Sans", sans-serif; letter-spacing: -.035em; }
-    .hero h1 { max-width: 760px; font-size: clamp(2.45rem,5.1vw,4.5rem); line-height: 1.08; margin-bottom: 20px; }
-    .hero h1 em { color: #ffd477; font-style: normal; }
-    .hero-copy { max-width: 700px; color: rgba(238,249,242,.83); font-size: clamp(1rem,1.4vw,1.12rem); margin-bottom: 28px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; }
-    .hero-panel {
-      padding: 28px; border: 1px solid rgba(255,255,255,.23); border-radius: 26px;
-      background: linear-gradient(145deg, rgba(255,255,255,.17), rgba(255,255,255,.07));
-      box-shadow: 0 24px 70px rgba(0,0,0,.20); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
-    }
-    .panel-kicker { color: #ffdf99; font-size: .78rem; text-transform: uppercase; letter-spacing: .12em; font-weight: 800; }
-    .hero-stat { padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,.15); }
-    .hero-stat:last-child { border-bottom: 0; padding-bottom: 0; }
-    .hero-stat strong { display: block; color: #ffdb8c; font: 800 clamp(1.5rem,3vw,2rem) Manrope,sans-serif; }
-    .hero-stat span { color: rgba(255,255,255,.78); font-size: .9rem; }
-
-    .section { padding: clamp(58px,7vw,88px) 0; }
-    .section.compact { padding-top: 12px; }
-    .section-heading { max-width: 720px; margin: 0 auto 38px; text-align: center; }
-    .section-tag { display: inline-block; margin-bottom: 10px; color: #14805a; font-size: .76rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
-    .section-heading h2 { color: var(--green); font-size: clamp(1.85rem,3.5vw,2.65rem); line-height: 1.18; margin-bottom: 12px; }
-    .section-heading p { color: var(--muted); font-size: 1rem; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 22px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 18px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
-    .glass-card {
-      position: relative; padding: 26px; border: 1px solid rgba(255,255,255,.88); border-radius: var(--radius);
-      background: linear-gradient(145deg, rgba(255,255,255,.88), rgba(255,255,255,.62));
-      box-shadow: var(--shadow); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      transition: transform .25s, box-shadow .25s;
-    }
-    .glass-card:hover { transform: translateY(-5px); box-shadow: 0 25px 65px rgba(11,45,34,.14); }
-    .glass-card.featured { border: 1.5px solid rgba(244,185,66,.85); background: linear-gradient(145deg,rgba(255,251,239,.95),rgba(255,255,255,.72)); }
-    .ribbon { position:absolute; top:-12px; right:18px; padding:5px 12px; border-radius:999px; background:linear-gradient(135deg,#ffdc89,#f2b83d); color:#38290a; font-size:.72rem; font-weight:900; }
-    .card-icon { display:grid; place-items:center; width:48px; height:48px; margin-bottom:18px; border-radius:15px; background:#e4f5eb; color:#0d6949; font-size:1.35rem; }
-    .glass-card h3 { color: var(--green); font-size:1.17rem; margin-bottom:8px; }
-    .subsidy-amount { color:var(--green); font:800 clamp(1.8rem,3vw,2.25rem) Manrope,sans-serif; margin:8px 0 12px; }
-    .card-copy { color:var(--muted); font-size:.92rem; }
-    .pkg-price { color:var(--green); font:800 1.55rem Manrope,sans-serif; margin:12px 0 3px; }
-    .pkg-price small { font:600 .75rem "DM Sans",sans-serif; color:var(--muted); }
-    .pkg-sub { color:#13835b; font-size:.8rem; font-weight:800; margin-bottom:14px; }
-    .pkg-list { list-style:none; margin:15px 0 22px; color:#52665e; font-size:.88rem; }
-    .pkg-list li { padding:8px 0; border-bottom:1px solid rgba(20,65,51,.08); }
-    .pkg-list li:last-child { border:0; }
-    .card .btn { width:100%; }
-
-    .calculator-shell {
-      padding: clamp(20px,4vw,38px); border:1px solid rgba(255,255,255,.9); border-radius:28px;
-      background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(255,255,255,.58));
-      box-shadow:var(--shadow); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
-    }
-    .calc-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:30px; align-items:center; }
-    .toggle-group { display:inline-flex; padding:4px; margin-bottom:24px; border-radius:12px; background:#e8f0eb; }
-    .toggle-btn { border:0; padding:9px 17px; border-radius:9px; background:transparent; color:#62756c; font-weight:800; cursor:pointer; }
-    .toggle-btn.active { background:var(--green); color:#fff; box-shadow:0 5px 14px rgba(11,61,48,.2); }
-    .bill-label { display:block; margin-bottom:10px; color:#304b40; font-weight:800; }
-    .bill-label span { color:#0b7953; font-size:1.22rem; }
-    input[type=range] { width:100%; accent-color:#0b7953; cursor:pointer; }
-    .range-ends { display:flex; justify-content:space-between; color:#819087; font-size:.75rem; }
-    .preset-group { display:flex; flex-wrap:wrap; gap:9px; margin-top:22px; }
-    .preset-btn { padding:9px 13px; border:1px solid var(--line); border-radius:10px; background:rgba(255,255,255,.8); color:#385248; font-weight:800; cursor:pointer; }
-    .preset-btn.active { background:#f8d987; border-color:#efbd4c; color:#38290a; }
-    .calc-results { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
-    .res-item { min-width:0; padding:16px; border:1px solid rgba(20,65,51,.08); border-radius:15px; background:rgba(244,249,245,.9); }
-    .res-item small { display:block; color:#73847b; font-size:.77rem; margin-bottom:5px; }
-    .res-item strong { color:var(--green); font:800 clamp(1rem,2vw,1.35rem) Manrope,sans-serif; overflow-wrap:anywhere; }
-    .res-item.highlight { background:linear-gradient(135deg,#e5f7eb,#f5fbf5); }
-    .res-item.highlight strong { color:#0b8b5b; }
-    .res-item.full { grid-column:1/-1; }
-    .calc-cta { width:100%; margin-top:15px; }
-
-    .form-card h2 { color:var(--green); font-size:1.45rem; margin-bottom:5px; }
-    .form-intro { color:var(--muted); font-size:.9rem; margin-bottom:22px; }
-    .form-group { margin-bottom:15px; }
-    .form-group label { display:block; margin-bottom:6px; color:#365247; font-size:.86rem; font-weight:800; }
-    .form-group input, .form-group select {
-      width:100%; min-height:47px; padding:11px 13px; border:1px solid rgba(20,65,51,.16);
-      border-radius:11px; background:rgba(255,255,255,.82); color:var(--ink); outline:none;
-      transition:border .2s,box-shadow .2s;
-    }
-    .form-group input:focus, .form-group select:focus { border-color:#16845d; box-shadow:0 0 0 3px rgba(22,132,93,.12); }
-    .form-card form > .btn { width:100%; }
-    .lead-header { display:flex; justify-content:space-between; align-items:center; gap:12px; margin:24px 0 12px; }
-    .lead-header h4 { color:var(--green); font-size:.95rem; }
-    .text-button { border:0; background:transparent; color:#b42318; font-size:.8rem; font-weight:800; cursor:pointer; }
-    .lead-item { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px; margin-bottom:9px; border:1px solid var(--line); border-radius:12px; background:rgba(245,249,246,.9); font-size:.85rem; }
-    .lead-item strong { color:var(--green); }
-    .lead-item span { color:var(--muted); overflow-wrap:anywhere; }
-    .lead-del { flex:0 0 auto; padding:6px 10px; border:0; border-radius:8px; background:#fee8e6; color:#b42318; font-size:.75rem; font-weight:800; cursor:pointer; }
-    .confirm-box { display:none; margin-top:16px; padding:17px; border:1px solid #80d8aa; border-radius:13px; background:rgba(230,250,238,.92); color:#12623e; font-size:.9rem; }
-    footer { padding:40px 20px; text-align:center; color:rgba(255,255,255,.76); background:linear-gradient(130deg,#061f19,#0b4937); font-size:.88rem; }
-    footer strong { display:block; color:#fff; font:800 1.25rem Manrope,sans-serif; margin-bottom:5px; }
-    footer a { color:#ffdc89; }
-    .fine-print { display:block; margin-top:12px; color:rgba(255,255,255,.55); font-size:.75rem; }
-
-    @media (max-width: 1020px) {
-      .grid-4 { grid-template-columns:repeat(2,minmax(0,1fr)); }
-      .nav-links { gap:14px; }
-      .nav-links a { font-size:.84rem; }
-      .nav-links .btn { padding:10px 13px; }
-    }
-    @media (max-width: 780px) {
-      .wrap { width:min(100% - 32px,var(--max)); }
-      .nav { min-height:68px; }
-      .nav-links { display:none; }
-      .menu-toggle { display:block; }
-      .hero { padding:58px 0 64px; }
-      .hero-grid, .calc-grid, .grid-2 { grid-template-columns:1fr; }
-      .hero-grid { gap:30px; }
-      .hero-panel { max-width:560px; }
-      .grid-3 { grid-template-columns:1fr; gap:17px; }
-      .section-heading { margin-bottom:28px; }
-      .glass-card { padding:23px; }
-      .calc-grid { gap:24px; }
-    }
-    @media (max-width: 520px) {
-      .announcement { font-size:.72rem; line-height:1.45; }
-      .brand { font-size:1.05rem; }
-      .brand-mark { width:38px; height:38px; border-radius:12px; }
-      .hero h1 { font-size:2.35rem; }
-      .hero-copy { font-size:.96rem; }
-      .hero-actions { display:grid; grid-template-columns:1fr; }
-      .hero-actions .btn { width:100%; }
-      .hero-panel { padding:21px; border-radius:20px; }
-      .hero-stat { padding:14px 0; }
-      .section { padding:54px 0; }
-      .grid-4 { grid-template-columns:1fr; }
-      .calc-results { gap:9px; }
-      .res-item { padding:13px 11px; }
-      .res-item small { font-size:.7rem; }
-      .res-item strong { font-size:1rem; }
-      .calculator-shell { padding:17px; border-radius:20px; }
-      .preset-btn { flex:1 1 26%; }
-      .lead-item { align-items:flex-start; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *,*::before,*::after { scroll-behavior:auto !important; transition:none !important; animation:none !important; }
-    }
+    :root{--navy:#10243a;--blue:#1769aa;--bg:#f3f6fa;--text:#172536;--muted:#64748b;--line:#e2e8f0;--white:#fff;--green:#15803d;--red:#b91c1c}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--text)}
+    header{background:var(--navy);color:white;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5}
+    .brand{font-weight:800;font-size:18px;letter-spacing:.3px}.sub{font-size:12px;color:#cbd5e1;margin-top:4px}
+    .menu-wrap{position:relative}.menu-btn{border:0;background:#ffffff18;color:white;font-size:25px;border-radius:9px;width:42px;height:42px;cursor:pointer}
+    .menu{display:none;position:absolute;right:0;top:49px;background:white;color:var(--text);width:220px;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px #0f172a22;overflow:hidden}
+    .menu.open{display:block}.menu button{width:100%;text-align:left;border:0;background:white;padding:14px 16px;font-size:14px;cursor:pointer}.menu button:hover{background:#f1f5f9}
+    main{max-width:1100px;margin:24px auto;padding:0 16px 40px}.page-title{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+    h1{font-size:25px;margin:0 0 5px}.muted{color:var(--muted);font-size:13px}
+    .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:20px}
+    .stat,.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 2px 8px #0f172a08}
+    .stat strong{display:block;font-size:28px;margin-top:8px}.stat span{font-size:13px;color:var(--muted)}
+    .panel{margin-bottom:18px}.panel h2{font-size:18px;margin:0 0 16px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
+    input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;font-size:14px;background:white;color:var(--text)}
+    textarea{min-height:82px;resize:vertical}.field{margin-bottom:14px}
+    button.primary,.btn{border:0;background:var(--blue);color:white;padding:11px 16px;border-radius:9px;font-weight:700;cursor:pointer}
+    button.secondary{background:#eaf1f8;color:#164e7a;border:1px solid #cbd5e1;padding:10px 14px;border-radius:9px;cursor:pointer;font-weight:700}
+    button.danger{background:#fee2e2;color:var(--red);border:1px solid #fecaca;padding:8px 10px;border-radius:8px;cursor:pointer}
+    .actions{display:flex;gap:9px;flex-wrap:wrap}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.toolbar input{max-width:360px}
+    .table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px}th,td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#f8fafc;color:#475569}
+    .hidden{display:none!important}.notice{padding:12px 14px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:10px;font-size:13px;line-height:1.5;margin-bottom:18px}
+    .empty{text-align:center;color:var(--muted);padding:28px}.status{font-size:12px;color:var(--green);font-weight:700}
+    @media(max-width:650px){.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}h1{font-size:22px}.stat:last-child{grid-column:1/-1}}
   </style>
 </head>
 <body>
-  <div class="announcement">☀️ PM Surya Ghar Yojana · Residential subsidy up to ₹78,000* · Odisha</div>
-
-  <header class="site-header">
-    <div class="wrap nav">
-      <a href="#" class="brand" aria-label="Amarnath Solar home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="7" fill="currentColor"/><path d="M18 2.5v5M18 28.5v5M2.5 18h5M28.5 18h5M7 7l3.6 3.6M25.4 25.4L29 29M29 7l-3.6 3.6M10.6 25.4L7 29" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
-        </span>
-        Amarnath Solar
-      </a>
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="#subsidy">Subsidy</a><a href="#packages">Packages</a><a href="#calculator">Calculator</a><a href="#partners">Partners</a>
-        <a href="#survey" class="btn">Free Site Survey ↗</a>
-      </nav>
-      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">☰</button>
-    </div>
-    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
-      <a href="#subsidy">PM Surya Ghar Subsidy</a><a href="#packages">Solar Packages</a><a href="#calculator">Savings Calculator</a><a href="#partners">Referral Partner Portal</a><a href="#survey" class="btn">Book Free Survey ↗</a>
+<header>
+  <div>
+    <div class="brand">AMARNATH SOLAR</div>
+    <div class="sub">Employee Management Portal</div>
+  </div>
+  <div class="menu-wrap">
+    <button class="menu-btn" id="menuButton" aria-label="Open menu" aria-expanded="false">⋮</button>
+    <nav class="menu" id="menu">
+      <button data-page="dashboard">⌂ &nbsp; Dashboard</button>
+      <button data-page="employees">▤ &nbsp; All Employees Data</button>
+      <button data-page="settings">⚙ &nbsp; Settings</button>
     </nav>
-  </header>
+  </div>
+</header>
 
-  <main>
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <span class="eyebrow">✦ Rooftop Solar Solutions · Odisha</span>
-          <h1>Power your home with the <em>sunshine.</em></h1>
-          <p class="hero-copy">End-to-end rooftop solar support — from site survey and system planning to installation coordination and net-metering assistance across Odisha DISCOM areas.</p>
-          <div class="hero-actions">
-            <a href="#survey" class="btn btn-gold">Book a Free Site Survey <span>→</span></a>
-            <a href="#calculator" class="btn btn-ghost">Estimate Your Savings</a>
-          </div>
+<main>
+  <div class="page-title">
+    <div><h1 id="pageHeading">Dashboard</h1><div class="muted" id="pageSub">Add and manage employee details.</div></div>
+    <span class="status">● Ready</span>
+  </div>
+
+  <div class="notice">
+    <strong>Demo storage:</strong> This first version saves records in this browser on this device using local storage.
+    It is not yet connected to Cloudflare D1, so records will not automatically appear on other phones or computers.
+    Connect a protected Worker + D1 backend before using it as the company's shared database.
+  </div>
+
+  <section id="dashboardPage">
+    <div class="stats">
+      <div class="stat"><span>Total Employees</span><strong id="totalCount">0</strong></div>
+      <div class="stat"><span>Added This Month</span><strong id="monthCount">0</strong></div>
+      <div class="stat"><span>Electricity Divisions</span><strong id="divisionCount">0</strong></div>
+    </div>
+    <section class="panel">
+      <h2>Add Employee Details</h2>
+      <form id="employeeForm">
+        <div class="grid">
+          <div class="field"><label for="name">Employee Name *</label><input id="name" name="name" required maxlength="100" placeholder="Enter full name"></div>
+          <div class="field"><label for="mobile">Mobile Number</label><input id="mobile" name="mobile" inputmode="numeric" maxlength="15" placeholder="Enter mobile number"></div>
+          <div class="field"><label for="village">Village *</label><input id="village" name="village" required maxlength="120" placeholder="Enter village"></div>
+          <div class="field"><label for="block">Block *</label><input id="block" name="block" required maxlength="120" placeholder="Enter block"></div>
+          <div class="field"><label for="division">Electricity Division *</label><input id="division" name="division" required maxlength="120" placeholder="e.g. TPNODL"></div>
+          <div class="field"><label for="employeeId">Employee ID (optional)</label><input id="employeeId" name="employeeId" maxlength="50" placeholder="Enter employee ID"></div>
         </div>
-        <aside class="hero-panel" aria-label="Solar highlights">
-          <div class="panel-kicker">Why go solar?</div>
-          <div class="hero-stat"><strong>Up to ₹78,000*</strong><span>Eligible residential central subsidy</span></div>
-          <div class="hero-stat"><strong>25 Years</strong><span>Typical performance warranty offered by many panel manufacturers; check product terms</span></div>
-          <div class="hero-stat"><strong>End-to-end</strong><span>Survey, installation guidance and documentation support</span></div>
-        </aside>
+        <div class="field"><label for="address">Full Address / Other Details</label><textarea id="address" name="address" maxlength="1000" placeholder="House number, post office, PIN code, notes..."></textarea></div>
+        <div class="actions"><button class="primary" type="submit">Save Employee</button><button class="secondary" type="reset">Clear Form</button></div>
+      </form>
+    </section>
+  </section>
+
+  <section id="employeesPage" class="hidden">
+    <section class="panel">
+      <h2>All Employees Data</h2>
+      <div class="toolbar">
+        <input id="searchInput" type="search" placeholder="Search name, village, block, mobile...">
+        <button class="secondary" id="exportButton">Export CSV</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Employee ID</th><th>Name</th><th>Mobile</th><th>Village</th><th>Block</th><th>Division</th><th>Full Address / Details</th><th>Added</th><th>Actions</th></tr></thead>
+          <tbody id="employeeRows"></tbody>
+        </table>
+        <div class="empty hidden" id="emptyState">No employee records found.</div>
       </div>
     </section>
+  </section>
 
-    <section id="subsidy" class="section">
-      <div class="wrap">
-        <div class="section-heading"><span class="section-tag">Government support</span><h2>PM Surya Ghar Subsidy</h2><p>Indicative central financial assistance for eligible residential rooftop solar systems. Final eligibility and amount are subject to current scheme rules and portal approval.</p></div>
-        <div class="grid-3">
-          <article class="glass-card"><div class="card-icon">☀</div><h3>1 kW System</h3><div class="subsidy-amount">₹30,000</div><p class="card-copy">Indicative subsidy for the first 1 kW of eligible residential capacity.</p></article>
-          <article class="glass-card"><div class="card-icon">⌂</div><h3>2 kW System</h3><div class="subsidy-amount">₹60,000</div><p class="card-copy">Indicative cumulative subsidy for eligible residential systems of 2 kW.</p></article>
-          <article class="glass-card featured"><span class="ribbon">Maximum standard CFA</span><div class="card-icon">✦</div><h3>3 kW and above</h3><div class="subsidy-amount">₹78,000</div><p class="card-copy">Standard central subsidy cap for eligible residential installations in general states.</p></article>
-        </div>
+  <section id="settingsPage" class="hidden">
+    <section class="panel">
+      <h2>Settings</h2>
+      <p class="muted">Manage this browser's demo data and basic display settings.</p>
+      <div class="field"><label for="companyName">Company Name</label><input id="companyName" value="AMARNATH SOLAR"></div>
+      <div class="actions">
+        <button class="primary" id="saveSettings">Save Settings</button>
+        <button class="secondary" id="downloadBackup">Download JSON Backup</button>
+        <button class="danger" id="clearAll">Delete All Local Records</button>
       </div>
+      <p class="muted" style="margin-top:14px">For real multi-user access, add admin authentication and connect the form to Cloudflare Workers + D1. Do not expose database credentials in this HTML file.</p>
     </section>
+  </section>
+</main>
 
-    <section id="packages" class="section compact">
-      <div class="wrap">
-        <div class="section-heading"><span class="section-tag">Choose your system</span><h2>Popular Solar Packages</h2><p>Indicative package examples. Actual pricing depends on roof conditions, equipment brand, site requirements and approved vendor quotation.</p></div>
-        <div class="grid-4">
-          <article class="glass-card"><div class="card-icon">⚡</div><h3>1 kW On-Grid</h3><div class="pkg-price">₹75,000 <small>gross example</small></div><div class="pkg-sub">Illustrative subsidy: ₹30,000</div><ul class="pkg-list"><li>Approx. 100–120 units/month*</li><li>Approx. 80–100 sq. ft. roof area*</li><li>Grid-connected system</li></ul><button class="btn" onclick="selectPackage(1)">Enquire 1 kW →</button></article>
-          <article class="glass-card"><div class="card-icon">⌂</div><h3>2 kW On-Grid</h3><div class="pkg-price">₹1,40,000 <small>gross example</small></div><div class="pkg-sub">Illustrative subsidy: ₹60,000</div><ul class="pkg-list"><li>Approx. 200–240 units/month*</li><li>Approx. 160–200 sq. ft. roof area*</li><li>Grid-connected system</li></ul><button class="btn" onclick="selectPackage(2)">Enquire 2 kW →</button></article>
-          <article class="glass-card featured"><span class="ribbon">Popular choice</span><div class="card-icon">✦</div><h3>3 kW On-Grid</h3><div class="pkg-price">₹1,95,000 <small>gross example</small></div><div class="pkg-sub">Illustrative subsidy: ₹78,000</div><ul class="pkg-list"><li>Approx. 300–360 units/month*</li><li>Approx. 240–300 sq. ft. roof area*</li><li>Grid-connected system</li></ul><button class="btn btn-gold" onclick="selectPackage(3)">Enquire 3 kW →</button></article>
-          <article class="glass-card"><div class="card-icon">▦</div><h3>5 kW System</h3><div class="pkg-price">₹3,00,000 <small>gross example</small></div><div class="pkg-sub">Residential subsidy cap: ₹78,000*</div><ul class="pkg-list"><li>Approx. 500–600 units/month*</li><li>Approx. 400–500 sq. ft. roof area*</li><li>Home / suitable commercial use</li></ul><button class="btn" onclick="selectPackage(5)">Enquire 5 kW →</button></article>
-        </div>
-      </div>
-    </section>
+<script>
+  const STORAGE_KEY = 'amarnath_solar_employees_v1';
+  const SETTINGS_KEY = 'amarnath_solar_settings_v1';
+  let employees = loadEmployees();
 
-    <section id="calculator" class="section compact">
-      <div class="wrap">
-        <div class="section-heading"><span class="section-tag">Plan your investment</span><h2>Solar Savings Calculator</h2><p>Get a quick, illustrative estimate based on your electricity bill or preferred system size.</p></div>
-        <div class="calculator-shell">
-          <div class="calc-grid">
-            <div>
-              <div class="toggle-group"><button class="toggle-btn active" id="btnRes" onclick="setCategory('residential')">Residential</button><button class="toggle-btn" id="btnCom" onclick="setCategory('commercial')">Commercial</button></div>
-              <label class="bill-label" for="billSlider">Monthly electricity bill: <span id="billDisplay">₹2,500</span></label>
-              <input type="range" id="billSlider" min="1000" max="15000" step="500" value="2500" oninput="calculateFromBill()" />
-              <div class="range-ends"><span>₹1,000</span><span>₹15,000</span></div>
-              <p class="card-copy" style="margin-top:22px;font-weight:700;">Or choose a system size</p>
-              <div class="preset-group"><button class="preset-btn" onclick="setKwPreset(1)">1 kW</button><button class="preset-btn" onclick="setKwPreset(2)">2 kW</button><button class="preset-btn active" onclick="setKwPreset(3)">3 kW</button><button class="preset-btn" onclick="setKwPreset(5)">5 kW</button><button class="preset-btn" onclick="setKwPreset(10)">10 kW</button></div>
-            </div>
-            <div>
-              <div class="calc-results">
-                <div class="res-item"><small>Suggested system size</small><strong id="outKw">3 kW</strong></div>
-                <div class="res-item"><small>Illustrative gross cost</small><strong id="outGross">₹1,95,000</strong></div>
-                <div class="res-item highlight"><small>Estimated subsidy</small><strong id="outSubsidy">₹78,000</strong></div>
-                <div class="res-item"><small>Estimated net cost</small><strong id="outNet">₹1,17,000</strong></div>
-                <div class="res-item highlight full"><small>Illustrative 25-year bill savings</small><strong id="outSavings">₹6,48,000</strong></div>
-              </div>
-              <button class="btn btn-gold calc-cta" onclick="transferCalcToSurvey()">Book survey for this system →</button>
-              <p class="card-copy" style="font-size:.75rem;margin-top:10px;">Estimates only; actual generation, savings, tariff, costs and subsidy vary. The calculator is not a quotation.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+  function loadEmployees(){
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+    catch { return []; }
+  }
+  function persist(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(employees)); updateDashboard(); }
+  function safe(value){ return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+  function updateDashboard(){
+    document.getElementById('totalCount').textContent = employees.length;
+    const now = new Date();
+    document.getElementById('monthCount').textContent = employees.filter(e => {
+      const d = new Date(e.createdAt); return d.getMonth()===now.getMonth() && d.getFullYear()===now.getFullYear();
+    }).length;
+    document.getElementById('divisionCount').textContent = new Set(employees.map(e=>e.division.trim().toLowerCase()).filter(Boolean)).size;
+    renderRows();
+  }
+  function renderRows(){
+    const query = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+    const filtered = employees.filter(e => [e.name,e.mobile,e.village,e.block,e.division,e.address,e.employeeId].join(' ').toLowerCase().includes(query));
+    const tbody = document.getElementById('employeeRows');
+    tbody.innerHTML = filtered.map(e => `<tr>
+      <td>${safe(e.employeeId || e.id)}</td><td>${safe(e.name)}</td><td>${safe(e.mobile)}</td>
+      <td>${safe(e.village)}</td><td>${safe(e.block)}</td><td>${safe(e.division)}</td>
+      <td>${safe(e.address)}</td><td>${safe(new Date(e.createdAt).toLocaleString())}</td>
+      <td><div class="actions"><button class="secondary" onclick="editEmployee('${e.id}')">Edit</button><button class="danger" onclick="deleteEmployee('${e.id}')">Delete</button></div></td>
+    </tr>`).join('');
+    document.getElementById('emptyState').classList.toggle('hidden', filtered.length !== 0);
+  }
+  function showPage(page){
+    ['dashboard','employees','settings'].forEach(p=>document.getElementById(p+'Page').classList.toggle('hidden',p!==page));
+    const titles={dashboard:['Dashboard','Add and manage employee details.'],employees:['All Employees Data','Search, edit, delete and export employee records.'],settings:['Settings','Manage portal settings and local backups.']};
+    document.getElementById('pageHeading').textContent=titles[page][0];
+    document.getElementById('pageSub').textContent=titles[page][1];
+    document.getElementById('menu').classList.remove('open');
+    document.getElementById('menuButton').setAttribute('aria-expanded','false');
+    if(page==='employees') renderRows();
+  }
+  document.getElementById('menuButton').addEventListener('click',()=>{
+    const menu=document.getElementById('menu'); menu.classList.toggle('open');
+    document.getElementById('menuButton').setAttribute('aria-expanded',menu.classList.contains('open'));
+  });
+  document.querySelectorAll('.menu button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+  document.addEventListener('click',e=>{if(!e.target.closest('.menu-wrap'))document.getElementById('menu').classList.remove('open');});
 
-    <section id="partners" class="section">
-      <div class="wrap grid-2">
-        <article class="glass-card form-card">
-          <span class="section-tag">Partner workspace</span><h2>Referral Partner Portal</h2><p class="form-intro">Save customer lead details locally in this browser for your own reference.</p>
-          <form id="leadForm">
-            <div class="form-group"><label for="leadName">Customer full name *</label><input type="text" id="leadName" required maxlength="80" placeholder="e.g. Ramesh Mohanty" /></div>
-            <div class="form-group"><label for="leadPhone">Phone number *</label><input type="tel" id="leadPhone" required inputmode="numeric" pattern="[0-9+\-\s]{10,16}" placeholder="10-digit mobile number" /></div>
-            <div class="form-group"><label for="leadConsumer">Consumer number / DISCOM ID</label><input type="text" id="leadConsumer" maxlength="40" placeholder="Optional" /></div>
-            <div class="form-group"><label for="leadSize">System size</label><select id="leadSize"><option>1 kW</option><option>2 kW</option><option selected>3 kW</option><option>5 kW</option><option>10 kW+</option></select></div>
-            <button type="submit" class="btn">Save Lead</button>
-          </form>
-          <div class="lead-header"><h4>Saved leads (<span id="leadCount">0</span>)</h4><button type="button" class="text-button" onclick="clearLeads()">Clear all</button></div>
-          <div id="leadsList" aria-live="polite"></div>
-        </article>
-
-        <article class="glass-card form-card" id="survey">
-          <span class="section-tag">Let's get started</span><h2>Book a Free Site Survey</h2><p class="form-intro">Share your details and the team can contact you to discuss a roof inspection.</p>
-          <form id="surveyForm">
-            <div class="form-group"><label for="surveyName">Your name *</label><input type="text" id="surveyName" required maxlength="80" placeholder="Enter your name" /></div>
-            <div class="form-group"><label for="surveyPhone">Mobile number *</label><input type="tel" id="surveyPhone" required inputmode="numeric" pattern="[0-9+\-\s]{10,16}" placeholder="WhatsApp / call number" /></div>
-            <div class="form-group"><label for="surveyDiscom">Odisha DISCOM *</label><select id="surveyDiscom"><option value="TPNODL">TPNODL – North Odisha</option><option value="TPCODL">TPCODL – Central Odisha</option><option value="TPWODL">TPWODL – Western Odisha</option><option value="TPSODL">TPSODL – Southern Odisha</option></select></div>
-            <div class="form-group"><label for="surveySize">Preferred system size</label><select id="surveySize"><option value="1 kW">1 kW Residential</option><option value="2 kW">2 kW Residential</option><option value="3 kW" selected>3 kW Residential</option><option value="5 kW">5 kW</option><option value="10 kW+">10 kW+</option></select></div>
-            <button type="submit" class="btn btn-gold">Request Free Site Survey →</button>
-          </form>
-          <div class="confirm-box" id="surveyConfirm" role="status" aria-live="polite"></div>
-          <p class="card-copy" style="font-size:.76rem;margin-top:14px;">Note: This demo form displays a confirmation on this device. Connect it to a business email, CRM, WhatsApp workflow or secure backend to receive enquiries centrally.</p>
-        </article>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <strong>Amarnath Solar</strong>
-    Odisha Rooftop Solar Solutions · TPNODL · TPCODL · TPWODL · TPSODL
-    <div style="margin-top:8px;">Contact: <a href="tel:+91XXXXXXXXXX">Add your business phone number</a></div>
-    <span class="fine-print">© 2026 Amarnath Solar. All rights reserved. *Scheme amounts and package figures are indicative and must be verified before publication.</span>
-  </footer>
-
-  <script>
-    const menuToggle = document.getElementById("menuToggle");
-    const mobileNav = document.getElementById("mobileNav");
-    menuToggle.addEventListener("click", () => {
-      const open = mobileNav.classList.toggle("open");
-      menuToggle.setAttribute("aria-expanded", String(open));
-      menuToggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
-      menuToggle.textContent = open ? "×" : "☰";
-    });
-    mobileNav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-      mobileNav.classList.remove("open");
-      menuToggle.setAttribute("aria-expanded", "false");
-      menuToggle.textContent = "☰";
-    }));
-
-    let category = "residential";
-    let selectedKw = 3;
-    const formatINR = num => "₹" + Math.round(num).toLocaleString("en-IN");
-
-    function setCategory(cat) {
-      category = cat;
-      document.getElementById("btnRes").classList.toggle("active", cat === "residential");
-      document.getElementById("btnCom").classList.toggle("active", cat === "commercial");
-      updateCalculatorUI();
-    }
-    function calculateFromBill() {
-      const bill = Number(document.getElementById("billSlider").value);
-      document.getElementById("billDisplay").textContent = formatINR(bill);
-      selectedKw = Math.max(1, Math.min(10, Math.round(bill / 850)));
-      updatePresetButtons();
-      updateCalculatorUI();
-    }
-    function updatePresetButtons() {
-      document.querySelectorAll(".preset-btn").forEach(btn => {
-        btn.classList.toggle("active", Number.parseInt(btn.textContent, 10) === selectedKw);
-      });
-    }
-    function setKwPreset(kw) {
-      selectedKw = kw;
-      const approxBill = Math.min(15000, Math.max(1000, kw * 850));
-      document.getElementById("billSlider").value = approxBill;
-      document.getElementById("billDisplay").textContent = formatINR(approxBill);
-      updatePresetButtons();
-      updateCalculatorUI();
-    }
-    function updateCalculatorUI() {
-      const ratePerKw = selectedKw === 1 ? 75000 : selectedKw === 2 ? 70000 : selectedKw <= 3 ? 65000 : 60000;
-      const gross = selectedKw * ratePerKw;
-      let subsidy = 0;
-      if (category === "residential") {
-        subsidy = selectedKw === 1 ? 30000 : selectedKw === 2 ? 60000 : 78000;
-      }
-      const net = Math.max(0, gross - subsidy);
-      const annualSavings = selectedKw * 120 * 12 * 6;
-      document.getElementById("outKw").textContent = selectedKw + " kW";
-      document.getElementById("outGross").textContent = formatINR(gross);
-      document.getElementById("outSubsidy").textContent = category === "residential" ? formatINR(subsidy) : "₹0";
-      document.getElementById("outNet").textContent = formatINR(net);
-      document.getElementById("outSavings").textContent = formatINR(annualSavings * 25);
-    }
-    function selectPackage(kw) {
-      setKwPreset(kw);
-      transferCalcToSurvey();
-    }
-    function transferCalcToSurvey() {
-      const value = selectedKw >= 10 ? "10 kW+" : selectedKw >= 5 ? "5 kW" : selectedKw + " kW";
-      document.getElementById("surveySize").value = value;
-      document.getElementById("survey").scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
-    const STORAGE_KEY = "amarnath_solar_leads_v2";
-    function getLeads() {
-      try {
-        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-        return Array.isArray(parsed) ? parsed : [];
-      } catch { return []; }
-    }
-    function renderLeads() {
-      const leads = getLeads();
-      document.getElementById("leadCount").textContent = leads.length;
-      const container = document.getElementById("leadsList");
-      container.replaceChildren();
-      if (!leads.length) {
-        const empty = document.createElement("p");
-        empty.className = "card-copy";
-        empty.textContent = "No leads saved on this device yet.";
-        container.appendChild(empty);
-        return;
-      }
-      leads.forEach((lead, index) => {
-        const item = document.createElement("div");
-        item.className = "lead-item";
-        const details = document.createElement("div");
-        const name = document.createElement("strong");
-        name.textContent = `${lead.name || "Unnamed customer"} (${lead.size || "—"})`;
-        const info = document.createElement("span");
-        info.textContent = `${lead.phone || ""}${lead.consumer ? " · ID: " + lead.consumer : ""}`;
-        details.append(name, document.createElement("br"), info);
-        const del = document.createElement("button");
-        del.className = "lead-del";
-        del.type = "button";
-        del.textContent = "Delete";
-        del.addEventListener("click", () => deleteLead(index));
-        item.append(details, del);
-        container.appendChild(item);
-      });
-    }
-    document.getElementById("leadForm").addEventListener("submit", event => {
-      event.preventDefault();
-      const leads = getLeads();
-      leads.unshift({
-        name: document.getElementById("leadName").value.trim(),
-        phone: document.getElementById("leadPhone").value.trim(),
-        consumer: document.getElementById("leadConsumer").value.trim(),
-        size: document.getElementById("leadSize").value
-      });
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(leads));
-        event.target.reset();
-        renderLeads();
-      } catch {
-        alert("Could not save this lead. Your browser storage may be full or unavailable.");
-      }
-    });
-    function deleteLead(index) {
-      const leads = getLeads();
-      leads.splice(index, 1);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(leads));
-      renderLeads();
-    }
-    function clearLeads() {
-      if (confirm("Delete all leads saved in this browser?")) {
-        localStorage.removeItem(STORAGE_KEY);
-        renderLeads();
-      }
-    }
-
-    document.getElementById("surveyForm").addEventListener("submit", event => {
-      event.preventDefault();
-      const name = document.getElementById("surveyName").value.trim();
-      const phone = document.getElementById("surveyPhone").value.trim();
-      const discom = document.getElementById("surveyDiscom").value;
-      const size = document.getElementById("surveySize").value;
-      const box = document.getElementById("surveyConfirm");
-      box.textContent = `Thank you, ${name}. Your survey request details are ready: ${phone}, ${size}, ${discom}. This demo has not sent the request to Amarnath Solar yet; connect a backend or form service to receive it.`;
-      box.style.display = "block";
-      event.target.reset();
-    });
-
-    updateCalculatorUI();
-    renderLeads();
-  </script>
+  document.getElementById('employeeForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    const f=new FormData(e.target), data=Object.fromEntries(f.entries());
+    const record={...data,id:crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),createdAt:new Date().toISOString()};
+    employees.unshift(record); persist(); e.target.reset();
+    alert('Employee details saved in this browser.');
+  });
+  window.editEmployee = id => {
+    const e=employees.find(x=>x.id===id); if(!e)return;
+    const name=prompt('Employee name:',e.name); if(name===null)return;
+    const village=prompt('Village:',e.village); if(village===null)return;
+    const block=prompt('Block:',e.block); if(block===null)return;
+    const division=prompt('Electricity Division:',e.division); if(division===null)return;
+    Object.assign(e,{name,village,block,division}); persist();
+  };
+  window.deleteEmployee = id => {
+    if(!confirm('Delete this employee record from this browser?'))return;
+    employees=employees.filter(e=>e.id!==id);persist();
+  };
+  document.getElementById('searchInput').addEventListener('input',renderRows);
+  document.getElementById('exportButton').addEventListener('click',()=>{
+    const cols=['employeeId','name','mobile','village','block','division','address','createdAt'];
+    const csv=[cols.join(','),...employees.map(e=>cols.map(k=>'"'+String(e[k]??'').replace(/"/g,'""')+'"').join(','))].join('\n');
+    downloadFile('amarnath-employees.csv',csv,'text/csv');
+  });
+  function downloadFile(name,content,type){
+    const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);
+  }
+  document.getElementById('saveSettings').addEventListener('click',()=>{
+    localStorage.setItem(SETTINGS_KEY,JSON.stringify({companyName:document.getElementById('companyName').value}));
+    alert('Settings saved in this browser.');
+  });
+  document.getElementById('downloadBackup').addEventListener('click',()=>downloadFile('amarnath-solar-backup.json',JSON.stringify({employees,settings:JSON.parse(localStorage.getItem(SETTINGS_KEY)||'{}')},null,2),'application/json'));
+  document.getElementById('clearAll').addEventListener('click',()=>{
+    if(!confirm('This will permanently delete all employee records stored in this browser. Continue?'))return;
+    employees=[];persist();
+  });
+  updateDashboard();
+</script>
 </body>
 </html>
