@@ -3,6 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Amarnath Solar provides rooftop solar installation, PM Surya Ghar subsidy assistance, system consultation and net-metering support across Balasore and Odisha." />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <meta name="theme-color" content="#0f3d2e" />
+  <link rel="canonical" href="https://amarnathsolar.in/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Amarnath Solar" />
+  <meta property="og:title" content="Amarnath Solar | Rooftop Solar in Odisha" />
+  <meta property="og:description" content="Explore rooftop solar solutions, PM Surya Ghar subsidy guidance and free site survey booking with Amarnath Solar in Odisha." />
+  <meta property="og:url" content="https://amarnathsolar.in/" />
+  <meta name="twitter:card" content="summary" />
   <title>Amarnath Solar | Rooftop Solar & PM Surya Ghar Experts Odisha</title>
   <style>
     :root {
@@ -443,6 +453,55 @@
       .menu-toggle { display: block; }
       .hero h1 { font-size: 1.95rem; }
     }
+ 
+    /* Mobile usability, focus visibility and motion accessibility */
+    img, svg { max-width: 100%; }
+    a, button, input, select, textarea { touch-action: manipulation; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid #f59e0b; outline-offset: 3px;
+    }
+    .container { width: 100%; }
+    .nav-container { min-height: 64px; }
+    .mobile-nav a { min-height: 44px; display: flex; align-items: center; }
+    .mobile-nav .btn { justify-content: center; }
+    .admin-overlay { padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom)); }
+    .admin-body { min-width: 0; }
+    .admin-tabs { overflow-x: auto; flex-wrap: nowrap; }
+    .tab-btn { flex: 0 0 auto; min-height: 42px; }
+    .reply-row input { min-width: min(200px, 100%); }
+    @media (max-width: 600px) {
+      .top-bar { font-size: .78rem; line-height: 1.45; padding: 9px 12px; }
+      .nav-container { padding: 10px 14px; }
+      .brand { font-size: 1.05rem; }
+      .hero { padding: 48px 16px; }
+      .hero-inner { gap: 24px; }
+      .hero h1 { font-size: clamp(1.7rem, 8vw, 2.2rem); }
+      .hero p { font-size: .98rem; }
+      .hero-actions { display: grid; grid-template-columns: 1fr; }
+      .hero-actions .btn { width: 100%; }
+      .container { padding: 40px 16px; }
+      .section-title h2 { font-size: 1.55rem; }
+      .solar-stage { padding: 22px 12px; border-radius: 12px; }
+      .card, .calc-box { padding: 18px; }
+      .calc-results { grid-template-columns: 1fr; padding: 14px; }
+      .admin-overlay { padding: 0; }
+      .admin-shell { margin: 0 auto; min-height: 100%; border-radius: 0; }
+      .admin-body { padding: 14px; }
+      .admin-header { padding: 14px; }
+      .login-card { margin: 14px auto; padding: 20px; }
+      .admin-stat { padding: 12px; }
+      footer { padding: 30px 16px; overflow-wrap: anywhere; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal, .hero-anim { opacity: 1 !important; transform: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -509,7 +568,7 @@
           <span>Linear Panel Performance Warranty</span>
         </div>
         <div class="stat-item">
-          <strong id="heroPhoneDisplay">+91-9876543210</strong>
+          <strong id="heroPhoneDisplay">Contact by email</strong>
           <span>Call / WhatsApp for Free Consultation</span>
         </div>
       </div>
@@ -776,7 +835,7 @@
   <!-- Footer -->
   <footer>
     <strong id="footerBrand">Amarnath Solar</strong> — Odisha Rooftop Solar & PM Surya Ghar Experts<br />
-    <span id="footerAddress">Balasore, Odisha</span> | Phone: <span id="footerPhone">+91-9876543210</span> | Email: <span id="footerEmail">info@amarnathsolar.in</span><br /><br />
+    <span id="footerAddress">Balasore, Odisha</span> | Phone: <span id="footerPhone">Contact by email</span> | Email: <span id="footerEmail">info@amarnathsolar.in</span><br /><br />
     <a onclick="openAdminModal()">🔐 Admin Panel Login</a> &nbsp;|&nbsp;
     <span style="font-size:0.82rem;opacity:0.8;">© 2026 Amarnath Solar. All rights reserved.</span>
   </footer>
@@ -946,7 +1005,7 @@
 
     const DEFAULT_SETTINGS = {
       announcement: "☀️ PM Surya Ghar Muft Bijli Yojana: Get up to ₹78,000 Direct Bank Subsidy across Odisha (TPNODL, TPCODL, TPWODL, TPSODL)",
-      phone: "+91-9876543210",
+      phone: "",
       email: "info@amarnathsolar.in",
       address: "Balasore, Odisha",
       prices: { 1: 75000, 2: 140000, 3: 195000, 5: 300000 }
@@ -983,8 +1042,10 @@
     function applySettings() {
       const s = getStore(KEYS.SETTINGS, DEFAULT_SETTINGS);
       document.getElementById("siteAnnouncement").textContent = s.announcement;
-      document.getElementById("heroPhoneDisplay").textContent = s.phone;
-      document.getElementById("footerPhone").textContent = s.phone;
+      // Do not publish the old sample phone number from earlier site drafts.
+      const publicPhone = s.phone === "+91-9876543210" ? "" : (s.phone || "");
+      document.getElementById("heroPhoneDisplay").textContent = publicPhone || ("Email: " + s.email);
+      document.getElementById("footerPhone").textContent = publicPhone || "Not provided";
       document.getElementById("footerEmail").textContent = s.email;
       document.getElementById("footerAddress").textContent = s.address;
       renderPackages(s.prices);
