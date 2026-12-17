@@ -1005,7 +1005,7 @@
 
     const DEFAULT_SETTINGS = {
       announcement: "☀️ PM Surya Ghar Muft Bijli Yojana: Get up to ₹78,000 Direct Bank Subsidy across Odisha (TPNODL, TPCODL, TPWODL, TPSODL)",
-      phone: "Contact by email",
+      phone: "",
       email: "info@amarnathsolar.in",
       address: "Balasore, Odisha",
       prices: { 1: 75000, 2: 140000, 3: 195000, 5: 300000 }
@@ -1042,8 +1042,10 @@
     function applySettings() {
       const s = getStore(KEYS.SETTINGS, DEFAULT_SETTINGS);
       document.getElementById("siteAnnouncement").textContent = s.announcement;
-      document.getElementById("heroPhoneDisplay").textContent = s.phone;
-      document.getElementById("footerPhone").textContent = s.phone;
+      // Do not publish the old sample phone number from earlier site drafts.
+      const publicPhone = s.phone === "+91-9876543210" ? "" : (s.phone || "");
+      document.getElementById("heroPhoneDisplay").textContent = publicPhone || ("Email: " + s.email);
+      document.getElementById("footerPhone").textContent = publicPhone || "Not provided";
       document.getElementById("footerEmail").textContent = s.email;
       document.getElementById("footerAddress").textContent = s.address;
       renderPackages(s.prices);
