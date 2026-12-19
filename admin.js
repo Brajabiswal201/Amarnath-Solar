@@ -355,7 +355,7 @@ document.addEventListener("DOMContentLoaded", () => {
       location: document.getElementById("projLoc").value.trim(),
       discom: document.getElementById("projDiscom").value,
       team: document.getElementById("projTeam").value.trim() || "M/S. Amarnath Solar Field Team",
-      image: document.getElementById("projImg").value.trim() || "assets/gallery/completed-rooftop.svg",
+      image: document.getElementById("projImg").value.trim() || "completed-rooftop.svg",
       desc: document.getElementById("projDesc").value.trim()
     });
     setStore(KEYS.PROJECTS, list);
@@ -376,7 +376,7 @@ document.addEventListener("DOMContentLoaded", () => {
         title: document.getElementById("galTitle").value.trim(),
         location: document.getElementById("galLoc").value.trim() || "Basta, Balasore",
         date: new Date().toLocaleDateString("en-IN", { month: "short", year: "numeric" }),
-        image: imgSrc || "assets/gallery/field-installation.svg",
+        image: imgSrc || "field-installation.svg",
         desc: document.getElementById("galDesc").value.trim()
       });
       setStore(KEYS.GALLERY, gallery);

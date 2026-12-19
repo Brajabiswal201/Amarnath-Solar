@@ -185,7 +185,7 @@ const DEFAULT_PROJECTS = [
     capacity: "3 kW",
     kwNum: 3,
     team: "Field Team #01",
-    image: "assets/gallery/completed-rooftop.svg",
+    image: "completed-rooftop.svg",
     desc: "High-efficiency Bifacial panels with elevated cyclone-tested GI mounting structure and bi-directional net metering."
   },
   {
@@ -197,7 +197,7 @@ const DEFAULT_PROJECTS = [
     capacity: "25 kW",
     kwNum: 25,
     team: "Field Teams #07 & #08",
-    image: "assets/gallery/commercial-plant.svg",
+    image: "commercial-plant.svg",
     desc: "Commercial EPC installation reducing daytime industrial electricity bills by over 72%."
   },
   {
@@ -209,7 +209,7 @@ const DEFAULT_PROJECTS = [
     capacity: "5 kW",
     kwNum: 5,
     team: "Field Team #12",
-    image: "assets/gallery/completed-rooftop.svg",
+    image: "completed-rooftop.svg",
     desc: "Complete rooftop plant with battery backup and seamless PM Surya Ghar subsidy disbursement."
   },
   {
@@ -221,7 +221,7 @@ const DEFAULT_PROJECTS = [
     capacity: "50 kW",
     kwNum: 50,
     team: "Field Teams #03, #04 & Survey Team",
-    image: "assets/gallery/field-installation.svg",
+    image: "field-installation.svg",
     desc: "Non-penetrating industrial tin-shed solar array with IP65 ACDB/DCDB protection and lightning arrestors."
   },
   {
@@ -233,7 +233,7 @@ const DEFAULT_PROJECTS = [
     capacity: "3 kW",
     kwNum: 3,
     team: "Field Team #02",
-    image: "assets/gallery/field-installation.svg",
+    image: "field-installation.svg",
     desc: "Complete turnkey installation with ₹78,000 DBT subsidy assistance and TPNODL net-metering."
   },
   {
@@ -245,7 +245,7 @@ const DEFAULT_PROJECTS = [
     capacity: "15 kW",
     kwNum: 15,
     team: "Field Team #10",
-    image: "assets/gallery/commercial-plant.svg",
+    image: "commercial-plant.svg",
     desc: "Clean daytime generation engineered for school classrooms, computer labs, and fans."
   }
 ];
@@ -329,7 +329,7 @@ const DEFAULT_GALLERY = [
     title: "Field Team #01 — 3 kW Rooftop Structure Erection",
     location: "Basta, Balasore, Odisha",
     date: "Dec 2026",
-    image: "assets/gallery/field-installation.svg",
+    image: "field-installation.svg",
     desc: "1 Lead Technician and 3 Helper Techs installing hot-dip galvanized cyclone-proof solar mounting structures."
   },
   {
@@ -338,7 +338,7 @@ const DEFAULT_GALLERY = [
     title: "Pre-Installation Shadow & Roof Load Survey",
     location: "Bhadrak, Odisha",
     date: "Dec 2026",
-    image: "assets/gallery/survey-team.svg",
+    image: "survey-team.svg",
     desc: "Dedicated Survey Team measuring rooftop azimuth, tilt angle, and TPNODL consumer load feasibility."
   },
   {
@@ -347,7 +347,7 @@ const DEFAULT_GALLERY = [
     title: "5 kW Residential Elevated Solar Plant",
     location: "Bhubaneswar, Odisha",
     date: "Nov 2026",
-    image: "assets/gallery/completed-rooftop.svg",
+    image: "completed-rooftop.svg",
     desc: "Finished high-rise terrace solar installation keeping 100% roof space usable for the homeowner."
   },
   {
@@ -356,7 +356,7 @@ const DEFAULT_GALLERY = [
     title: "Gandhichhak, Basta Head Office & Deployment Desk",
     location: "Gandhichhak, Basta, Balasore",
     date: "Nov 2026",
-    image: "assets/gallery/office-team.svg",
+    image: "office-team.svg",
     desc: "Head of Technician, HR, Accountant, Duty Coordinator, and 4 office staff coordinating 20 active field teams."
   },
   {
@@ -365,7 +365,7 @@ const DEFAULT_GALLERY = [
     title: "Monthly Electrical & Rooftop Safety Drill",
     location: "Basta Training Yard, Balasore",
     date: "Oct 2026",
-    image: "assets/gallery/safety-training.svg",
+    image: "safety-training.svg",
     desc: "Hands-on PPE, DC isolation, and earthing safety briefing for newly onboarded helper technicians."
   },
   {
@@ -374,7 +374,7 @@ const DEFAULT_GALLERY = [
     title: "25 kW Commercial Rooftop Commissioning",
     location: "Cuttack, Odisha",
     date: "Oct 2026",
-    image: "assets/gallery/commercial-plant.svg",
+    image: "commercial-plant.svg",
     desc: "Bi-directional net metering commissioned under TPCODL with smart smartphone generation monitoring."
   }
 ];

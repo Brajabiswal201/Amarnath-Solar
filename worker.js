@@ -77,6 +77,20 @@ export default {
       }
     }
 
+    // Block direct public download of Worker/config/guide files
+    const blocked = new Set(["/worker.js", "/wrangler.toml", "/CLOUDFLARE_SETUP_GUIDE.txt", "/SEO_SETUP_GUIDE.txt"]);
+    if (blocked.has(url.pathname)) {
+      return new Response("Not Found", { status: 404 });
+    }
+
+    // Auto-rewrite legacy /css/, /js/, /assets/gallery/, /assets/ paths to flat root
+    const legacyMatch = url.pathname.match(/^\/(?:css|js|assets\/gallery|assets)\/([^/]+)$/);
+    if (legacyMatch) {
+      const flatUrl = new URL(request.url);
+      flatUrl.pathname = "/" + legacyMatch[1];
+      return env.ASSETS.fetch(new Request(flatUrl.toString(), request));
+    }
+
     // Serve all static HTML, CSS, JS, SVG, XML, TXT files via Cloudflare Workers Assets
     return env.ASSETS.fetch(request);
   }
