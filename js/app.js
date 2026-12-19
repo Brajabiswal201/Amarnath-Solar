@@ -1,0 +1,582 @@
+// ================= MULTI-PAGE PUBLIC CORPORATE LOGIC (v6 FULL ADMIN SYNC + 100% FLOW) =================
+let calcCategory = "residential";
+let selectedKw = 3;
+let currentGalleryList = [];
+let lightboxIndex = 0;
+
+function switchSectionTab(group, paneId, btn) {
+  document.querySelectorAll(`[data-tab-group="${group}"]`).forEach(b => b.classList.remove("active"));
+  document.querySelectorAll(`[data-pane-group="${group}"]`).forEach(p => p.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  const pane = document.getElementById(paneId);
+  if (pane) pane.classList.add("active");
+  initScrollAnimations();
+}
+
+function applyDynamicPageText() {
+  const s = getSettings();
+  const primary = s.phones[0] || "+91 63706 27825";
+  const map = {
+    heroBadgeDisplay: s.heroBadge,
+    heroTitleDisplay: s.heroTitle,
+    heroSubtitleDisplay: s.heroSubtitle,
+    heroPhoneDisplay: s.phones.slice(0, 2).join(" / "),
+    heroPhoneSubDisplay: s.phones.slice(2).length ? "Also call: " + s.phones.slice(2).join(" • ") : "Direct Basta Office Helplines (Mon – Sat, 9 AM – 7 PM)",
+    aboutRegType: s.regType,
+    aboutGstin: s.gstin,
+    aboutOffice: s.address,
+    aboutContact: s.phones.join(" | "),
+    ceoNameDisplay: s.ceoName,
+    firmSubtitleDisplay: s.firmSubtitle,
+    ceoMessageDisplay: `"${s.ceoMessage}"`,
+    statWorkforce: s.workforceCount,
+    statTeams: s.fieldTeamsCount + " Teams",
+    statFounded: s.foundedDate,
+    contactOfficeAddr: s.address,
+    contactOfficeGstin: s.gstin,
+    contactOfficeEmail: s.email,
+    dpCompanyName: s.companyName.toUpperCase(),
+    dpCompanyGstin: "AUTHORIZED FIELD DUTY PASS • GSTIN: " + s.gstin,
+    dpVerifyPhone: primary
+  };
+  Object.keys(map).forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = map[id];
+  });
+
+  // Render dynamic 4-phone lists on Contact, Employees Emergency Bar, and Careers HR button
+  const contactPhonesMount = document.getElementById("contactPhonesList");
+  if (contactPhonesMount) {
+    contactPhonesMount.innerHTML = s.phones.map((p, i) => `
+      <p style="font-size:0.92rem;margin-bottom:6px;">
+        📞 Helpline ${i + 1}: <a href="tel:${esc(p)}" style="color:var(--primary);font-weight:700;text-decoration:none;">${esc(p)}</a>
+        <button class="copy-pill" onclick="copyText('${esc(p)}', this)">Copy</button>
+      </p>
+    `).join("");
+  }
+
+  const contactWaBtn = document.getElementById("contactWaBtn");
+  if (contactWaBtn) {
+    contactWaBtn.href = `https://wa.me/${cleanPhoneForWA(primary)}?text=${encodeURIComponent("Hello " + s.companyName + ", I want to book a Free Site Survey.")}`;
+    contactWaBtn.textContent = `💬 WhatsApp (${primary})`;
+  }
+
+  const empPhonesMount = document.getElementById("empEmergencyPhones");
+  if (empPhonesMount) {
+    empPhonesMount.innerHTML = s.phones.map((p, i) => `
+      <a href="tel:${esc(p)}" class="btn btn-sm ${i === 0 ? "" : "btn-outline"}">📞 ${esc(p)}</a>
+    `).join("");
+  }
+
+  const careersHrBtn = document.getElementById("careersHrCallBtn");
+  if (careersHrBtn) {
+    careersHrBtn.href = `tel:${primary}`;
+    careersHrBtn.textContent = `📞 Call HR Desk: ${primary}`;
+  }
+
+  const aboutCopyGstin = document.getElementById("aboutCopyGstinBtn");
+  if (aboutCopyGstin) aboutCopyGstin.onclick = () => copyText(s.gstin, aboutCopyGstin);
+  const contactCopyGstin = document.getElementById("contactCopyGstinBtn");
+  if (contactCopyGstin) contactCopyGstin.onclick = () => copyText(s.gstin, contactCopyGstin);
+  const contactCopyAddr = document.getElementById("contactCopyAddrBtn");
+  if (contactCopyAddr) contactCopyAddr.onclick = () => copyText(s.address, contactCopyAddr);
+}
+
+// ================= HOME TESTIMONIALS =================
+function renderTestimonials() {
+  const grid = document.getElementById("testimonialsGrid");
+  if (!grid) return;
+  const list = getStore(KEYS.TESTIMONIALS, DEFAULT_TESTIMONIALS);
+  grid.innerHTML = list.map(t => `
+    <div class="card">
+      <div style="color:var(--accent);font-size:1rem;margin-bottom:8px;">★★★★★</div>
+      <p style="font-size:0.9rem;color:var(--text);margin-bottom:12px;">"${esc(t.quote)}"</p>
+      <strong style="color:var(--primary);font-size:0.88rem;">— ${esc(t.name)}</strong>
+      <div style="font-size:0.78rem;color:var(--muted);">${esc(t.meta)}</div>
+    </div>
+  `).join("");
+}
+
+// ================= SERVICES, CALCULATOR & EMI LOAN CALCULATOR =================
+function renderPackages() {
+  const grid = document.getElementById("packagesGrid");
+  if (!grid) return;
+  const s = getSettings();
+  const prices = s.prices;
+  const pkgs = [
+    { kw: 1, sub: 30000, units: "~120 Units / month", area: "100 sq. ft. roof area", extra: "25-Year Performance Warranty" },
+    { kw: 2, sub: 60000, units: "~240 Units / month", area: "200 sq. ft. roof area", extra: "25-Year Performance Warranty" },
+    { kw: 3, sub: 78000, units: "~360 Units / month", area: "300 sq. ft. roof area", extra: "25-Year Performance Warranty", best: true },
+    { kw: 5, sub: 78000, units: "~600+ Units / month", area: "500 sq. ft. roof area", extra: "Home & Commercial Ready" }
+  ];
+  grid.innerHTML = pkgs.map((p, idx) => {
+    const gross = prices[p.kw] || (p.kw * 65000);
+    const net = Math.max(0, gross - p.sub);
+    return `
+      <div class="card ${p.best ? "featured" : ""} reveal reveal-zoom stagger-${idx + 1}">
+        ${p.best ? `<span class="ribbon">Best Seller</span>` : ""}
+        <h3>${p.kw} kW${p.kw === 5 ? "+" : ""} On-Grid</h3>
+        <div class="pkg-price">${formatINR(net)} <small style="font-size:0.78rem;font-weight:500;">(Net)</small></div>
+        <div class="pkg-sub">Gross ${formatINR(gross)} − ${formatINR(p.sub)} Subsidy</div>
+        <ul class="pkg-list">
+          <li>⚡ ${p.units}</li>
+          <li>🏠 ${p.area}</li>
+          <li>🛡️ ${p.extra}</li>
+        </ul>
+        <a href="contact.html?kw=${p.kw}" class="btn ${p.best ? "btn-accent" : ""}" style="width:100%">Book ${p.kw} kW Survey</a>
+      </div>
+    `;
+  }).join("");
+}
+
+function setCategory(cat) {
+  calcCategory = cat;
+  const r = document.getElementById("btnRes");
+  const c = document.getElementById("btnCom");
+  if (r) r.classList.toggle("active", cat === "residential");
+  if (c) c.classList.toggle("active", cat === "commercial");
+  updateCalculatorUI();
+}
+
+function calculateFromBill() {
+  const slider = document.getElementById("billSlider");
+  if (!slider) return;
+  const bill = parseInt(slider.value, 10);
+  document.getElementById("billDisplay").textContent = formatINR(bill);
+  selectedKw = Math.max(1, Math.min(10, Math.round(bill / 850)));
+  document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+  updateCalculatorUI();
+}
+
+function setKwPreset(kw) {
+  selectedKw = kw;
+  const approxBill = Math.min(15000, kw * 850);
+  const slider = document.getElementById("billSlider");
+  if (slider) slider.value = approxBill;
+  const disp = document.getElementById("billDisplay");
+  if (disp) disp.textContent = formatINR(approxBill);
+  document.querySelectorAll(".preset-btn").forEach(btn => btn.classList.toggle("active", btn.textContent.startsWith(kw + " ")));
+  updateCalculatorUI();
+}
+
+function updateCalculatorUI() {
+  if (!document.getElementById("outKw")) return;
+  const s = getSettings();
+  const gross = s.prices[selectedKw] ? s.prices[selectedKw] : selectedKw * 60000;
+  let subsidy = 0;
+  if (calcCategory === "residential") {
+    if (selectedKw === 1) subsidy = 30000;
+    else if (selectedKw === 2) subsidy = 60000;
+    else subsidy = 78000;
+  }
+  const net = Math.max(0, gross - subsidy);
+  document.getElementById("outKw").textContent = selectedKw + " kW";
+  document.getElementById("outGross").textContent = formatINR(gross);
+  document.getElementById("outSubsidy").textContent = calcCategory === "residential" ? formatINR(subsidy) : "₹0 (Commercial)";
+  document.getElementById("outNet").textContent = formatINR(net);
+  document.getElementById("outSavings").textContent = formatINR(selectedKw * 120 * 12 * 6 * 25);
+}
+
+function shareCalcOnWhatsApp() {
+  const s = getSettings();
+  const waNum = cleanPhoneForWA(s.phones[0]);
+  const kw = document.getElementById("outKw").textContent;
+  const gross = document.getElementById("outGross").textContent;
+  const sub = document.getElementById("outSubsidy").textContent;
+  const net = document.getElementById("outNet").textContent;
+  const msg = `Hello ${s.companyName}, I checked the Solar Calculator:\n• System: ${kw} (${calcCategory})\n• Gross Cost: ${gross}\n• Subsidy: ${sub}\n• Net Cost: ${net}\nPlease schedule my Free Site Survey.`;
+  window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`, "_blank");
+}
+
+function transferCalcToSurvey() {
+  window.location.href = "contact.html?kw=" + encodeURIComponent(selectedKw);
+}
+
+function updateEmiCalculator() {
+  const amtEl = document.getElementById("emiAmount");
+  if (!amtEl) return;
+  const principal = Number(amtEl.value);
+  const years = Number(document.getElementById("emiYears").value);
+  const rate = Number(document.getElementById("emiRate").value);
+
+  document.getElementById("emiAmtDisp").textContent = formatINR(principal);
+  document.getElementById("emiYearsDisp").textContent = years + " Years";
+  document.getElementById("emiRateDisp").textContent = rate.toFixed(1) + "% p.a.";
+
+  const r = rate / 12 / 100;
+  const n = years * 12;
+  const emi = (principal * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+  const totalPay = emi * n;
+  const estBillSave = Math.round((principal / 60000) * 120 * 6);
+
+  document.getElementById("emiOutMonthly").textContent = formatINR(emi) + " / mo";
+  document.getElementById("emiOutTotal").textContent = formatINR(totalPay);
+  document.getElementById("emiOutInterest").textContent = formatINR(Math.max(0, totalPay - principal));
+  document.getElementById("emiOutSave").textContent = formatINR(estBillSave) + " / mo";
+}
+
+// ================= PROJECTS PAGE =================
+let activeProjCat = "All";
+let activeProjDiscom = "All";
+
+function filterProjects(cat, btn) {
+  activeProjCat = cat;
+  document.querySelectorAll('[data-filter-group="projCat"]').forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  renderProjects();
+}
+
+function filterProjectsDiscom(discom) {
+  activeProjDiscom = discom;
+  renderProjects();
+}
+
+function renderProjects(limit) {
+  const grid = document.getElementById("projectsGrid");
+  if (!grid) return;
+  const qEl = document.getElementById("projectSearch");
+  const q = qEl ? qEl.value.trim().toLowerCase() : "";
+
+  let projects = getStore(KEYS.PROJECTS, DEFAULT_PROJECTS);
+  if (activeProjCat !== "All") projects = projects.filter(p => p.category === activeProjCat);
+  if (activeProjDiscom !== "All") projects = projects.filter(p => p.discom === activeProjDiscom);
+  if (q) {
+    projects = projects.filter(p =>
+      (p.title + " " + p.location + " " + p.discom + " " + p.capacity + " " + (p.team || "")).toLowerCase().includes(q)
+    );
+  }
+
+  const sumCount = document.getElementById("sumProjCount");
+  if (sumCount) {
+    const totalKw = projects.reduce((acc, p) => acc + (parseFloat(p.capacity) || p.kwNum || 0), 0);
+    sumCount.textContent = projects.length;
+    document.getElementById("sumProjKw").textContent = totalKw + " kW";
+    document.getElementById("sumProjUnits").textContent = (totalKw * 1440).toLocaleString("en-IN") + " Units/yr";
+  }
+
+  if (limit) projects = projects.slice(0, limit);
+
+  if (!projects.length) {
+    grid.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--muted);">No matching projects found for this search or filter.</div>`;
+    return;
+  }
+  grid.innerHTML = projects.map((p, idx) => `
+    <div class="card reveal reveal-up stagger-${(idx % 3) + 1}">
+      ${p.image ? `<img class="proj-img" src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" />` : ""}
+      <span class="proj-tag">${esc(p.category)} • ${esc(p.capacity)}</span>
+      <h3 style="font-size:1.06rem;color:var(--primary);margin-bottom:6px;">${esc(p.title)}</h3>
+      <p style="font-size:0.88rem;color:var(--muted);">${esc(p.desc)}</p>
+      ${p.team ? `<div style="font-size:0.8rem;color:var(--primary-light);font-weight:600;margin-top:8px;">👷 Executed by: ${esc(p.team)}</div>` : ""}
+      <div class="proj-meta">
+        <span>📍 ${esc(p.location)}</span>
+        <strong>${esc(p.discom)}</strong>
+      </div>
+    </div>
+  `).join("");
+  initScrollAnimations();
+}
+
+// ================= EMPLOYEES CORNER (ADMIN-EDITABLE TEAMS, NOTICES, STARS, DUTY PASS) =================
+function renderTwentyFieldTeams() {
+  const container = document.getElementById("twentyTeamsGrid");
+  if (!container) return;
+  const qEl = document.getElementById("teamSearch");
+  const q = qEl ? qEl.value.trim().toLowerCase() : "";
+  const teams = getStore(KEYS.TEAMS, DEFAULT_TEAMS);
+
+  const filtered = teams.filter(t => !q || (`${t.name} ${t.zone} ${t.structure}`).toLowerCase().includes(q));
+  if (!filtered.length) {
+    container.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--muted);">No field team matched "${esc(q)}".</div>`;
+    return;
+  }
+  container.innerHTML = filtered.map(t => `
+    <div class="team-chip">
+      <strong>${esc(t.name)}</strong>
+      <small>${esc(t.structure)}</small>
+      <small style="color:var(--primary-light);margin-top:3px;">📍 ${esc(t.zone)}</small>
+    </div>
+  `).join("");
+
+  // Populate Duty Pass team dropdown from live teams
+  const dpTeam = document.getElementById("dpTeam");
+  if (dpTeam && dpTeam.dataset.loaded !== "1") {
+    dpTeam.innerHTML = teams.map(t => `<option value="${esc(t.name)}">${esc(t.name)} (${esc(t.zone)})</option>`).join("") +
+      `<option value="Survey Team">Survey Team</option><option value="Basta Head Office">Basta Head Office</option>`;
+    dpTeam.dataset.loaded = "1";
+  }
+}
+
+function updateDutyPassPreview() {
+  if (!document.getElementById("dpOutName")) return;
+  document.getElementById("dpOutName").textContent = document.getElementById("dpName").value.trim() || "Employee Name";
+  document.getElementById("dpOutRole").textContent = document.getElementById("dpRole").value;
+  document.getElementById("dpOutTeam").textContent = document.getElementById("dpTeam").value;
+  document.getElementById("dpOutSite").textContent = document.getElementById("dpSite").value.trim() || "Basta / Balasore Site";
+  document.getElementById("dpOutDate").textContent = new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+}
+
+function renderHRNotices() {
+  const grid = document.getElementById("hrNoticesGrid");
+  if (!grid) return;
+  const notices = getStore(KEYS.HR_NOTICES, DEFAULT_HR_NOTICES);
+  grid.innerHTML = notices.length ? notices.map((n, idx) => `
+    <div class="card reveal reveal-up stagger-${(idx % 3) + 1}">
+      <span class="update-badge">${esc(n.tag)}</span>
+      <span class="update-date">${esc(n.date)}</span>
+      <h3 style="font-size:1.05rem;color:var(--primary);margin-bottom:8px;">${esc(n.title)}</h3>
+      <p style="font-size:0.9rem;color:var(--muted);">${esc(n.desc)}</p>
+    </div>
+  `).join("") : `<p style="color:var(--muted);">No HR notices posted yet.</p>`;
+  initScrollAnimations();
+}
+
+function renderStarPerformers() {
+  const grid = document.getElementById("starPerformersGrid");
+  if (!grid) return;
+  const stars = getStore(KEYS.STARS, DEFAULT_STARS);
+  grid.innerHTML = stars.length ? stars.map((st, idx) => `
+    <div class="card featured reveal reveal-zoom stagger-${(idx % 3) + 1}">
+      <span class="ribbon">🏆 Recognition</span>
+      <div style="font-size:0.8rem;font-weight:700;color:var(--accent-dark);margin-bottom:6px;">${esc(st.award)}</div>
+      <h3 style="color:var(--primary);font-size:1.15rem;margin-bottom:4px;">${esc(st.name)}</h3>
+      <div style="font-size:0.84rem;font-weight:600;color:var(--muted);margin-bottom:10px;">${esc(st.role)}</div>
+      <p style="font-size:0.9rem;color:var(--text);">${esc(st.note)}</p>
+    </div>
+  `).join("") : `<p style="color:var(--muted);">No star performers posted yet.</p>`;
+  initScrollAnimations();
+}
+
+// ================= PHOTO GALLERY CORNER & LIGHTBOX =================
+let activeGalleryCat = "All";
+
+function filterGallery(cat, btn) {
+  activeGalleryCat = cat;
+  document.querySelectorAll('[data-filter-group="galleryCat"]').forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  renderGallery();
+}
+
+function renderGallery(limit) {
+  const grid = document.getElementById("galleryGrid");
+  if (!grid) return;
+  const qEl = document.getElementById("gallerySearch");
+  const q = qEl ? qEl.value.trim().toLowerCase() : "";
+
+  let items = getStore(KEYS.GALLERY, DEFAULT_GALLERY);
+  if (activeGalleryCat !== "All") items = items.filter(g => g.category === activeGalleryCat);
+  if (q) {
+    items = items.filter(g => (g.title + " " + g.location + " " + g.category + " " + g.desc).toLowerCase().includes(q));
+  }
+  const badge = document.getElementById("galleryCountBadge");
+  if (badge) badge.textContent = `${items.length} Photo${items.length === 1 ? "" : "s"}`;
+
+  if (limit) items = items.slice(0, limit);
+  currentGalleryList = items;
+
+  if (!items.length) {
+    grid.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--muted);">No photos match your search. Add photos via the Admin Portal.</div>`;
+    return;
+  }
+  grid.innerHTML = items.map((g, idx) => `
+    <div class="gallery-card reveal reveal-up stagger-${(idx % 3) + 1}" onclick="openLightbox(${idx})">
+      <img class="gallery-thumb" src="${esc(g.image)}" alt="${esc(g.title)}" loading="lazy" />
+      <div class="gallery-info">
+        <span class="proj-tag">${esc(g.category)}</span>
+        <h3>${esc(g.title)}</h3>
+        <p>${esc(g.desc)}</p>
+        <div class="gallery-meta">
+          <span>📍 ${esc(g.location)}</span>
+          <span>🗓️ ${esc(g.date)}</span>
+        </div>
+      </div>
+    </div>
+  `).join("");
+  initScrollAnimations();
+}
+
+function openLightbox(idx) {
+  const overlay = document.getElementById("lightboxOverlay");
+  if (!overlay || !currentGalleryList.length) return;
+  lightboxIndex = idx;
+  updateLightboxView();
+  overlay.classList.add("open");
+}
+
+function updateLightboxView() {
+  const item = currentGalleryList[lightboxIndex];
+  if (!item) return;
+  document.getElementById("lbImg").src = item.image;
+  document.getElementById("lbTitle").textContent = item.title;
+  document.getElementById("lbMeta").textContent = `${item.category} • ${item.location} • ${item.date}`;
+  document.getElementById("lbDesc").textContent = item.desc;
+}
+
+function stepLightbox(dir) {
+  if (!currentGalleryList.length) return;
+  lightboxIndex = (lightboxIndex + dir + currentGalleryList.length) % currentGalleryList.length;
+  updateLightboxView();
+}
+
+function closeLightbox() {
+  const overlay = document.getElementById("lightboxOverlay");
+  if (overlay) overlay.classList.remove("open");
+}
+
+document.addEventListener("keydown", (e) => {
+  const overlay = document.getElementById("lightboxOverlay");
+  if (!overlay || !overlay.classList.contains("open")) return;
+  if (e.key === "Escape") closeLightbox();
+  if (e.key === "ArrowRight") stepLightbox(1);
+  if (e.key === "ArrowLeft") stepLightbox(-1);
+});
+
+// ================= CAREERS, PARTNER ESTIMATOR & FORMS =================
+function updatePartnerEstimator() {
+  const slider = document.getElementById("partnerDeals");
+  if (!slider) return;
+  const deals = Number(slider.value);
+  const avgKw = Number(document.getElementById("partnerAvgKw").value);
+  const totalKw = deals * avgKw;
+  document.getElementById("partnerDealsDisp").textContent = deals + " Installations / mo";
+  document.getElementById("partnerOutKw").textContent = totalKw + " kW / month";
+  document.getElementById("partnerOutEarn").textContent = `${formatINR(totalKw * 1500)} – ${formatINR(totalKw * 2500)}`;
+}
+
+function renderPublicUpdates() {
+  const grid = document.getElementById("publicUpdatesGrid");
+  if (!grid) return;
+  const updates = getStore(KEYS.UPDATES, DEFAULT_UPDATES);
+  grid.innerHTML = updates.length ? updates.map((u, idx) => `
+    <div class="card reveal reveal-up stagger-${(idx % 3) + 1}">
+      <span class="update-badge">${esc(u.tag)}</span>
+      <span class="update-date">${esc(u.date)}</span>
+      <h3 style="font-size:1.05rem;color:var(--primary);margin-bottom:8px;">${esc(u.title)}</h3>
+      <p style="font-size:0.9rem;color:var(--muted);">${esc(u.desc)}</p>
+    </div>
+  `).join("") : `<p style="color:var(--muted);">No updates posted yet.</p>`;
+  initScrollAnimations();
+}
+
+function bindPublicForms() {
+  const s = getSettings();
+  const waNum = cleanPhoneForWA(s.phones[0]);
+
+  const params = new URLSearchParams(window.location.search);
+  const kwParam = params.get("kw");
+  const sizeSelect = document.getElementById("surveySize");
+  if (kwParam && sizeSelect) {
+    const num = parseInt(kwParam, 10);
+    const val = num >= 10 ? "10 kW+" : num >= 5 ? "5 kW" : num + " kW";
+    for (let opt of sizeSelect.options) {
+      if (opt.value === val) sizeSelect.value = val;
+    }
+  }
+
+  const surveyForm = document.getElementById("surveyForm");
+  if (surveyForm) {
+    surveyForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const surveys = getStore(KEYS.SURVEYS, []);
+      const name = document.getElementById("surveyName").value.trim();
+      const phone = document.getElementById("surveyPhone").value.trim();
+      const discom = document.getElementById("surveyDiscom").value;
+      const size = document.getElementById("surveySize").value;
+      const msg = document.getElementById("surveyMsg").value.trim();
+      surveys.unshift({ id: Date.now(), date: new Date().toLocaleString("en-IN"), name, phone, discom, size, msg, status: "Pending", reply: "" });
+      setStore(KEYS.SURVEYS, surveys);
+      const waText = `New Free Site Survey Request:\nName: ${name}\nPhone: ${phone}\nDISCOM: ${discom}\nSize: ${size}\nAddress: ${msg || "Not provided"}`;
+      const box = document.getElementById("surveyConfirm");
+      box.style.display = "block";
+      box.innerHTML = `✅ <strong>Site Survey Registered!</strong> Thank you, <strong>${esc(name)}</strong>. Our Basta Survey Team will call <strong>${esc(phone)}</strong>.<br/><a class="btn btn-sm btn-wa" style="margin-top:10px;" href="https://wa.me/${waNum}?text=${encodeURIComponent(waText)}" target="_blank" rel="noopener">💬 Send Instant Copy on WhatsApp</a>`;
+      e.target.reset();
+    });
+  }
+
+  const leadForm = document.getElementById("leadForm");
+  if (leadForm) {
+    leadForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const leads = getStore(KEYS.LEADS, []);
+      const name = document.getElementById("leadName").value.trim();
+      const phone = document.getElementById("leadPhone").value.trim();
+      const size = document.getElementById("leadSize").value;
+      leads.unshift({ id: Date.now(), date: new Date().toLocaleString("en-IN"), name, phone, consumer: document.getElementById("leadConsumer").value.trim(), size, status: "Pending", reply: "" });
+      setStore(KEYS.LEADS, leads);
+      const box = document.getElementById("leadConfirm");
+      box.style.display = "block";
+      box.innerHTML = `✅ <strong>Partner Lead Submitted!</strong> Recorded for ${esc(name)} (${esc(size)}).`;
+      e.target.reset();
+    });
+  }
+
+  const careerForm = document.getElementById("careerForm");
+  if (careerForm) {
+    careerForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const apps = getStore(KEYS.CAREERS, []);
+      const name = document.getElementById("carName").value.trim();
+      const role = document.getElementById("carRole").value;
+      const phone = document.getElementById("carPhone").value.trim();
+      const city = document.getElementById("carCity").value.trim();
+      apps.unshift({ id: Date.now(), date: new Date().toLocaleString("en-IN"), name, phone, role, exp: document.getElementById("carExp").value.trim(), city, status: "Pending", reply: "" });
+      setStore(KEYS.CAREERS, apps);
+      const waText = `Job Application — ${s.companyName}:\nName: ${name}\nRole: ${role}\nPhone: ${phone}\nCity: ${city}`;
+      const box = document.getElementById("careerConfirm");
+      box.style.display = "block";
+      box.innerHTML = `✅ <strong>Application Received!</strong> Thank you, <strong>${esc(name)}</strong>. HR at Basta office has logged your application for <strong>${esc(role)}</strong>.<br/><a class="btn btn-sm btn-wa" style="margin-top:10px;" href="https://wa.me/${waNum}?text=${encodeURIComponent(waText)}" target="_blank" rel="noopener">💬 Send Resume / Info on WhatsApp</a>`;
+      e.target.reset();
+    });
+  }
+
+  const staffForm = document.getElementById("staffRequestForm");
+  if (staffForm) {
+    staffForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const list = getStore(KEYS.STAFF_REQUESTS, []);
+      const name = document.getElementById("stfName").value.trim();
+      const team = document.getElementById("stfTeam").value;
+      const reqType = document.getElementById("stfType").value;
+      list.unshift({ id: Date.now(), date: new Date().toLocaleString("en-IN"), name, phone: document.getElementById("stfPhone").value.trim(), team, role: reqType, msg: document.getElementById("stfMsg").value.trim(), status: "Pending", reply: "" });
+      setStore(KEYS.STAFF_REQUESTS, list);
+      const box = document.getElementById("staffConfirm");
+      box.style.display = "block";
+      box.innerHTML = `✅ <strong>Staff Request Logged!</strong> Your <strong>${esc(reqType)}</strong> request (${esc(team)}) has been forwarded to the Office HR & Duty Coordinator desk.`;
+      e.target.reset();
+    });
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  applyDynamicPageText();
+  const page = document.body.getAttribute("data-page");
+  if (page === "home") {
+    renderProjects(3);
+    renderTestimonials();
+    renderGallery(3);
+  }
+  if (page === "services") {
+    renderPackages();
+    updateCalculatorUI();
+    updateEmiCalculator();
+    if (window.location.hash === "#calc-tab") switchSectionTab("services", "srv-calc", document.getElementById("calcTabBtn"));
+    if (window.location.hash === "#emi-tab") switchSectionTab("services", "srv-emi", document.getElementById("emiTabBtn"));
+  }
+  if (page === "projects") {
+    renderProjects();
+  }
+  if (page === "employees") {
+    renderTwentyFieldTeams();
+    renderHRNotices();
+    renderStarPerformers();
+    updateDutyPassPreview();
+  }
+  if (page === "gallery") {
+    renderGallery();
+  }
+  if (page === "careers") {
+    renderPublicUpdates();
+    updatePartnerEstimator();
+  }
+  bindPublicForms();
+  initScrollAnimations();
+});
