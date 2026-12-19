@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photo Gallery — Field Teams, Survey Wing & Rooftop Sites | M/S. Amarnath Solar</title>
+  <meta name="description" content="Browse site photos of M/S. Amarnath Solar's 20 Field Teams, Survey Team, completed rooftop solar plants, Basta Head Office, and safety training drills." />
+  <meta name="keywords" content="Amarnath Solar Photo Gallery, Rooftop Solar Photos Odisha, Solar Installation Team Balasore" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="M/S. Amarnath Solar — CEO Mr. Arup Pradhan" />
+  <link rel="canonical" href="https://amarnathsolar.in/gallery.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:site_name" content="M/S. Amarnath Solar" />
+  <meta property="og:title" content="Photo Gallery — Field Teams, Survey Wing & Rooftop Sites | M/S. Amarnath Solar" />
+  <meta property="og:description" content="Browse site photos of M/S. Amarnath Solar's 20 Field Teams, Survey Team, completed rooftop solar plants, Basta Head Office, and safety training drills." />
+  <meta property="og:url" content="https://amarnathsolar.in/gallery.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Photo Gallery — Field Teams, Survey Wing & Rooftop Sites | M/S. Amarnath Solar" />
+  <meta name="twitter:description" content="Browse site photos of M/S. Amarnath Solar's 20 Field Teams, Survey Team, completed rooftop solar plants, Basta Head Office, and safety training drills." />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0f4c3a" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body data-page="gallery">
+  <div id="siteHeader"></div>
+
+  <section class="page-hero">
+    <div class="page-hero-inner">
+      <div class="breadcrumb"><a href="index.html">Home</a> / Photo Gallery Corner</div>
+      <h1>Photo Gallery Corner</h1>
+      <p>Search and filter our 20 Field Teams, Site Survey Wing, Completed Rooftops, Gandhichhak Basta Office, and Safety Drills. Click any photo for full-screen Lightbox view.</p>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="section-tabs" style="margin-bottom:20px;">
+      <button class="sec-tab-btn active" data-tab-group="gal" onclick="switchSectionTab('gal', 'gal-photos', this)">📸 Photo Gallery</button>
+      <button class="sec-tab-btn" id="videosTabBtn" data-tab-group="gal" onclick="switchSectionTab('gal', 'gal-videos', this)">🎬 Videos & Site Reels</button>
+    </div>
+
+    <div id="gal-photos" class="sec-tab-pane active" data-pane-group="gal">
+    <div class="search-bar-wrap">
+      <input type="text" id="gallerySearch" class="search-input" placeholder="🔍 Search photos by location (Basta, Balasore, Bhadrak, Cuttack), team, or title..." oninput="renderGallery()" />
+      <span id="galleryCountBadge" class="proj-tag" style="margin-bottom:0;padding:8px 14px;font-size:0.84rem;">6 Photos</span>
+    </div>
+
+    <div class="section-tabs" style="justify-content:flex-start;">
+      <button class="sec-tab-btn active" data-filter-group="galleryCat" onclick="filterGallery('All', this)">All Photos</button>
+      <button class="sec-tab-btn" data-filter-group="galleryCat" onclick="filterGallery('Field Teams', this)">👷 Field Teams</button>
+      <button class="sec-tab-btn" data-filter-group="galleryCat" onclick="filterGallery('Survey Team', this)">📐 Survey Team</button>
+      <button class="sec-tab-btn" data-filter-group="galleryCat" onclick="filterGallery('Completed Rooftops', this)">☀️ Completed Rooftops</button>
+      <button class="sec-tab-btn" data-filter-group="galleryCat" onclick="filterGallery('Office & Leadership', this)">🏢 Office & Leadership</button>
+      <button class="sec-tab-btn" data-filter-group="galleryCat" onclick="filterGallery('Safety & Events', this)">🦺 Safety & Events</button>
+    </div>
+
+    <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+
+    <div id="gal-videos" class="sec-tab-pane" data-pane-group="gal">
+      <div class="grid-2" id="videoGalleryGrid"></div>
+    </div>
+  </section>
+
+  <!-- FULL-SCREEN LIGHTBOX MODAL -->
+  <div class="lightbox-overlay" id="lightboxOverlay" onclick="if(event.target===this) closeLightbox()">
+    <div class="lightbox-box">
+      <div class="lightbox-img-wrap">
+        <img id="lbImg" src="" alt="Gallery full view" />
+      </div>
+      <div class="lightbox-caption">
+        <div>
+          <strong id="lbTitle" style="font-size:1.08rem;display:block;color:#fde68a;"></strong>
+          <small id="lbMeta" style="color:#94a3b8;display:block;margin:2px 0 4px;"></small>
+          <span id="lbDesc" style="font-size:0.88rem;color:#e2e8f0;"></span>
+        </div>
+        <div class="lightbox-controls">
+          <button class="btn btn-sm" onclick="stepLightbox(-1)">◀ Prev</button>
+          <button class="btn btn-sm" onclick="stepLightbox(1)">Next ▶</button>
+          <button class="btn btn-sm btn-accent" onclick="closeLightbox()">✕ Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="siteFooter"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/cloud-sync.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/v7-features.js"></script>
+  <script src="js/v8-public.js"></script>
+  <script src="js/v9-public.js"></script>
+  <script src="js/v10-public.js"></script>
+</body>
+</html>

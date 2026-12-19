@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Completed Solar Projects in Balasore, Bhadrak, Cuttack & Bhubaneswar | M/S. Amarnath Solar</title>
+  <meta name="description" content="View commissioned residential, commercial, and industrial rooftop solar installations by M/S. Amarnath Solar across TPNODL, TPCODL, TPWODL & TPSODL in Odisha." />
+  <meta name="keywords" content="Odisha Solar Projects, Balasore Rooftop Solar Installations, TPNODL Solar Plants, TPCODL Solar EPC" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="M/S. Amarnath Solar — CEO Mr. Arup Pradhan" />
+  <link rel="canonical" href="https://amarnathsolar.in/projects.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:site_name" content="M/S. Amarnath Solar" />
+  <meta property="og:title" content="Completed Solar Projects in Balasore, Bhadrak, Cuttack & Bhubaneswar | M/S. Amarnath Solar" />
+  <meta property="og:description" content="View commissioned residential, commercial, and industrial rooftop solar installations by M/S. Amarnath Solar across TPNODL, TPCODL, TPWODL & TPSODL in Odisha." />
+  <meta property="og:url" content="https://amarnathsolar.in/projects.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Completed Solar Projects in Balasore, Bhadrak, Cuttack & Bhubaneswar | M/S. Amarnath Solar" />
+  <meta name="twitter:description" content="View commissioned residential, commercial, and industrial rooftop solar installations by M/S. Amarnath Solar across TPNODL, TPCODL, TPWODL & TPSODL in Odisha." />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0f4c3a" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body data-page="projects">
+  <div id="siteHeader"></div>
+
+  <section class="page-hero">
+    <div class="page-hero-inner">
+      <div class="breadcrumb"><a href="index.html">Home</a> / Projects</div>
+      <h1>Commissioned Solar Projects Across Odisha</h1>
+      <p>Search by city, district, or team — and filter by category or Odisha DISCOM circle.</p>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="section-tabs" style="margin-bottom:24px;">
+      <button class="sec-tab-btn active" data-tab-group="proj" onclick="switchSectionTab('proj', 'proj-list', this)">🏗️ Commissioned Projects</button>
+      <button class="sec-tab-btn" id="trackerTabBtn" data-tab-group="proj" onclick="switchSectionTab('proj', 'proj-tracker', this)">📍 Track Installation & Subsidy Status</button>
+    </div>
+
+    <div id="proj-list" class="sec-tab-pane active" data-pane-group="proj">
+    <!-- LIVE PORTFOLIO STATS -->
+    <div class="summary-strip">
+      <div class="summary-box">
+        <strong id="sumProjCount">0</strong>
+        <small>Matching Projects</small>
+      </div>
+      <div class="summary-box">
+        <strong id="sumProjKw">0 kW</strong>
+        <small>Total Capacity Shown</small>
+      </div>
+      <div class="summary-box">
+        <strong id="sumProjUnits">0 Units/yr</strong>
+        <small>Est. Clean Energy / Year</small>
+      </div>
+    </div>
+
+    <!-- SEARCH & FILTER CONTROLS -->
+    <div class="search-bar-wrap">
+      <input type="text" id="projectSearch" class="search-input" placeholder="🔍 Search by city (Basta, Balasore, Bhadrak, Cuttack), kW, or Team..." oninput="renderProjects()" />
+      <select onchange="filterProjectsDiscom(this.value)" style="padding:10px 14px;border-radius:999px;border:1px solid var(--border);font-weight:600;background:#fff;color:var(--primary);">
+        <option value="All">All Odisha DISCOMs</option>
+        <option value="TPNODL">TPNODL (North Odisha)</option>
+        <option value="TPCODL">TPCODL (Central Odisha)</option>
+        <option value="TPWODL">TPWODL (Western Odisha)</option>
+        <option value="TPSODL">TPSODL (Southern Odisha)</option>
+      </select>
+    </div>
+
+    <div class="section-tabs" style="justify-content:flex-start;">
+      <button class="sec-tab-btn active" data-filter-group="projCat" onclick="filterProjects('All', this)">All Projects</button>
+      <button class="sec-tab-btn" data-filter-group="projCat" onclick="filterProjects('Residential', this)">🏠 Residential</button>
+      <button class="sec-tab-btn" data-filter-group="projCat" onclick="filterProjects('Commercial', this)">🏢 Commercial</button>
+      <button class="sec-tab-btn" data-filter-group="projCat" onclick="filterProjects('Industrial', this)">🏭 Industrial</button>
+    </div>
+
+    <div class="grid-3" id="projectsGrid"></div>
+    </div>
+
+    <!-- CUSTOMER INSTALLATION & SUBSIDY STATUS TRACKER -->
+    <div id="proj-tracker" class="sec-tab-pane" data-pane-group="proj">
+      <div class="card" style="max-width:780px;margin:0 auto 22px;">
+        <h3 style="color:var(--primary);margin-bottom:6px;" data-i18n="tracker_heading">Track Your Solar Installation & Subsidy Status</h3>
+        <p style="font-size:0.88rem;color:var(--muted);margin-bottom:14px;">Enter your <strong>Application ID</strong> (sample: <code>AS-2026-101</code>, <code>AS-2026-102</code>) or registered <strong>Mobile Number</strong> to check live progress across all 5 stages.</p>
+        <form onsubmit="lookupProjectStatus(event)" style="display:flex;gap:10px;flex-wrap:wrap;">
+          <input type="text" id="trackerQueryInput" class="search-input" style="flex:1;min-width:220px;" placeholder="Enter Application ID (e.g., AS-2026-101) or Mobile Number" required />
+          <button type="submit" class="btn btn-accent" data-i18n="tracker_btn">Check Live Status</button>
+        </form>
+      </div>
+      <div id="trackerResultBox" style="max-width:860px;margin:0 auto;"></div>
+    </div>
+  </section>
+
+
+  <!-- INTERACTIVE BEFORE / AFTER ROOFTOP SLIDER & CUSTOMER 5-STAR REVIEW -->
+  <section class="alt-bg">
+    <div class="container">
+      <div class="section-title">
+        <span class="section-eyebrow">Visual Transformation</span>
+        <h2>Before vs. After Elevated Solar Rooftop</h2>
+        <p style="color:var(--muted);">Drag the slider below to compare an empty sun-heated Odisha terrace against an M/S. Amarnath Solar elevated rooftop plant.</p>
+      </div>
+      <div class="ba-slider-box">
+        <div class="ba-layer ba-before">
+          <span class="ba-badge" style="left:14px;">BEFORE SOLAR</span>
+          <h3 style="margin:0 0 4px;color:#fff;">Empty Hot Terrace • ₹3,500+/mo Electricity Bill</h3>
+          <p style="margin:0;font-size:0.86rem;opacity:0.92;">Direct summer heat makes top-floor rooms 4–5°C hotter while DISCOM tariff bills rise every year.</p>
+        </div>
+        <div id="baAfterLayer" class="ba-layer ba-after">
+          <span class="ba-badge" style="right:14px;">AFTER AMARNATH SOLAR</span>
+          <h3 style="margin:0 0 4px;color:#fde68a;">3–5 kW Cyclone-Grade Elevated Plant • Up to 90% Bill Drop</h3>
+          <p style="margin:0;font-size:0.86rem;opacity:0.95;">100% usable shaded terrace, 4–5°C cooler home, ₹78,000 PM Surya Ghar subsidy & 25-year clean power!</p>
+        </div>
+        <div id="baDivider" class="ba-divider"></div>
+      </div>
+      <input type="range" min="10" max="90" value="50" class="ba-range" aria-label="Before and After Rooftop Slider" oninput="updateBeforeAfterSlider(this.value)" />
+
+      <div class="card" style="max-width:760px;margin:34px auto 0;">
+        <h3 style="color:var(--primary);margin-bottom:6px;">⭐ Already an M/S. Amarnath Solar Customer? Rate Us!</h3>
+        <p style="font-size:0.86rem;color:var(--muted);margin-bottom:14px;">Share your installation experience — verified reviews are approved by Admin and published live on our Home page.</p>
+        <form id="custReviewForm">
+          <div class="grid-3">
+            <div class="form-group"><label>Your Name *</label><input type="text" id="revName" required placeholder="e.g., Ashok Kumar Jena" /></div>
+            <div class="form-group"><label>System & City *</label><input type="text" id="revMeta" required placeholder="e.g., 3 kW • Balasore" /></div>
+            <div class="form-group">
+              <label>Star Rating *</label>
+              <select id="revRating">
+                <option value="5" selected>⭐⭐⭐⭐⭐ (5 Stars — Excellent)</option>
+                <option value="4">⭐⭐⭐⭐ (4 Stars — Very Good)</option>
+                <option value="3">⭐⭐⭐ (3 Stars — Good)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group"><label>Your Review *</label><textarea id="revQuote" rows="2" required placeholder="How was our field team, wiring quality, and DISCOM subsidy support?"></textarea></div>
+          <button type="submit" class="btn btn-accent">Submit Customer Review</button>
+        </form>
+        <div class="confirm-box" id="revConfirm"></div>
+      </div>
+    </div>
+  </section>
+
+  <div id="siteFooter"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/cloud-sync.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/v7-features.js"></script>
+  <script src="js/v8-public.js"></script>
+  <script src="js/v9-public.js"></script>
+  <script src="js/v10-public.js"></script>
+</body>
+</html>

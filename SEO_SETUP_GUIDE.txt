@@ -1,0 +1,15 @@
+M/S. AMARNATH SOLAR — GOOGLE SEARCH SEO LAUNCH CHECKLIST
+=========================================================
+Your v6 website already includes complete On-Page & Technical SEO:
+- Keyword-rich Title, Meta Description & Keywords on all 8 public pages
+- Open Graph & Twitter preview tags (for WhatsApp & Facebook sharing)
+- LocalBusiness + SolarEnergyContractor JSON-LD Schema (with Basta, Balasore address, GSTIN 21CPZPP9259L1ZS & all 4 phone numbers)
+- FAQPage JSON-LD Schema on contact.html (for Google rich FAQ snippets)
+- robots.txt (blocks admin.html from Google) & sitemap.xml
+
+4 STEPS TO APPEAR ON GOOGLE SEARCH AFTER HOSTING:
+1. Host all files in this zip on your domain (e.g., Netlify, Vercel, Hostinger, or cPanel).
+   - If your domain is different from "https://amarnathsolar.in", replace "https://amarnathsolar.in" inside sitemap.xml, robots.txt, and canonical URLs.
+2. Open Google Search Console (https://search.google.com/search-console) and add your website domain.
+3. In Google Search Console -> "Sitemaps", submit: sitemap.xml
+4. Claim/Update your "Google Business Profile" for "M/S. Amarnath Solar, Gandhichhak, Basta, Balasore, Odisha" with your website URL and phone numbers (+91 63706 27825, +91 94384 89664, +91 63709 59991, +91 77358 69473) so you appear on Google Maps & Local Search!

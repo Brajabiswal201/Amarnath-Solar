@@ -1,0 +1,49 @@
+=======================================================================
+M/S. AMARNATH SOLAR (v11) — FREE CLOUDFLARE PAGES + KV CLOUD SYNC GUIDE
+=======================================================================
+
+Is guide ko follow karke aap apni poori website + 250-worker ERP (Live
+Attendance, Payroll, Leads, Stock, Ledger, Settings) ko Cloudflare par
+FREE host aur multi-device LIVE SYNC kar sakte hain (0% Data Loss!).
+
+STEP 1: Free Cloudflare Account Banayein
+----------------------------------------
+1. https://dash.cloudflare.com par jayein aur Free account create karein.
+
+STEP 2: Cloudflare KV Cloud Database Banayein (Free)
+----------------------------------------------------
+1. Left sidebar me "Storage & Databases" -> "KV" par click karein.
+2. "Create a namespace" par click karein.
+3. Name likhein: AMARNATH_DB   (exact naam rakhein) -> "Add" click karein.
+
+STEP 3: Website Folder Upload Karein (Cloudflare Pages)
+-------------------------------------------------------
+1. Left sidebar me "Workers & Pages" -> "Create" -> "Pages" tab select karein.
+2. "Upload assets" (ya GitHub connect) choose karein.
+3. Project name dein: amarnath-solar
+4. Is zip file ko extract karke poora folder (jisme index.html aur functions/
+   dono hain) drag & drop karke "Deploy site" click karein.
+
+STEP 4: Cloud Database (AMARNATH_DB) ko Website se Connect Karein
+-----------------------------------------------------------------
+1. Apne deployed Pages project me jayein -> "Settings" -> "Functions".
+2. Neeche scroll karein: "KV namespace bindings" -> "Add binding" click karein.
+3. Variable name: AMARNATH_DB
+4. KV namespace: AMARNATH_DB (jo Step 2 me banaya tha) -> "Save" click karein.
+5. "Deployments" tab me jakar latest deployment ko "Retry deployment" kar dein.
+
+STEP 5: Custom Domain & Live Verification
+-----------------------------------------
+1. "Custom domains" tab me apna domain (e.g., amarnathsolar.in) add karein
+   — free HTTPS SSL automatic active ho jayega.
+2. Ab admin.html open karein — top header me green badge dikhega:
+   "☁️ Cloudflare Live Synced"
+3. Pehli baar setup ke baad Admin -> Full Site Settings me
+   "⬆ Push All Local Data to Cloudflare" par 1 baar click kar dein.
+
+ZERO DATA LOSS GUARANTEE:
+- Future me koi bhi code update ya bug fix karna ho, toh bas naya folder
+  re-upload kar dein — AMARNATH_DB cloud database ka data bilkul safe rahega!
+- Extra safety ke liye mahine me 1 baar "⬇ Download Full Backup JSON" bhi
+  apne Google Drive me rakh sakte hain.
+=======================================================================
