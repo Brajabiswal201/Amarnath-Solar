@@ -769,3 +769,116 @@ function syncAllTeamSelectsAndViews() {
     if (!e.key || e.key === KEYS.TEAMS) syncAllTeamSelectsAndViews();
   });
 })();
+
+
+// ================= v25 HOMEPAGE ADMIN-ONLY AUTO-SCROLL PHOTO & EVENT BANNER SHOWCASE =================
+(function initHomeBannerShowcase() {
+  let rafId = null;
+  let pausedUntil = 0;
+  let isPointerDown = false;
+  let initializedListeners = false;
+
+  function renderHomeBanners() {
+    const section = document.getElementById("homeBannerShowcaseSection");
+    const viewport = document.getElementById("homeBannerViewport");
+    const track = document.getElementById("homeBannerTrack");
+    if (!section || !viewport || !track) return;
+
+    const key = (typeof KEYS !== "undefined" && KEYS.HOME_BANNERS) ? KEYS.HOME_BANNERS : "amarnath_solar_home_banners_v25";
+    const banners = getStore(key, []);
+    if (!Array.isArray(banners) || !banners.length) {
+      section.style.display = "none";
+      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      return;
+    }
+
+    section.style.display = "block";
+    // Duplicate items seamlessly if >= 2 banners for smooth infinite left-to-right auto-scroll
+    const renderItems = banners.length >= 2 ? [...banners, ...banners] : banners;
+
+    track.innerHTML = renderItems.map((b, idx) => `
+      <div class="hb-card" data-hb-idx="${idx % banners.length}">
+        <img src="${esc(b.image)}" alt="${esc(b.title || "Event Banner")}" loading="lazy" />
+        ${b.badge ? `<span class="hb-badge">${esc(b.badge)}</span>` : ""}
+        ${b.title ? `<div class="hb-caption">${esc(b.title)}</div>` : ""}
+      </div>
+    `).join("");
+
+    // Click to preview full-screen in Lightbox
+    track.onclick = (e) => {
+      const card = e.target.closest(".hb-card");
+      if (!card) return;
+      const item = banners[Number(card.dataset.hbIdx)];
+      if (!item) return;
+      const overlay = document.getElementById("lightboxOverlay");
+      const lbImg = document.getElementById("lbImg");
+      const lbTitle = document.getElementById("lbTitle");
+      const lbMeta = document.getElementById("lbMeta");
+      const lbDesc = document.getElementById("lbDesc");
+      if (overlay && lbImg) {
+        lbImg.src = item.image;
+        if (lbTitle) lbTitle.textContent = item.title || "M/S. Amarnath Solar";
+        if (lbMeta) lbMeta.textContent = item.badge || "Event & Photo Highlight";
+        if (lbDesc) lbDesc.textContent = item.subtitle || "";
+        overlay.classList.add("open");
+      }
+    };
+
+    if (!initializedListeners) {
+      initializedListeners = true;
+      const pause = (ms) => { pausedUntil = Date.now() + (ms || 2500); };
+
+      viewport.addEventListener("touchstart", () => { isPointerDown = true; pause(3000); }, { passive: true });
+      viewport.addEventListener("touchend", () => { isPointerDown = false; pause(2200); }, { passive: true });
+      viewport.addEventListener("touchcancel", () => { isPointerDown = false; pause(2200); }, { passive: true });
+      viewport.addEventListener("mouseenter", () => { isPointerDown = true; });
+      viewport.addEventListener("mouseleave", () => { isPointerDown = false; pause(1000); });
+      viewport.addEventListener("wheel", () => pause(2200), { passive: true });
+
+      const prevBtn = document.getElementById("hbPrevBtn");
+      const nextBtn = document.getElementById("hbNextBtn");
+      if (prevBtn) prevBtn.addEventListener("click", () => {
+        pause(2600);
+        viewport.scrollBy({ left: -300, behavior: "smooth" });
+      });
+      if (nextBtn) nextBtn.addEventListener("click", () => {
+        pause(2600);
+        viewport.scrollBy({ left: 300, behavior: "smooth" });
+      });
+    }
+
+    // Start smooth Left -> Right auto-scroll (content glides smoothly from left to right; starts at half-width so it flows left-to-right cleanly)
+    if (rafId) cancelAnimationFrame(rafId);
+    if (banners.length >= 2) {
+      requestAnimationFrame(() => {
+        const half = Math.floor(track.scrollWidth / 2);
+        if (viewport.scrollLeft <= 2 && half > 0) {
+          viewport.scrollLeft = half;
+        }
+        let lastTs = performance.now();
+        function tick(now) {
+          const dt = Math.min(40, now - lastTs);
+          lastTs = now;
+          const halfW = track.scrollWidth / 2;
+          if (!isPointerDown && Date.now() > pausedUntil && halfW > viewport.clientWidth) {
+            // Left-to-right visual flow (cards glide smoothly left -> right)
+            viewport.scrollLeft -= (dt * 0.042);
+            if (viewport.scrollLeft <= 1) {
+              viewport.scrollLeft = halfW;
+            }
+          }
+          rafId = requestAnimationFrame(tick);
+        }
+        rafId = requestAnimationFrame(tick);
+      });
+    }
+  }
+
+  window.renderHomeBanners = renderHomeBanners;
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", renderHomeBanners);
+  } else {
+    renderHomeBanners();
+  }
+  window.addEventListener("amarnath:cloudSynced", renderHomeBanners);
+})();

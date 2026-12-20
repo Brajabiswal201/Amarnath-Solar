@@ -634,3 +634,112 @@ document.addEventListener("DOMContentLoaded", () => {
     switchErpGroup("exec", true);
   }
 });
+
+
+// ================= v25 ADMIN HOMEPAGE BANNER & EVENT SHOWCASE MANAGER =================
+function compressImageFileToDataUrl(file, maxWidth, quality, cb) {
+  const reader = new FileReader();
+  reader.onload = function (ev) {
+    const img = new Image();
+    img.onload = function () {
+      const scale = img.width > maxWidth ? (maxWidth / img.width) : 1;
+      const w = Math.round(img.width * scale);
+      const h = Math.round(img.height * scale);
+      const canvas = document.createElement("canvas");
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, w, h);
+      cb(canvas.toDataURL("image/jpeg", quality));
+    };
+    img.onerror = function () { cb(ev.target.result); };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function renderAdminHomeBanners() {
+  const wrap = document.getElementById("adminHomeBannersList");
+  if (!wrap) return;
+  const key = (typeof KEYS !== "undefined" && KEYS.HOME_BANNERS) ? KEYS.HOME_BANNERS : "amarnath_solar_home_banners_v25";
+  const list = getStore(key, []);
+  if (!list.length) {
+    wrap.innerHTML = '<p style="color:var(--muted);font-size:0.84rem;margin:0;">No homepage banners uploaded yet. Upload a photo or event banner above to show it in the homepage auto-scroll strip.</p>';
+    return;
+  }
+  wrap.innerHTML = list.map((b, idx) => `
+    <div class="req-card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <img src="${esc(b.image)}" alt="Banner" style="width:76px;height:46px;object-fit:cover;border-radius:6px;border:1px solid var(--border);" />
+        <div>
+          <strong>${esc(b.title || "Homepage Banner #" + (idx + 1))}</strong>
+          ${b.badge ? `<span class="update-badge" style="margin-left:6px;">${esc(b.badge)}</span>` : ""}
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button type="button" class="btn btn-sm btn-outline" onclick="moveHomeBanner(${idx}, -1)">↑</button>
+        <button type="button" class="btn btn-sm btn-outline" onclick="moveHomeBanner(${idx}, 1)">↓</button>
+        <button type="button" class="btn btn-sm btn-danger" onclick="deleteHomeBanner(${b.id})">Delete</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+window.moveHomeBanner = function (idx, dir) {
+  const key = KEYS.HOME_BANNERS || "amarnath_solar_home_banners_v25";
+  const list = getStore(key, []);
+  const target = idx + dir;
+  if (target < 0 || target >= list.length) return;
+  const tmp = list[idx];
+  list[idx] = list[target];
+  list[target] = tmp;
+  setStore(key, list);
+  renderAdminHomeBanners();
+};
+
+window.deleteHomeBanner = function (id) {
+  const key = KEYS.HOME_BANNERS || "amarnath_solar_home_banners_v25";
+  const list = getStore(key, []).filter(x => String(x.id) !== String(id));
+  setStore(key, list);
+  renderAdminHomeBanners();
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+  renderAdminHomeBanners();
+  const hbForm = document.getElementById("addHomeBannerForm");
+  if (hbForm) {
+    hbForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const fileInput = document.getElementById("hbFile");
+      const urlVal = (document.getElementById("hbUrl") && document.getElementById("hbUrl").value.trim()) || "";
+      const titleVal = (document.getElementById("hbTitle") && document.getElementById("hbTitle").value.trim()) || "";
+      const badgeVal = (document.getElementById("hbBadge") && document.getElementById("hbBadge").value) || "";
+      const key = KEYS.HOME_BANNERS || "amarnath_solar_home_banners_v25";
+
+      const saveBanner = (imgData) => {
+        if (!imgData) {
+          alert("Please choose an image file or paste an Image URL.");
+          return;
+        }
+        const list = getStore(key, []);
+        list.unshift({
+          id: Date.now(),
+          image: imgData,
+          title: titleVal,
+          badge: badgeVal
+        });
+        setStore(key, list);
+        hbForm.reset();
+        renderAdminHomeBanners();
+        alert("Homepage banner published live!");
+      };
+
+      if (fileInput && fileInput.files && fileInput.files[0]) {
+        compressImageFileToDataUrl(fileInput.files[0], 1100, 0.78, saveBanner);
+      } else {
+        saveBanner(urlVal);
+      }
+    });
+  }
+});
+window.addEventListener("amarnath:cloudSynced", renderAdminHomeBanners);

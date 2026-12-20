@@ -11,7 +11,7 @@ const ALLOWED_KEYS = new Set([
   "amarnath_solar_payroll_adv_v8", "amarnath_solar_dispatch_v9", "amarnath_solar_qc_reports_v9",
   "amarnath_solar_discom_pipe_v9", "amarnath_solar_tool_issues_v9", "amarnath_solar_commissions_v9",
   "amarnath_solar_suppliers_v10", "amarnath_solar_overtime_v10", "amarnath_solar_pending_reviews_v10",
-  "amarnath_solar_role_creds_v10", "amarnath_solar_audit_log_v10", "amarnath_solar_duty_roster_v24"
+  "amarnath_solar_role_creds_v10", "amarnath_solar_audit_log_v10", "amarnath_solar_duty_roster_v24", "amarnath_solar_home_banners_v25"
 ]);
 
 function jsonRes(obj, status = 200) {

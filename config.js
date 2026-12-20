@@ -10,6 +10,7 @@ const KEYS = {
   STARS: "amarnath_solar_stars_v6",
   TEAMS: "amarnath_solar_teams_v6",
   DUTY_ROSTER: "amarnath_solar_duty_roster_v24",
+  HOME_BANNERS: "amarnath_solar_home_banners_v25",
   TESTIMONIALS: "amarnath_solar_testimonials_v6",
   GALLERY: "amarnath_solar_gallery_v6",
   SETTINGS: "amarnath_solar_settings_v6",

@@ -217,6 +217,32 @@
 
           <!-- GALLERY -->
           <div id="tab-gallery" class="tab-pane">
+            <div class="card" style="margin-bottom:22px;border-left:4px solid var(--accent);">
+              <h4 style="color:var(--primary);margin-bottom:10px;">Homepage Auto-Scroll Photo & Event Banner Showcase</h4>
+              <form id="addHomeBannerForm">
+                <div class="grid-2">
+                  <div class="form-group"><label>Upload Photo / Event Banner (Auto-Compressed)</label><input type="file" id="hbFile" accept="image/*" /></div>
+                  <div class="form-group"><label>OR Paste Image URL</label><input type="text" id="hbUrl" placeholder="https://..." /></div>
+                </div>
+                <div class="grid-2">
+                  <div class="form-group"><label>Banner / Event Title (Optional)</label><input type="text" id="hbTitle" placeholder="e.g., PM Surya Ghar Mega Camp — Basta" /></div>
+                  <div class="form-group"><label>Badge (Optional)</label>
+                    <select id="hbBadge">
+                      <option value="">No Badge</option>
+                      <option value="Event">Event</option>
+                      <option value="Special Offer">Special Offer</option>
+                      <option value="Highlight">Highlight</option>
+                      <option value="Achievement">Achievement</option>
+                      <option value="New Launch">New Launch</option>
+                    </select>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-accent btn-sm">Publish to Homepage Banner</button>
+              </form>
+              <div id="adminHomeBannersList" style="margin-top:14px;"></div>
+            </div>
+
+
             <div class="card" style="margin-bottom:20px;">
               <h4 style="color:var(--primary);margin-bottom:12px;">Add Photo to Gallery Corner</h4>
               <form id="addGalleryForm">

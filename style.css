@@ -2002,3 +2002,108 @@ body[data-page="admin"] .card {
   background: rgba(15, 76, 58, 0.09);
   color: var(--primary, #0f4c3a);
 }
+
+
+/* ================= v25 HOMEPAGE AUTO-SCROLL PHOTO & EVENT BANNER SHOWCASE ================= */
+.home-banner-showcase {
+  padding: 18px 0 10px;
+  background: #ffffff;
+  border-bottom: 1px solid rgba(15, 76, 58, 0.08);
+  overflow: hidden;
+  contain: layout style;
+}
+.home-banner-shell {
+  max-width: 1220px;
+  margin: 0 auto;
+  position: relative;
+  padding: 0 14px;
+}
+.home-banner-viewport {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  cursor: grab;
+  padding: 4px 2px 8px;
+}
+.home-banner-viewport::-webkit-scrollbar {
+  display: none;
+}
+.home-banner-viewport:active {
+  cursor: grabbing;
+}
+.home-banner-track {
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+  width: max-content;
+}
+.hb-card {
+  position: relative;
+  flex: 0 0 auto;
+  width: 320px;
+  height: 185px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #0f172a;
+  border: 1px solid rgba(15, 76, 58, 0.14);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.1);
+  cursor: pointer;
+}
+.hb-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+.hb-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(245, 158, 11, 0.94);
+  color: #0f172a;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+.hb-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 22px 12px 10px;
+  background: linear-gradient(180deg, rgba(15,23,42,0) 0%, rgba(15,23,42,0.82) 100%);
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.hb-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(15, 76, 58, 0.2);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--primary, #0f4c3a);
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+}
+.hb-prev { left: 6px; }
+.hb-next { right: 6px; }
+@media (max-width: 600px) {
+  .hb-card { width: 280px; height: 162px; border-radius: 14px; }
+  .hb-arrow { width: 30px; height: 30px; font-size: 0.8rem; }
+}
