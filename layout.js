@@ -91,7 +91,8 @@
               <div class="three-dot-wrap" id="threeDotWrap">
                 <button type="button" class="three-dot-btn" id="threeDotBtn" aria-label="Staff & Admin Menu" aria-haspopup="true" aria-expanded="false">⋮</button>
                 <div class="three-dot-menu" id="threeDotMenu" role="menu">
-                  <a href="employees.html#attendant" role="menuitem">Attendant Portal</a>
+                  <a href="employees.html" role="menuitem">Employees Corner</a>
+                  <a href="attendant.html" role="menuitem">Attendant Portal</a>
                   <a href="admin.html" role="menuitem">Admin Console</a>
                 </div>
               </div>
@@ -162,6 +163,7 @@
             <div>
               <h4>People & Portals</h4>
               <ul>
+                <li><a href="employees.html">Employees Corner</a></li>
                 <li><a href="careers.html">Careers & Partner Program</a></li>
                 <li><a href="contact.html">Contact & Free Site Survey</a></li>
                 <li><a onclick="openLegalModal('privacy')">Privacy Policy</a></li>
