@@ -590,3 +590,27 @@ document.addEventListener("DOMContentLoaded", () => {
 
   updateAdminAuthView();
 });
+
+
+// ================= v17 ENTERPRISE GROUPED ADMIN NAVIGATION =================
+window.switchErpGroup = function (groupKey, keepCurrentTab) {
+  document.querySelectorAll(".erp-group-btn").forEach(b => {
+    b.classList.toggle("active", b.getAttribute("data-erp-group") === groupKey);
+  });
+  const subBtns = Array.from(document.querySelectorAll("#erpSubtabs .tab-btn"));
+  let firstVisible = null;
+  subBtns.forEach(b => {
+    const match = b.getAttribute("data-group") === groupKey;
+    b.style.display = match ? "inline-flex" : "none";
+    if (match && !firstVisible) firstVisible = b;
+  });
+  if (!keepCurrentTab && firstVisible) {
+    firstVisible.click();
+  }
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+  if (document.getElementById("erpGroupBar")) {
+    switchErpGroup("exec", true);
+  }
+});

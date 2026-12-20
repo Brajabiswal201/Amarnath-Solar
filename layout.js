@@ -45,7 +45,6 @@
       { id: "about", label: tr("nav_about", "About Us"), href: "about.html" },
       { id: "services", label: tr("nav_services", "Services & Calc"), href: "services.html" },
       { id: "projects", label: tr("nav_projects", "Projects & Track"), href: "projects.html" },
-      { id: "employees", label: tr("nav_employees", "Employees Corner"), href: "employees.html" },
       { id: "gallery", label: tr("nav_gallery", "Gallery & Videos"), href: "gallery.html" },
       { id: "careers", label: tr("nav_careers", "Careers & Updates"), href: "careers.html" }
     ];
@@ -98,8 +97,6 @@
             ${navItems.map(item => `
               <a href="${item.href}" class="${activePage === item.id ? "active-page" : ""}">${esc(item.label)}</a>
             `).join("")}
-            <a href="employees.html#attendant">📋 Attendant Portal</a>
-            <a href="admin.html" class="${activePage === "admin" ? "active-page" : ""}">🔐 Admin Portal</a>
             <a href="contact.html" class="btn">${esc(tr("nav_cta", "Free Site Survey"))}</a>
           </div>
         </header>
@@ -135,11 +132,8 @@
             <div>
               <h4>People & Portals</h4>
               <ul>
-                <li><a href="employees.html">Employees Corner (${esc(s.workforceCount)} Staff)</a></li>
-                <li><a href="employees.html#attendant">📋 Attendant Portal (Digital Duty)</a></li>
-                <li><a href="careers.html">Careers & Partner Portal</a></li>
+                <li><a href="careers.html">Careers & Partner Program</a></li>
                 <li><a href="contact.html">Contact & Free Site Survey</a></li>
-                <li><a href="admin.html">🔐 Corporate Admin Portal</a></li>
                 <li><a onclick="openLegalModal('privacy')">Privacy Policy</a></li>
                 <li><a onclick="openLegalModal('terms')">Terms & Warranty Policy</a></li>
               </ul>

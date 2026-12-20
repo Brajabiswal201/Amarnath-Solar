@@ -80,3 +80,47 @@
   .reveal, .hero-anim { opacity: 1 !important; transform: none !important; transition: none !important; }
   .solar-stage * { animation: none !important; }
 }
+
+
+/* ================= v16 SMOOTH DIRECTIONAL TAB SWIPE ANIMATIONS ================= */
+@keyframes tabSwipeFromRight {
+  from { opacity: 0.25; transform: translate3d(34px, 0, 0); }
+  to   { opacity: 1;    transform: translate3d(0, 0, 0); }
+}
+@keyframes tabSwipeFromLeft {
+  from { opacity: 0.25; transform: translate3d(-34px, 0, 0); }
+  to   { opacity: 1;    transform: translate3d(0, 0, 0); }
+}
+
+.sec-tab-pane.active.swipe-in-right {
+  animation: tabSwipeFromRight 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.sec-tab-pane.active.swipe-in-left {
+  animation: tabSwipeFromLeft 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+#tabSwipeToast {
+  position: fixed;
+  left: 50%;
+  bottom: 76px;
+  transform: translate3d(-50%, 14px, 0);
+  background: rgba(15, 76, 58, 0.94);
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.25);
+  z-index: 9998;
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  max-width: 90vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+#tabSwipeToast.show {
+  opacity: 1;
+  transform: translate3d(-50%, 0, 0);
+}

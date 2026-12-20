@@ -17,8 +17,8 @@
     <div class="admin-shell" style="margin-top:0;">
       <div class="admin-header">
         <div>
-          <strong style="font-size:1.15rem;">🔐 M/S. Amarnath Solar — 100% Full-Control Admin Portal (v11 Cloudflare Cloud ERP)</strong>
-          <div style="font-size:0.82rem;opacity:0.88;">Edit all 4 phone numbers, hero/CEO content, 20 field teams, star performers, HR notices, gallery, projects, reviews & settings</div>
+          <strong style="font-size:1.12rem;letter-spacing:0.2px;">M/S. Amarnath Solar — Executive ERP Console</strong>
+          <div style="font-size:0.78rem;opacity:0.78;">Operations, Accounts, Workforce & Website Control</div>
         </div>
         <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;"><span class="proj-tag cloud-sync-badge" style="margin:0;background:#fef3c7;color:#92400e;">💾 Local Mode</span>
           <span id="activeRoleBadge" class="proj-tag" style="margin:0;background:#fde68a;color:#0f172a;">Role: CEO Admin</span>
@@ -30,7 +30,7 @@
       <div class="admin-body">
         <div id="adminLoginView" class="login-card">
           <h3 style="color:var(--primary);margin-bottom:6px;">Authorized Staff Login</h3>
-          <p style="font-size:0.84rem;color:var(--muted);margin-bottom:18px;">Enter your Corporate Admin credentials to manage the entire website.</p>
+          <p style="font-size:0.84rem;color:var(--muted);margin-bottom:18px;">Sign in with authorized credentials.</p>
           <form id="adminLoginForm">
             <div class="form-group"><label>Username</label><input type="text" id="loginUser" required placeholder="Enter admin username" /></div>
             <div class="form-group"><label>Password</label><input type="password" id="loginPass" required placeholder="Enter password" /></div>
@@ -49,33 +49,52 @@
             <div class="admin-stat"><small>Pending Items</small><strong id="statPending">0</strong></div>
           </div>
 
-          <div class="admin-tabs">
-            <button class="tab-btn active" onclick="switchAdminTab('ceo', this)">📊 CEO Dashboard</button>
-            <button class="tab-btn" onclick="switchAdminTab('dispatch', this)">🚚 Job Dispatch</button>
-            <button class="tab-btn" onclick="switchAdminTab('discom', this)">⚡ DISCOM Pipeline</button>
-            <button class="tab-btn" onclick="switchAdminTab('commissions', this)">🤝 Agent Commissions</button>
-            <button class="tab-btn" onclick="switchAdminTab('surveys', this)">📋 Surveys</button>
-            <button class="tab-btn" onclick="switchAdminTab('leads', this)">🤝 Leads</button>
-            <button class="tab-btn" onclick="switchAdminTab('careers', this)">💼 Careers</button>
-            <button class="tab-btn" onclick="switchAdminTab('staff', this)">👷 Staff Reqs</button>
-            <button class="tab-btn" onclick="switchAdminTab('projects', this)">🏗️ Projects</button>
-            <button class="tab-btn" onclick="switchAdminTab('gallery', this)">📸 Gallery</button>
-            <button class="tab-btn" onclick="switchAdminTab('employees', this)">👥 Employees & Teams</button>
-            <button class="tab-btn" onclick="switchAdminTab('updates', this)">📰 Updates & Reviews</button>
-            <button class="tab-btn" onclick="switchAdminTab('workers', this)">👷 Workers & ID (<span id="statWorkersCount">0</span>)</button>
-            <button class="tab-btn" onclick="switchAdminTab('attendance', this)">📅 Attendance Report</button>
-            <button class="tab-btn" onclick="switchAdminTab('trackers', this)">📍 Status Tracker</button>
-            <button class="tab-btn" onclick="switchAdminTab('tickets', this)">🛠️ Service Tickets</button>
-            <button class="tab-btn" onclick="switchAdminTab('referrals', this)">🎁 Referrals</button>
-            <button class="tab-btn" onclick="switchAdminTab('payroll', this)">💰 Salary & Payroll</button>
-            <button class="tab-btn" onclick="switchAdminTab('inventory', this)">📦 Basta Store Stock</button>
-            <button class="tab-btn" onclick="switchAdminTab('expenses', this)">🧾 Field Expenses</button>
-            <button class="tab-btn" onclick="switchAdminTab('sitesurveys', this)">📐 Survey Reports</button>
-            <button class="tab-btn" onclick="switchAdminTab('ledger', this)">📒 Payment Ledger</button>
-            <button class="tab-btn" onclick="switchAdminTab('tools', this)">📜 Warranty & WA Tools</button>
-            <button class="tab-btn" onclick="switchAdminTab('suppliers', this)">🏭 Suppliers Payable</button>
-            <button class="tab-btn" onclick="switchAdminTab('audit', this)">🛡️ Audit Log</button>
-            <button class="tab-btn" onclick="switchAdminTab('settings', this)">⚙️ Full Site Settings</button>
+          <div class="erp-nav-wrap" id="erpNavWrap">
+            <div class="erp-group-bar" id="erpGroupBar" role="tablist" aria-label="ERP Modules">
+              <button type="button" class="erp-group-btn active" data-erp-group="exec" onclick="switchErpGroup('exec')">Executive</button>
+              <button type="button" class="erp-group-btn" data-erp-group="crm" onclick="switchErpGroup('crm')">Sales & CRM</button>
+              <button type="button" class="erp-group-btn" data-erp-group="ops" onclick="switchErpGroup('ops')">Operations & Store</button>
+              <button type="button" class="erp-group-btn" data-erp-group="hr" onclick="switchErpGroup('hr')">Workforce & HR</button>
+              <button type="button" class="erp-group-btn" data-erp-group="web" onclick="switchErpGroup('web')">Website & Settings</button>
+            </div>
+
+            <div class="admin-tabs erp-subtabs" id="erpSubtabs">
+              <!-- Executive Group -->
+              <button class="tab-btn active" data-group="exec" onclick="switchAdminTab('ceo', this)">CEO Dashboard</button>
+              <button class="tab-btn" data-group="exec" onclick="switchAdminTab('ledger', this)">Payment Ledger</button>
+              <button class="tab-btn" data-group="exec" onclick="switchAdminTab('suppliers', this)">Suppliers Payable</button>
+              <button class="tab-btn" data-group="exec" onclick="switchAdminTab('audit', this)">Audit Log</button>
+
+              <!-- Sales & CRM Group -->
+              <button class="tab-btn" data-group="crm" onclick="switchAdminTab('surveys', this)">Site Surveys</button>
+              <button class="tab-btn" data-group="crm" onclick="switchAdminTab('leads', this)">Partner Leads</button>
+              <button class="tab-btn" data-group="crm" onclick="switchAdminTab('trackers', this)">Status Trackers</button>
+              <button class="tab-btn" data-group="crm" onclick="switchAdminTab('tickets', this)">Service Tickets</button>
+              <button class="tab-btn" data-group="crm" onclick="switchAdminTab('referrals', this)">Referrals</button>
+              <button class="tab-btn" data-group="crm" onclick="switchAdminTab('commissions', this)">Agent Commissions</button>
+              <button class="tab-btn" data-group="crm" onclick="switchAdminTab('tools', this)">Warranty & Docs</button>
+
+              <!-- Operations & Store Group -->
+              <button class="tab-btn" data-group="ops" onclick="switchAdminTab('dispatch', this)">Job Dispatch</button>
+              <button class="tab-btn" data-group="ops" onclick="switchAdminTab('discom', this)">DISCOM Pipeline</button>
+              <button class="tab-btn" data-group="ops" onclick="switchAdminTab('inventory', this)">Basta Store Stock</button>
+              <button class="tab-btn" data-group="ops" onclick="switchAdminTab('sitesurveys', this)">Survey Reports</button>
+              <button class="tab-btn" data-group="ops" onclick="switchAdminTab('expenses', this)">Field Expenses</button>
+
+              <!-- Workforce & HR Group -->
+              <button class="tab-btn" data-group="hr" onclick="switchAdminTab('employees', this)">Teams & Circles</button>
+              <button class="tab-btn" data-group="hr" onclick="switchAdminTab('workers', this)">Workers (<span id="statWorkersCount">0</span>)</button>
+              <button class="tab-btn" data-group="hr" onclick="switchAdminTab('attendance', this)">Attendance</button>
+              <button class="tab-btn" data-group="hr" onclick="switchAdminTab('payroll', this)">Salary & Payroll</button>
+              <button class="tab-btn" data-group="hr" onclick="switchAdminTab('staff', this)">Staff Requests</button>
+              <button class="tab-btn" data-group="hr" onclick="switchAdminTab('careers', this)">Job Applications</button>
+
+              <!-- Website & Settings Group -->
+              <button class="tab-btn" data-group="web" onclick="switchAdminTab('projects', this)">Projects</button>
+              <button class="tab-btn" data-group="web" onclick="switchAdminTab('gallery', this)">Gallery & Videos</button>
+              <button class="tab-btn" data-group="web" onclick="switchAdminTab('updates', this)">Updates & Reviews</button>
+              <button class="tab-btn" data-group="web" onclick="switchAdminTab('settings', this)">Site Settings</button>
+            </div>
           </div>
 
           
@@ -258,7 +277,7 @@
             </div>
 
             <div class="card" style="margin-bottom:20px;" id="teamEditorCard">
-              <h4 id="teamFormTitle" style="color:var(--primary);margin-bottom:10px;">Add / Edit Field Team & Circle (Syncs Everywhere on Site)</h4>
+              <h4 id="teamFormTitle" style="color:var(--primary);margin-bottom:10px;">Add / Edit Field Team & Circle</h4>
               <form id="addTeamForm">
                 <input type="hidden" id="teamEditId" value="" />
                 <div class="grid-3">

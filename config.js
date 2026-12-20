@@ -556,3 +556,138 @@ function logAdminActivity(action, detail) {
   });
   setStore(KEYS.AUDIT_LOG, logs.slice(0, 200));
 }
+
+
+// ================= v15 GLOBAL LIVE TEAMS & CIRCLES SYNC (ALL PAGES + ADMIN) =================
+function syncAllTeamSelectsAndViews() {
+  if (typeof getStore !== "function" || typeof KEYS === "undefined") return;
+  const teams = getStore(KEYS.TEAMS, DEFAULT_TEAMS);
+  const s = typeof getSettings === "function" ? getSettings() : { workforceCount: "250+" };
+
+  const statTeams = document.getElementById("statTeams");
+  if (statTeams) statTeams.textContent = teams.length + " Teams";
+  const heroTeamsStat = document.getElementById("heroTeamsStat");
+  if (heroTeamsStat) heroTeamsStat.textContent = (s.workforceCount || "250+") + " Workforce • " + teams.length + " Teams";
+
+  const homeGrid = document.getElementById("homeTeamsGrid");
+  if (homeGrid) {
+    homeGrid.innerHTML = teams.map(t => `
+      <div class="home-team-pill">
+        <strong>${esc(t.name)}</strong>
+        <span class="team-circle-badge">📍 ${esc(t.zone)}</span>
+        <small>${esc(t.structure || "1 Lead Technician + 3 Helper Techs")}</small>
+      </div>
+    `).join("");
+  }
+
+  if (typeof renderTwentyFieldTeams === "function" && document.getElementById("twentyTeamsGrid")) {
+    const dp = document.getElementById("dpTeam");
+    if (dp) dp.dataset.loaded = "";
+    renderTwentyFieldTeams();
+  }
+
+  const selectIds = ["dpTeam", "expTeam", "qcTeam", "dspTeam", "tlTeam", "chTeam"];
+  const extraOpts = '<option value="Survey Team">Survey Team</option><option value="Basta Head Office">Basta Head Office</option>';
+  selectIds.forEach(id => {
+    const sel = document.getElementById(id);
+    if (!sel) return;
+    const prevVal = sel.value;
+    sel.innerHTML = teams.map(t => `<option value="${esc(t.name)}">${esc(t.name)} (${esc(t.zone)})</option>`).join("") + extraOpts;
+    if (prevVal && Array.from(sel.options).some(o => o.value === prevVal)) {
+      sel.value = prevVal;
+    }
+  });
+}
+
+document.addEventListener("DOMContentLoaded", syncAllTeamSelectsAndViews);
+window.addEventListener("amarnath:cloudSynced", syncAllTeamSelectsAndViews);
+
+
+// ================= v16 UNIVERSAL LEFT/RIGHT SWIPE FOR ALL TABBED PAGES =================
+(function initUniversalTabSwipe() {
+  let toastTimer = null;
+
+  function showSwipeToast(text) {
+    let el = document.getElementById("tabSwipeToast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "tabSwipeToast";
+      document.body.appendChild(el);
+    }
+    el.textContent = text;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 950);
+  }
+
+  function getActiveTabGroup() {
+    const activePane = document.querySelector(".sec-tab-pane.active[data-pane-group]");
+    if (!activePane) return null;
+    const group = activePane.getAttribute("data-pane-group");
+    const buttons = Array.from(document.querySelectorAll('.sec-tab-btn[data-tab-group="' + group + '"]'))
+      .filter(b => b.offsetParent !== null);
+    if (buttons.length < 2) return null;
+    const activeIdx = buttons.findIndex(b => b.classList.contains("active"));
+    return { group, buttons, activeIdx: activeIdx >= 0 ? activeIdx : 0 };
+  }
+
+  function stepTab(dir) {
+    const info = getActiveTabGroup();
+    if (!info) return false;
+    const nextIdx = (info.activeIdx + dir + info.buttons.length) % info.buttons.length;
+    const targetBtn = info.buttons[nextIdx];
+    if (!targetBtn) return false;
+
+    // Trigger existing onclick handler cleanly so all page-specific hooks run
+    targetBtn.click();
+
+    // Apply smooth GPU directional slide-in animation on newly active pane
+    const newPane = document.querySelector('.sec-tab-pane.active[data-pane-group="' + info.group + '"]');
+    if (newPane) {
+      newPane.classList.remove("swipe-in-right", "swipe-in-left");
+      void newPane.offsetWidth;
+      newPane.classList.add(dir > 0 ? "swipe-in-right" : "swipe-in-left");
+    }
+
+    // Keep active tab pill neatly visible
+    try {
+      targetBtn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    } catch (_) {}
+
+    const label = (targetBtn.textContent || "").trim();
+    showSwipeToast(label + "  (" + (nextIdx + 1) + "/" + info.buttons.length + ")");
+    return true;
+  }
+
+  function shouldIgnoreTarget(target) {
+    if (!target || !target.closest) return true;
+    // Do not hijack Home Functions Carousel, sliders, inputs, or scrollable tables
+    if (target.closest("#fnViewport, input, textarea, select, .ba-wrap, #baSlider, .comp-table-wrap, .table-wrap, .lightbox-overlay")) {
+      return true;
+    }
+    return false;
+  }
+
+  let sx = 0, sy = 0, tracking = false;
+
+  document.addEventListener("touchstart", (e) => {
+    if (e.touches.length !== 1) return;
+    if (!getActiveTabGroup()) return;
+    if (shouldIgnoreTarget(e.target)) return;
+    sx = e.touches[0].clientX;
+    sy = e.touches[0].clientY;
+    tracking = true;
+  }, { passive: true });
+
+  document.addEventListener("touchend", (e) => {
+    if (!tracking || !e.changedTouches || !e.changedTouches.length) return;
+    tracking = false;
+    const dx = e.changedTouches[0].clientX - sx;
+    const dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) >= 58 && Math.abs(dx) > Math.abs(dy) * 1.45) {
+      stepTab(dx < 0 ? 1 : -1);
+    }
+  }, { passive: true });
+
+  document.addEventListener("touchcancel", () => { tracking = false; }, { passive: true });
+})();
