@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>HR & Operations Portal | M/S. Amarnath Solar</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0f4c3a" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="animations.css" />
+</head>
+<body data-page="admin" data-portal="hr">
+  <div id="siteHeader"></div>
+
+  <section class="container" style="padding-top:32px;">
+    <div class="admin-shell" style="margin-top:0;">
+      <div class="admin-header">
+        <div>
+          <strong style="font-size:1.12rem;letter-spacing:0.2px;">M/S. Amarnath Solar — HR & Operations Portal</strong>
+          <div style="font-size:0.78rem;opacity:0.78;">Workforce, Teams & Circles, Attendance & Field Operations</div>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;"><span class="proj-tag cloud-sync-badge" style="margin:0;background:#fef3c7;color:#92400e;">💾 Local Mode</span>
+          <span id="activeRoleBadge" class="proj-tag" style="margin:0;background:#fde68a;color:#0f172a;">Role: HR & Operations</span>
+          <a href="index.html" class="btn btn-sm" style="background:rgba(255,255,255,0.18);">← Back to Website</a>
+          <button id="logoutBtn" class="btn btn-sm btn-accent" style="display:none;" onclick="adminLogout()">Logout</button>
+        </div>
+      </div>
+
+      <div class="admin-body">
+        <div id="adminLoginView" class="login-card">
+          <h3 style="color:var(--primary);margin-bottom:6px;">HR & Operations Login</h3>
+          <p style="font-size:0.84rem;color:var(--muted);margin-bottom:18px;">Sign in with authorized credentials.</p>
+          <form id="adminLoginForm">
+            <div class="form-group"><label>Username</label><input type="text" id="loginUser" required placeholder="Enter HR username" /></div>
+            <div class="form-group"><label>Password</label><input type="password" id="loginPass" required placeholder="Enter password" /></div>
+            <div id="loginError" style="color:var(--danger);font-size:0.85rem;margin-bottom:10px;display:none;"></div>
+            <button type="submit" class="btn" style="width:100%;">Login to HR Portal</button>
+          </form>
+        </div>
+
+        <div id="adminDashView" style="display:none;">
+          <div class="admin-stats">
+            <div class="admin-stat"><small>Site Surveys</small><strong id="statSurveys">0</strong></div>
+            <div class="admin-stat"><small>Partner Leads</small><strong id="statLeads">0</strong></div>
+            <div class="admin-stat"><small>Job Apps</small><strong id="statCareers">0</strong></div>
+            <div class="admin-stat"><small>Staff Requests</small><strong id="statStaffReq">0</strong></div>
+            <div class="admin-stat"><small>Gallery Photos</small><strong id="statGallery">0</strong></div>
+            <div class="admin-stat"><small>Pending Items</small><strong id="statPending">0</strong></div>
+          </div>
+
+          <div class="erp-nav-wrap" id="erpNavWrap">
+            <div class="erp-group-bar" id="erpGroupBar" role="tablist" aria-label="ERP Modules">
+              <button type="button" class="erp-group-btn active" data-erp-group="exec" onclick="switchErpGroup('exec')">Executive</button>
+              <button type="button" class="erp-group-btn" data-erp-group="crm" onclick="switchErpGroup('crm')">Sales & CRM</button>
+              <button type="button" class="erp-group-btn" data-erp-group="ops" onclick="switchErpGroup('ops')">Operations & Store</button>
+              <button type="button" class="erp-group-btn" data-erp-group="hr" onclick="switchErpGroup('hr')">Workforce & HR</button>
+              <button type="button" class="erp-group-btn" data-erp-group="web" onclick="switchErpGroup('web')">Website & Settings</button>
+            </div>
+
+            <div class="admin-tabs erp-subtabs" id="erpSubtabs">
+              <!-- Executive Group -->
+              <button class="tab-btn active" data-group="exec" onclick="switchAdminTab('ceo', this)">CEO Dashboard</button>
+              <button class="tab-btn" data-group="exec" onclick="switchAdminTab('ledger', this)">Payment Ledger</button>
+              <button class="tab-btn" data-group="exec" onclick="switchAdminTab('suppliers', this)">Suppliers Payable</button>
+              <button class="tab-btn" data-group="exec" onclick="switchAdminTab('audit', this)">Audit Log</button>
+
+              <!-- Sales & CRM Group -->
+              <button class="tab-btn" data-group="crm" onclick="switchAdminTab('surveys', this)">Site Surveys</button>
+              <button class="tab-btn" data-group="crm" onclick="switchAdminTab('leads', this)">Partner Leads</button>
+              <button class="tab-btn" data-group="crm" onclick="switchAdminTab('trackers', this)">Status Trackers</button>
+              <button class="tab-btn" data-group="crm" onclick="switchAdminTab('tickets', this)">Service Tickets</button>
+              <button class="tab-btn" data-group="crm" onclick="switchAdminTab('referrals', this)">Referrals</button>
+              <button class="tab-btn" data-group="crm" onclick="switchAdminTab('commissions', this)">Agent Commissions</button>
+              <button class="tab-btn" data-group="crm" onclick="switchAdminTab('tools', this)">Warranty & Docs</button>
+
+              <!-- Operations & Store Group -->
+              <button class="tab-btn" data-group="ops" onclick="switchAdminTab('dispatch', this)">Job Dispatch</button>
+              <button class="tab-btn" data-group="ops" onclick="switchAdminTab('discom', this)">DISCOM Pipeline</button>
+              <button class="tab-btn" data-group="ops" onclick="switchAdminTab('inventory', this)">Basta Store Stock</button>
+              <button class="tab-btn" data-group="ops" onclick="switchAdminTab('sitesurveys', this)">Survey Reports</button>
+              <button class="tab-btn" data-group="ops" onclick="switchAdminTab('expenses', this)">Field Expenses</button>
+
+              <!-- Workforce & HR Group -->
+              <button class="tab-btn" data-group="hr" onclick="switchAdminTab('employees', this)">Teams & Circles</button>
+              <button class="tab-btn" data-group="hr" onclick="switchAdminTab('workers', this)">Workers (<span id="statWorkersCount">0</span>)</button>
+              <button class="tab-btn" data-group="hr" onclick="switchAdminTab('attendance', this)">Attendance</button>
+              <button class="tab-btn" data-group="hr" onclick="switchAdminTab('payroll', this)">Salary & Payroll</button>
+              <button class="tab-btn" data-group="hr" onclick="switchAdminTab('staff', this)">Staff Requests</button>
+              <button class="tab-btn" data-group="hr" onclick="switchAdminTab('careers', this)">Job Applications</button>
+
+              <!-- Website & Settings Group -->
+              <button class="tab-btn" data-group="web" onclick="switchAdminTab('projects', this)">Projects</button>
+              <button class="tab-btn" data-group="web" onclick="switchAdminTab('gallery', this)">Gallery & Videos</button>
+              <button class="tab-btn" data-group="web" onclick="switchAdminTab('updates', this)">Updates & Reviews</button>
+              <button class="tab-btn" data-group="web" onclick="switchAdminTab('settings', this)">Site Settings</button>
+            </div>
+          </div>
+
+          
+          <!-- CEO EXECUTIVE KPI & REVENUE DASHBOARD -->
+          <div id="tab-ceo" class="tab-pane active">
+            <div style="margin-bottom:14px;">
+              <h4 style="color:var(--primary);margin:0;">📊 CEO Executive KPI & Revenue Dashboard — Mr. Arup Pradhan</h4>
+              <small style="color:var(--muted);">Real-time operational pulse across Projects, Accounts, Attendance, Dispatches, Tickets & Channel Partners.</small>
+            </div>
+            <div id="ceoDashboardContent"></div>
+          </div>
+
+          <!-- DAILY FIELD TEAM JOB DISPATCH BOARD & QC HANDOVER LOGS -->
+          <div id="tab-dispatch" class="tab-pane">
+            <div class="card" style="margin-bottom:18px;">
+              <h4 style="color:var(--primary);margin-bottom:10px;">🚚 Schedule Field Team Daily Job Dispatch (Head of Technician)</h4>
+              <form id="addDispatchForm">
+                <div class="grid-3">
+                  <div class="form-group"><label>Dispatch Date *</label><input type="date" id="dspDate" required /></div>
+                  <div class="form-group"><label>Assign Team *</label><select id="dspTeam"><option value="Field Team #01">Field Team #01</option><option value="Field Team #02">Field Team #02</option><option value="Field Team #03">Field Team #03</option><option value="Field Team #04">Field Team #04</option><option value="Field Team #05">Field Team #05</option><option value="Survey Team">Survey Team</option><option value="Field Team #20 (O&M)">Field Team #20 (O&M)</option></select></div>
+                  <div class="form-group"><label>Plant Capacity *</label><input type="text" id="dspKw" required placeholder="e.g., 3 kW" /></div>
+                </div>
+                <div class="grid-3">
+                  <div class="form-group"><label>Customer Name *</label><input type="text" id="dspCust" required /></div>
+                  <div class="form-group"><label>Site Location *</label><input type="text" id="dspSite" required placeholder="Town, District" /></div>
+                  <div class="form-group"><label>Assigned Task *</label><input type="text" id="dspTask" required placeholder="Structure / Wiring / Net Meter" /></div>
+                </div>
+                <button type="submit" class="btn btn-accent btn-sm">Assign Job to Field Team</button>
+              </form>
+            </div>
+            <div style="text-align:right;margin-bottom:10px;"><button class="btn btn-sm btn-outline" onclick="exportTableCSV('DISPATCH', 'amarnath-job-dispatch.csv')">⬇ Export Dispatch Sheet CSV</button></div>
+            <div id="adminDispatchList" style="margin-bottom:24px;"></div>
+            <h4 style="color:var(--primary);margin-bottom:10px;">✅ Submitted Site Quality & Handover Checklists (Lead Technicians)</h4>
+            <div id="adminQcList"></div>
+          </div>
+
+          <!-- DISCOM & PM SURYA GHAR PAPERWORK PIPELINE -->
+          <div id="tab-discom" class="tab-pane">
+            <div class="card" style="margin-bottom:18px;">
+              <h4 style="color:var(--primary);margin-bottom:10px;">⚡ Add DISCOM & PM Surya Ghar Paperwork Filing (Office Staff)</h4>
+              <form id="addDiscomPipeForm">
+                <div class="grid-3">
+                  <div class="form-group"><label>National Portal ID *</label><input type="text" id="dpPortalId" required placeholder="PMSG-OD-2026-..." /></div>
+                  <div class="form-group"><label>Customer Name *</label><input type="text" id="dpCust" required /></div>
+                  <div class="form-group"><label>DISCOM</label><select id="dpDiscom"><option value="TPNODL">TPNODL</option><option value="TPCODL">TPCODL</option><option value="TPWODL">TPWODL</option><option value="TPSODL">TPSODL</option></select></div>
+                </div>
+                <div class="grid-3">
+                  <div class="form-group"><label>Capacity *</label><input type="text" id="dpKw" required placeholder="3 kW" /></div>
+                  <div class="form-group"><label>Feasibility</label><select id="dpFeas"><option value="Pending">Pending</option><option value="Approved">Approved</option></select></div>
+                  <div class="form-group"><label>Net-Meter Agreement</label><select id="dpAgr"><option value="Pending">Pending</option><option value="Signed">Signed</option></select></div>
+                </div>
+                <button type="submit" class="btn btn-accent btn-sm">Add to Paperwork Pipeline</button>
+              </form>
+            </div>
+            <div style="text-align:right;margin-bottom:10px;"><button class="btn btn-sm btn-outline" onclick="exportTableCSV('DISCOM_PIPE', 'amarnath-discom-pipeline.csv')">⬇ Export DISCOM Pipeline CSV</button></div>
+            <div id="adminDiscomList"></div>
+          </div>
+
+          <!-- CHANNEL PARTNER & AGENT COMMISSION LEDGER -->
+          <div id="tab-commissions" class="tab-pane">
+            <div class="card" style="margin-bottom:18px;">
+              <h4 style="color:var(--primary);margin-bottom:10px;">🤝 Add Channel Partner / Agent Commission Order</h4>
+              <form id="addCommissionForm">
+                <div class="grid-3">
+                  <div class="form-group"><label>Partner / Agent Name *</label><input type="text" id="cmPartner" required /></div>
+                  <div class="form-group"><label>Partner Mobile *</label><input type="tel" id="cmPhone" required /></div>
+                  <div class="form-group"><label>Customer Name *</label><input type="text" id="cmCust" required /></div>
+                </div>
+                <div class="grid-3">
+                  <div class="form-group"><label>Order Capacity (kW) *</label><input type="number" id="cmKw" required value="3" /></div>
+                  <div class="form-group"><label>Commission Rate (₹/kW) *</label><input type="number" id="cmRate" required value="2000" /></div>
+                  <div class="form-group"><label>Paid So Far (₹)</label><input type="number" id="cmPaid" value="0" /></div>
+                </div>
+                <button type="submit" class="btn btn-accent btn-sm">Add Commission Entry</button>
+              </form>
+            </div>
+            <div style="text-align:right;margin-bottom:10px;"><button class="btn btn-sm btn-outline" onclick="exportTableCSV('COMMISSIONS', 'amarnath-partner-commissions.csv')">⬇ Export Commissions CSV</button></div>
+            <div id="adminCommissionsList"></div>
+          </div>
+
+          <div id="tab-surveys" class="tab-pane">
+            <div style="text-align:right;margin-bottom:12px;"><button class="btn btn-sm btn-outline" onclick="exportTableCSV('SURVEYS', 'amarnath-surveys.csv')">⬇ Export Surveys CSV</button></div>
+            <div id="adminSurveysList"></div>
+          </div>
+          <div id="tab-leads" class="tab-pane">
+            <div style="text-align:right;margin-bottom:12px;"><button class="btn btn-sm btn-outline" onclick="exportTableCSV('LEADS', 'amarnath-leads.csv')">⬇ Export Leads CSV</button></div>
+            <div id="adminLeadsList"></div>
+          </div>
+          <div id="tab-careers" class="tab-pane">
+            <div style="text-align:right;margin-bottom:12px;"><button class="btn btn-sm btn-outline" onclick="exportTableCSV('CAREERS', 'amarnath-careers.csv')">⬇ Export Careers CSV</button></div>
+            <div id="adminCareersList"></div>
+          </div>
+          <div id="tab-staff" class="tab-pane">
+            <div style="text-align:right;margin-bottom:12px;"><button class="btn btn-sm btn-outline" onclick="exportTableCSV('STAFF_REQUESTS', 'amarnath-staff-requests.csv')">⬇ Export Staff Requests CSV</button></div>
+            <div id="adminStaffList"></div>
+          </div>
+
+          <!-- PROJECTS -->
+          <div id="tab-projects" class="tab-pane">
+            <div class="card" style="margin-bottom:20px;">
+              <h4 style="color:var(--primary);margin-bottom:12px;">Add Completed Project</h4>
+              <form id="addProjectForm">
+                <div class="grid-3">
+                  <div class="form-group"><label>Project Title *</label><input type="text" id="projTitle" required placeholder="e.g., 10 kW Hospital Rooftop" /></div>
+                  <div class="form-group"><label>Capacity *</label><input type="text" id="projCap" required placeholder="e.g., 10 kW" /></div>
+                  <div class="form-group"><label>Category</label><select id="projCat"><option value="Residential">Residential</option><option value="Commercial">Commercial</option><option value="Industrial">Industrial</option></select></div>
+                </div>
+                <div class="grid-3">
+                  <div class="form-group"><label>Location *</label><input type="text" id="projLoc" required placeholder="e.g., Basta, Balasore" /></div>
+                  <div class="form-group"><label>DISCOM</label><select id="projDiscom"><option value="TPNODL">TPNODL</option><option value="TPCODL">TPCODL</option><option value="TPWODL">TPWODL</option><option value="TPSODL">TPSODL</option></select></div>
+                  <div class="form-group"><label>Executed By Team</label><input type="text" id="projTeam" placeholder="e.g., Field Team #05" /></div>
+                </div>
+                <div class="form-group"><label>Photo URL (Optional)</label><input type="text" id="projImg" placeholder="https://... or leave blank" /></div>
+                <div class="form-group"><label>Description *</label><textarea id="projDesc" rows="2" required></textarea></div>
+                <button type="submit" class="btn btn-accent">Add Project Live</button>
+              </form>
+            </div>
+            <div id="adminProjectsList"></div>
+          </div>
+
+          <!-- GALLERY -->
+          <div id="tab-gallery" class="tab-pane">
+            <div class="card" style="margin-bottom:20px;">
+              <h4 style="color:var(--primary);margin-bottom:12px;">Add Photo to Gallery Corner</h4>
+              <form id="addGalleryForm">
+                <div class="grid-3">
+                  <div class="form-group"><label>Photo Title *</label><input type="text" id="galTitle" required placeholder="e.g., Team #09 Installation" /></div>
+                  <div class="form-group"><label>Category</label><select id="galCat"><option value="Field Teams">Field Teams</option><option value="Survey Team">Survey Team</option><option value="Completed Rooftops">Completed Rooftops</option><option value="Office & Leadership">Office & Leadership</option><option value="Safety & Events">Safety & Events</option></select></div>
+                  <div class="form-group"><label>Location *</label><input type="text" id="galLoc" required placeholder="e.g., Basta, Balasore" /></div>
+                </div>
+                <div class="grid-2">
+                  <div class="form-group"><label>Upload Image (Max 1.5 MB)</label><input type="file" id="galFile" accept="image/*" /></div>
+                  <div class="form-group"><label>OR Paste Image URL</label><input type="text" id="galUrl" placeholder="https://..." /></div>
+                </div>
+                <div class="form-group"><label>Caption *</label><textarea id="galDesc" rows="2" required></textarea></div>
+                <button type="submit" class="btn btn-accent">Publish Photo</button>
+              </form>
+            </div>
+            <div id="adminGalleryList"></div>
+            <div class="card" style="margin:24px 0 18px;">
+              <h4 style="color:var(--primary);margin-bottom:12px;">🎬 Add YouTube Video / Site Reel to Gallery</h4>
+              <form id="addVideoForm">
+                <div class="grid-3">
+                  <div class="form-group"><label>Video Title *</label><input type="text" id="vidTitle" required placeholder="e.g., 3 kW Installation at Basta" /></div>
+                  <div class="form-group"><label>Category</label><select id="vidCat"><option value="Installation Guide">Installation Guide</option><option value="Customer Review">Customer Review</option><option value="Safety & Tech">Safety & Tech</option><option value="Field Team Reel">Field Team Reel</option></select></div>
+                  <div class="form-group"><label>Location</label><input type="text" id="vidLoc" placeholder="e.g., Basta, Balasore" /></div>
+                </div>
+                <div class="form-group"><label>YouTube / Shorts URL *</label><input type="url" id="vidUrl" required placeholder="https://www.youtube.com/watch?v=... or https://youtube.com/shorts/..." /></div>
+                <div class="form-group"><label>Short Description</label><input type="text" id="vidDesc" placeholder="Brief description of the video" /></div>
+                <button type="submit" class="btn btn-accent btn-sm">Publish Video</button>
+              </form>
+            </div>
+            <div id="adminVideosList"></div>
+          </div>
+
+          <!-- EMPLOYEES CORNER FULL MANAGER (HR NOTICES + STAR PERFORMERS + 20 FIELD TEAMS) -->
+          <div id="tab-employees" class="tab-pane">
+            <div class="grid-2" style="align-items:start;margin-bottom:20px;">
+              <div class="card">
+                <h4 style="color:var(--primary);margin-bottom:10px;">Post HR Notice / Circular</h4>
+                <form id="addHRNoticeForm">
+                  <div class="form-group"><label>Notice Title *</label><input type="text" id="hrTitle" required /></div>
+                  <div class="form-group"><label>Tag</label><select id="hrTag"><option value="Duty & Attendance">Duty & Attendance</option><option value="Safety Mandatory">Safety Mandatory</option><option value="HR & Accounts">HR & Accounts</option><option value="Holiday Notice">Holiday Notice</option></select></div>
+                  <div class="form-group"><label>Details *</label><textarea id="hrDesc" rows="2" required></textarea></div>
+                  <button type="submit" class="btn btn-accent btn-sm">Publish HR Notice</button>
+                </form>
+              </div>
+              <div class="card">
+                <h4 style="color:var(--primary);margin-bottom:10px;">Add Star Performer</h4>
+                <form id="addStarForm">
+                  <div class="form-group"><label>Award Title *</label><input type="text" id="starAward" required placeholder="e.g., Best Technician of the Month" /></div>
+                  <div class="grid-2">
+                    <div class="form-group"><label>Name / Team *</label><input type="text" id="starName" required /></div>
+                    <div class="form-group"><label>Role *</label><input type="text" id="starRole" required /></div>
+                  </div>
+                  <div class="form-group"><label>Achievement Note *</label><textarea id="starNote" rows="2" required></textarea></div>
+                  <button type="submit" class="btn btn-accent btn-sm">Add Star Performer</button>
+                </form>
+              </div>
+            </div>
+
+            <div class="card" style="margin-bottom:20px;" id="teamEditorCard">
+              <h4 id="teamFormTitle" style="color:var(--primary);margin-bottom:10px;">Add / Edit Field Team & Circle</h4>
+              <form id="addTeamForm">
+                <input type="hidden" id="teamEditId" value="" />
+                <div class="grid-3">
+                  <div class="form-group"><label>Team Name *</label><input type="text" id="teamName" required placeholder="e.g., Field Team #01" /></div>
+                  <div class="form-group"><label>Circle / Operating Zone *</label><input type="text" id="teamZone" required placeholder="e.g., Balasore Circle" /></div>
+                  <div class="form-group"><label>Team Structure</label><input type="text" id="teamStruct" value="1 Lead Technician + 3 Helper Techs" /></div>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="submit" id="teamSubmitBtn" class="btn btn-sm">Add Field Team</button>
+                  <button type="button" id="teamCancelEditBtn" class="btn btn-outline btn-sm" style="display:none;" onclick="cancelEditTeam()">Cancel Edit</button>
+                </div>
+              </form>
+            </div>
+
+            <h4 style="color:var(--primary);margin-bottom:8px;">Active HR Notices</h4>
+            <div id="adminHRNoticesList" style="margin-bottom:18px;"></div>
+            <h4 style="color:var(--primary);margin-bottom:8px;">Star Performers</h4>
+            <div id="adminStarsList" style="margin-bottom:18px;"></div>
+            <h4 style="color:var(--primary);margin-bottom:8px;">Field Teams Roster</h4>
+            <div id="adminTeamsList"></div>
+          </div>
+
+          <!-- UPDATES & CUSTOMER TESTIMONIALS -->
+          <div id="tab-updates" class="tab-pane">
+            <div class="grid-2" style="align-items:start;margin-bottom:20px;">
+              <div class="card">
+                <h4 style="color:var(--primary);margin-bottom:10px;">Publish Public Update</h4>
+                <form id="addUpdateForm">
+                  <div class="form-group"><label>Title *</label><input type="text" id="updTitle" required /></div>
+                  <div class="form-group"><label>Tag</label><select id="updTag"><option value="Subsidy News">Subsidy News</option><option value="Company Milestone">Company Milestone</option><option value="Corporate Offer">Corporate Offer</option><option value="Partner Notice">Partner Notice</option></select></div>
+                  <div class="form-group"><label>Description *</label><textarea id="updDesc" rows="2" required></textarea></div>
+                  <button type="submit" class="btn btn-accent btn-sm">Publish Update</button>
+                </form>
+              </div>
+              <div class="card">
+                <h4 style="color:var(--primary);margin-bottom:10px;">Add Customer Testimonial (Home)</h4>
+                <form id="addTestimonialForm">
+                  <div class="grid-2">
+                    <div class="form-group"><label>Customer Name *</label><input type="text" id="testName" required /></div>
+                    <div class="form-group"><label>System & City *</label><input type="text" id="testMeta" required placeholder="e.g., 3 kW • Balasore" /></div>
+                  </div>
+                  <div class="form-group"><label>Review Text *</label><textarea id="testQuote" rows="2" required></textarea></div>
+                  <button type="submit" class="btn btn-accent btn-sm">Publish Review</button>
+                </form>
+              </div>
+            </div>
+            <h4 style="color:var(--primary);margin-bottom:8px;">Published Updates</h4>
+            <div id="adminUpdatesList" style="margin-bottom:18px;"></div>
+            <h4 style="color:var(--primary);margin-bottom:8px;">Customer Testimonials</h4>
+            <div id="adminTestimonialsList"></div>
+            <div class="card" style="margin-top:18px;">
+              <h4 style="color:var(--primary);margin-bottom:10px;">⭐ Pending Customer 5-Star Reviews (Approve to Publish Live)</h4>
+              <div id="adminPendingReviewsList"></div>
+            </div>
+          </div>
+
+
+          <!-- WORKERS MASTER & PRINTABLE ID CARDS (ADMIN ONLY ENTRY) -->
+          <div id="tab-workers" class="tab-pane">
+            <div class="grid-2" style="margin-bottom:20px;align-items:start;">
+              <div class="card">
+                <h4 style="color:var(--primary);margin-bottom:10px;">Add New Worker (Visible in Attendant Portal)</h4>
+                <form id="addWorkerForm">
+                  <div class="grid-2">
+                    <div class="form-group"><label>Worker Full Name *</label><input type="text" id="wrkName" required placeholder="e.g., Bikash Jena" /></div>
+                    <div class="form-group"><label>Emp ID (Auto if blank)</label><input type="text" id="wrkId" placeholder="e.g., AS-W013" /></div>
+                  </div>
+                  <div class="grid-2">
+                    <div class="form-group"><label>Role / Designation *</label><input type="text" id="wrkRole" required placeholder="Lead Technician / Helper Tech" /></div>
+                    <div class="form-group"><label>Team / Department *</label><input type="text" id="wrkTeam" required placeholder="Field Team #01 / Survey / Office" /></div>
+                  </div>
+                  <div class="grid-2">
+                    <div class="form-group"><label>Mobile Number</label><input type="tel" id="wrkPhone" placeholder="10-digit mobile" /></div>
+                    <div class="form-group"><label>Blood Group</label><input type="text" id="wrkBlood" placeholder="e.g., O+" /></div>
+                  </div>
+                  <button type="submit" class="btn btn-accent btn-sm">Add Worker to Master List</button>
+                </form>
+              </div>
+              <div class="card">
+                <h4 style="color:var(--primary);margin-bottom:10px;">Bulk Add Workers (Fast Entry for 250+ Staff)</h4>
+                <p style="font-size:0.82rem;color:var(--muted);margin-bottom:8px;">Paste one worker per line: <code>Name, Role, Team, Phone</code></p>
+                <form id="bulkWorkerForm">
+                  <div class="form-group"><textarea id="bulkWorkersText" rows="5" placeholder="Raju Das, Helper Technician, Field Team #04, 9861000001&#10;Sanjay Behera, Lead Technician, Field Team #05, 9861000002"></textarea></div>
+                  <button type="submit" class="btn btn-sm">Bulk Import Workers</button>
+                </form>
+              </div>
+            </div>
+            <div id="adminWorkersList"></div>
+          </div>
+
+          <!-- DIGITAL ATTENDANCE DASHBOARD & CSV EXPORT -->
+          <div id="tab-attendance" class="tab-pane">
+            <div class="card" style="margin-bottom:18px;border:2px solid var(--primary);">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+                <div>
+                  <h4 style="color:var(--primary);margin:0;">📆 Monthly Attendance Register Matrix (✔ Present / ❌ Absent / ½ Half-Day)</h4>
+                  <small style="color:var(--muted);">Select Month & Year — Column = Days of Month, Row = Worker Name with ✔ / ❌ marks (Excel UTF-8 Ready).</small>
+                </div>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+                  <input type="month" id="adminAttMonth" onchange="renderMonthlyAttendanceMatrix()" style="padding:7px 10px;border:1px solid var(--border);border-radius:8px;font-weight:700;" />
+                  <button class="btn btn-sm btn-accent" onclick="exportMonthlyAttendanceMatrixCSV()">⬇ Download Monthly CSV (✔ / ❌)</button>
+                </div>
+              </div>
+              <div id="adminMonthlyMatrixWrap"></div>
+            </div>
+
+            <div class="card" style="margin-bottom:18px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+                <h4 style="color:var(--primary);margin:0;">📅 Daily Attendance Sheet (Marked by Attendant)</h4>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+                  <input type="date" id="adminAttDate" onchange="renderAdminAttendance()" style="padding:7px 10px;border:1px solid var(--border);border-radius:8px;font-weight:700;" />
+                  <button class="btn btn-sm btn-accent" onclick="exportAttendanceCSV()">⬇ Export Attendance Excel (CSV)</button>
+                </div>
+              </div>
+              <div id="adminAttendanceDaily"></div>
+            </div>
+            <div class="card">
+              <h4 style="color:var(--primary);margin-bottom:10px;">📊 Cumulative Worker-Wise Attendance Summary (For Accountant / Payroll)</h4>
+              <div id="adminAttendanceSummary"></div>
+            </div>
+          </div>
+
+          <!-- CUSTOMER STATUS TRACKER ADMIN -->
+          <div id="tab-trackers" class="tab-pane">
+            <div class="card" style="margin-bottom:20px;">
+              <h4 style="color:var(--primary);margin-bottom:12px;">Add Customer Installation & Subsidy Tracker</h4>
+              <form id="addTrackerForm">
+                <div class="grid-3">
+                  <div class="form-group"><label>Application ID *</label><input type="text" id="trkAppId" required placeholder="e.g., AS-2026-104" /></div>
+                  <div class="form-group"><label>Customer Name *</label><input type="text" id="trkName" required /></div>
+                  <div class="form-group"><label>Mobile Number *</label><input type="tel" id="trkPhone" required /></div>
+                </div>
+                <div class="grid-3">
+                  <div class="form-group"><label>DISCOM</label><select id="trkDiscom"><option value="TPNODL">TPNODL</option><option value="TPCODL">TPCODL</option><option value="TPWODL">TPWODL</option><option value="TPSODL">TPSODL</option></select></div>
+                  <div class="form-group"><label>System Capacity *</label><input type="text" id="trkCap" required placeholder="e.g., 3 kW Residential" /></div>
+                  <div class="form-group"><label>Current Stage</label><select id="trkStage"><option value="1">1. Site Survey Done</option><option value="2">2. DISCOM Approved</option><option value="3">3. Installation Done</option><option value="4">4. Net Meter Installed</option><option value="5">5. Subsidy Credited</option></select></div>
+                </div>
+                <div class="form-group"><label>Status Note</label><input type="text" id="trkNote" placeholder="e.g., Field Team #02 scheduled for installation..." /></div>
+                <button type="submit" class="btn btn-accent btn-sm">Save Tracker Record</button>
+              </form>
+            </div>
+            <div id="adminTrackersList"></div>
+          </div>
+
+          <!-- SERVICE TICKETS ADMIN -->
+          <div id="tab-tickets" class="tab-pane">
+            <div style="text-align:right;margin-bottom:12px;"><button class="btn btn-sm btn-outline" onclick="exportTableCSV('TICKETS', 'amarnath-service-tickets.csv')">⬇ Export Tickets CSV</button></div>
+            <div id="adminTicketsList"></div>
+          </div>
+
+          <!-- REFER & EARN LEADS ADMIN -->
+          <div id="tab-referrals" class="tab-pane">
+            <div style="text-align:right;margin-bottom:12px;"><button class="btn btn-sm btn-outline" onclick="exportTableCSV('REFERRALS', 'amarnath-referrals.csv')">⬇ Export Referrals CSV</button></div>
+            <div id="adminReferralsList"></div>
+          </div>
+
+
+          <!-- SALARY & PAYROLL AUTO-CALCULATOR -->
+          <div id="tab-payroll" class="tab-pane">
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+                <div>
+                  <h4 style="color:var(--primary);margin:0;">💰 Auto Salary & Payroll Calculator (Linked to Monthly Attendance)</h4>
+                  <small style="color:var(--muted);">Edit Daily Wage or Advance — Net Payable Salary updates automatically from ✔ / ½ / ❌ attendance.</small>
+                </div>
+                <input type="month" id="payrollMonthInput" onchange="renderAdminPayroll()" style="padding:7px 10px;border:1px solid var(--border);border-radius:8px;font-weight:700;" />
+              </div>
+              <div id="adminPayrollList"></div>
+            </div>
+            <div class="card" style="margin-top:18px;">
+              <h4 style="color:var(--primary);margin-bottom:10px;">⏱️ Worker Overtime (OT) Approval Queue</h4>
+              <div id="adminOvertimeList"></div>
+            </div>
+          </div>
+
+          <!-- BASTA STORE MATERIAL & STOCK INVENTORY -->
+          <div id="tab-inventory" class="tab-pane">
+            <div class="card" style="margin-bottom:18px;">
+              <h4 style="color:var(--primary);margin-bottom:10px;">📦 Add Stock Material (Gandhichhak, Basta Store)</h4>
+              <form id="addInventoryForm">
+                <div class="grid-4">
+                  <div class="form-group"><label>Material Name *</label><input type="text" id="invItem" required placeholder="e.g., 550W Solar Panels" /></div>
+                  <div class="form-group"><label>Unit *</label><input type="text" id="invUnit" required placeholder="Panels / Units / Meters" /></div>
+                  <div class="form-group"><label>Opening Qty *</label><input type="number" id="invQty" required min="0" /></div>
+                  <div class="form-group"><label>Low-Stock Alert Level *</label><input type="number" id="invMin" required min="1" value="10" /></div>
+                </div>
+                <button type="submit" class="btn btn-accent btn-sm">Add Stock Item</button>
+              </form>
+            </div>
+            <div id="adminInventoryList"></div>
+            <div class="card" style="margin:22px 0 14px;">
+              <h4 style="color:var(--primary);margin-bottom:10px;">🔧 Field Tools & PPE Kit Issue Register (Prevent Tool Loss)</h4>
+              <form id="addToolIssueForm">
+                <div class="grid-3">
+                  <div class="form-group"><label>Tool / PPE Kit Name *</label><input type="text" id="tlName" required placeholder="e.g., Bosch Hammer Drill / Safety Harness" /></div>
+                  <div class="form-group"><label>Issued To Team *</label><select id="tlTeam"><option value="Field Team #01">Field Team #01</option><option value="Field Team #02">Field Team #02</option><option value="Field Team #03">Field Team #03</option><option value="Field Team #04">Field Team #04</option><option value="Field Team #05">Field Team #05</option><option value="Survey Team">Survey Team</option></select></div>
+                  <div class="form-group"><label>Qty *</label><input type="number" id="tlQty" value="1" min="1" required /></div>
+                </div>
+                <button type="submit" class="btn btn-sm">Issue Tool / Kit</button>
+              </form>
+            </div>
+            <div id="adminToolsRegisterList"></div>
+            <div class="card" style="margin-top:20px;">
+              <h4 style="color:var(--primary);margin-bottom:10px;">🚚 Generate Basta Store Material Delivery Challan / Gate Pass (PDF)</h4>
+              <form onsubmit="generateDeliveryChallanPdf(event)">
+                <div class="grid-4">
+                  <div class="form-group"><label>Issued To Team *</label><select id="chTeam"><option value="Field Team #01">Field Team #01</option><option value="Field Team #02">Field Team #02</option><option value="Field Team #03">Field Team #03</option><option value="Field Team #04">Field Team #04</option><option value="Field Team #05">Field Team #05</option></select></div>
+                  <div class="form-group"><label>Destination Site *</label><input type="text" id="chSite" required placeholder="Basta / Bhadrak Site" /></div>
+                  <div class="form-group"><label>Vehicle No. *</label><input type="text" id="chVehicle" required placeholder="OD-01-XX-1234" /></div>
+                  <div class="form-group"><label>Driver / Receiver *</label><input type="text" id="chDriver" required /></div>
+                </div>
+                <div class="form-group"><label>Dispatched Materials (One item per line) *</label><textarea id="chItems" rows="3" required placeholder="6 × 550W Bifacial Solar Panels&#10;1 × 3 kW Wi-Fi Solar Inverter&#10;1 × HDG Cyclone Mounting Kit + ACDB/DCDB"></textarea></div>
+                <button type="submit" class="btn btn-accent btn-sm">🖨️ Print Official Delivery Challan PDF</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- FIELD TEAM DAILY EXPENSE VOUCHERS -->
+          <div id="tab-expenses" class="tab-pane">
+            <div style="text-align:right;margin-bottom:12px;"><button class="btn btn-sm btn-outline" onclick="exportTableCSV('EXPENSES', 'amarnath-field-expenses.csv')">⬇ Export Expenses CSV</button></div>
+            <div id="adminExpensesList"></div>
+          </div>
+
+          <!-- SURVEY TEAM DIGITAL SITE SURVEYS -->
+          <div id="tab-sitesurveys" class="tab-pane">
+            <div style="text-align:right;margin-bottom:12px;"><button class="btn btn-sm btn-outline" onclick="exportTableCSV('SITE_SURVEYS', 'amarnath-technical-surveys.csv')">⬇ Export Technical Surveys CSV</button></div>
+            <div id="adminSiteSurveysList"></div>
+          </div>
+
+          <!-- CUSTOMER PAYMENT & BALANCE LEDGER -->
+          <div id="tab-ledger" class="tab-pane">
+            <div class="card" style="margin-bottom:18px;">
+              <h4 style="color:var(--primary);margin-bottom:10px;">📒 Add Customer Deal to Accounts Payment Ledger</h4>
+              <form id="addLedgerForm">
+                <div class="grid-3">
+                  <div class="form-group"><label>Application ID *</label><input type="text" id="ldgAppId" required placeholder="e.g., AS-2026-104" /></div>
+                  <div class="form-group"><label>Customer Name *</label><input type="text" id="ldgCust" required /></div>
+                  <div class="form-group"><label>Mobile *</label><input type="tel" id="ldgPhone" required /></div>
+                </div>
+                <div class="grid-3">
+                  <div class="form-group"><label>Plant Capacity *</label><input type="text" id="ldgCap" required placeholder="e.g., 3 kW" /></div>
+                  <div class="form-group"><label>Total Deal Value (₹) *</label><input type="number" id="ldgTotal" required /></div>
+                  <div class="form-group"><label>Advance Paid (₹) *</label><input type="number" id="ldgPaid" required value="0" /></div>
+                </div>
+                <div class="form-group"><label>Payment Note</label><input type="text" id="ldgNote" placeholder="Booking advance via UPI..." /></div>
+                <button type="submit" class="btn btn-accent btn-sm">Add to Payment Ledger</button>
+              </form>
+            </div>
+            <div style="text-align:right;margin-bottom:10px;"><button class="btn btn-sm btn-outline" onclick="exportTableCSV('LEDGER', 'amarnath-payment-ledger.csv')">⬇ Export Ledger CSV</button></div>
+            <div id="adminLedgerList"></div>
+          </div>
+
+          <!-- WARRANTY CERTIFICATE PDF GENERATOR & WHATSAPP QUICK TEMPLATES -->
+          <div id="tab-tools" class="tab-pane">
+            <div class="grid-2" style="align-items:start;">
+              <div class="card">
+                <h4 style="color:var(--primary);margin-bottom:10px;">📜 Generate Official 25-Year Warranty Certificate (PDF)</h4>
+                <form onsubmit="generateWarrantyCertificate(event)">
+                  <div class="grid-2">
+                    <div class="form-group"><label>Customer Name *</label><input type="text" id="wcCustName" required /></div>
+                    <div class="form-group"><label>Plant Capacity *</label><input type="text" id="wcKw" required placeholder="e.g., 3 kW On-Grid" /></div>
+                  </div>
+                  <div class="form-group"><label>Installation Site Address *</label><input type="text" id="wcCustAddr" required placeholder="Village/Town, District, Odisha" /></div>
+                  <div class="grid-2">
+                    <div class="form-group"><label>DISCOM</label><select id="wcDiscom"><option value="TPNODL">TPNODL</option><option value="TPCODL">TPCODL</option><option value="TPWODL">TPWODL</option><option value="TPSODL">TPSODL</option></select></div>
+                    <div class="form-group"><label>Commissioning Date *</label><input type="date" id="wcDate" required /></div>
+                  </div>
+                  <div class="grid-2">
+                    <div class="form-group"><label>Solar Panel Serial Nos. *</label><input type="text" id="wcPanelSn" required placeholder="e.g., SN-101 to SN-106" /></div>
+                    <div class="form-group"><label>Inverter Serial No. *</label><input type="text" id="wcInvSn" required placeholder="e.g., INV-2026-8891" /></div>
+                  </div>
+                  <button type="submit" class="btn btn-accent" style="width:100%;">🖨️ Print / Save Official Warranty Certificate</button>
+                </form>
+              </div>
+
+              <div class="card">
+                <h4 style="color:var(--primary);margin-bottom:10px;">💬 1-Click WhatsApp Quick Templates (English & ଓଡ଼ିଆ)</h4>
+                <p style="font-size:0.84rem;color:var(--muted);margin-bottom:12px;">Send instant professional updates to customers with 1 tap.</p>
+                <form onsubmit="sendWhatsAppTemplate(event)">
+                  <div class="form-group"><label>Customer Name *</label><input type="text" id="waTplName" required placeholder="e.g., Subhashish Babu" /></div>
+                  <div class="form-group"><label>Customer WhatsApp Number *</label><input type="tel" id="waTplPhone" required placeholder="10-digit mobile" /></div>
+                  <div class="form-group">
+                    <label>Select Message Template</label>
+                    <select id="waTplType">
+                      <option value="survey_en">Survey Scheduled Confirmation (English)</option>
+                      <option value="survey_or">ସର୍ଭେ ନିଶ୍ଚିତକରଣ ମେସେଜ୍ (Odia / ଓଡ଼ିଆ)</option>
+                      <option value="install_en">Material Dispatched & Installation Update (English)</option>
+                      <option value="subsidy_en">PM Surya Ghar Subsidy Completed (English)</option>
+                      <option value="amc_en">Scheduled Panel Cleaning / AMC Reminder (English)</option>
+                    </select>
+                  </div>
+                  <button type="submit" class="btn btn-wa" style="width:100%;">💬 Open & Send on WhatsApp</button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+
+            <div class="card" style="margin-top:20px;">
+              <h4 style="color:var(--primary);margin-bottom:10px;">🧾 Generate Official GST Tax Invoice & Payment Receipt (PDF)</h4>
+              <form onsubmit="generateGstInvoicePdf(event)">
+                <div class="grid-3">
+                  <div class="form-group"><label>Invoice No. (Auto if blank)</label><input type="text" id="gstInvNo" placeholder="AS-INV-2026-101" /></div>
+                  <div class="form-group"><label>Invoice Date *</label><input type="date" id="gstInvDate" required /></div>
+                  <div class="form-group"><label>Customer GSTIN (Optional)</label><input type="text" id="gstCustGstin" placeholder="Leave blank for B2C" /></div>
+                </div>
+                <div class="grid-2">
+                  <div class="form-group"><label>Customer Name *</label><input type="text" id="gstCustName" required /></div>
+                  <div class="form-group"><label>Customer Address *</label><input type="text" id="gstCustAddr" required placeholder="Town, District, Odisha" /></div>
+                </div>
+                <div class="grid-4">
+                  <div class="form-group"><label>Supply Description *</label><input type="text" id="gstItemDesc" required value="3 kW Turnkey Rooftop Solar EPC Plant" /></div>
+                  <div class="form-group"><label>HSN / SAC</label><input type="text" id="gstHsn" value="85414300" /></div>
+                  <div class="form-group"><label>Taxable Value (₹) *</label><input type="number" id="gstTaxable" required value="185000" /></div>
+                  <div class="form-group"><label>GST Rate (%)</label><select id="gstRate"><option value="5">5% (Solar Modules)</option><option value="12">12%</option><option value="13.8" selected>13.8% (Composite Solar EPC)</option><option value="18">18% (AMC / Service)</option></select></div>
+                </div>
+                <div class="form-group"><label>Amount Received / Paid (₹)</label><input type="number" id="gstPaid" value="50000" /></div>
+                <button type="submit" class="btn btn-accent">🖨️ Print / Save Official GST Tax Invoice PDF</button>
+              </form>
+            </div>
+            <div class="card" style="margin-top:20px;">
+              <h4 style="color:var(--primary);margin-bottom:10px;">📝 Generate Official EPC Work Order & Customer Agreement (PDF)</h4>
+              <form onsubmit="generateEpcAgreementPdf(event)">
+                <div class="grid-3">
+                  <div class="form-group"><label>Customer Name *</label><input type="text" id="agCustName" required /></div>
+                  <div class="form-group"><label>Customer Mobile *</label><input type="tel" id="agCustPhone" required /></div>
+                  <div class="form-group"><label>Plant Capacity *</label><input type="text" id="agKw" required value="3 kW" /></div>
+                </div>
+                <div class="grid-3">
+                  <div class="form-group"><label>Site Address *</label><input type="text" id="agCustAddr" required placeholder="Town, District, Odisha" /></div>
+                  <div class="form-group"><label>DISCOM</label><select id="agDiscom"><option value="TPNODL">TPNODL</option><option value="TPCODL">TPCODL</option><option value="TPWODL">TPWODL</option><option value="TPSODL">TPSODL</option></select></div>
+                  <div class="form-group"><label>Total Contract Value (₹) *</label><input type="number" id="agTotal" required value="195000" /></div>
+                </div>
+                <button type="submit" class="btn btn-accent">🖨️ Print / Save Official EPC Agreement PDF</button>
+              </form>
+            </div>
+          </div>
+
+
+          <!-- SUPPLIERS / VENDOR PURCHASE & PAYABLE TRACKER -->
+          <div id="tab-suppliers" class="tab-pane">
+            <div class="card" style="margin-bottom:18px;">
+              <h4 style="color:var(--primary);margin-bottom:10px;">🏭 Add Supplier / Distributor Purchase Bill</h4>
+              <form id="addSupplierForm">
+                <div class="grid-3">
+                  <div class="form-group"><label>Supplier / Distributor Name *</label><input type="text" id="supName" required /></div>
+                  <div class="form-group"><label>Invoice Number *</label><input type="text" id="supInv" required /></div>
+                  <div class="form-group"><label>Material Supplied *</label><input type="text" id="supMat" required placeholder="Panels / Inverters / Structures" /></div>
+                </div>
+                <div class="grid-3">
+                  <div class="form-group"><label>Total Bill (₹) *</label><input type="number" id="supTotal" required /></div>
+                  <div class="form-group"><label>Paid So Far (₹)</label><input type="number" id="supPaid" value="0" /></div>
+                  <div class="form-group"><label>Payment Note</label><input type="text" id="supNote" placeholder="NEFT / Credit terms" /></div>
+                </div>
+                <button type="submit" class="btn btn-accent btn-sm">Add Supplier Bill</button>
+              </form>
+            </div>
+            <div style="text-align:right;margin-bottom:10px;"><button class="btn btn-sm btn-outline" onclick="exportTableCSV('SUPPLIERS', 'amarnath-suppliers-payable.csv')">⬇ Export Suppliers CSV</button></div>
+            <div id="adminSuppliersList"></div>
+          </div>
+
+          <!-- ADMIN ACTIVITY AUDIT LOG -->
+          <div id="tab-audit" class="tab-pane">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:10px;">
+              <h4 style="color:var(--primary);margin:0;">🛡️ Admin & Staff Activity Audit Log</h4>
+              <button class="btn btn-sm btn-outline" onclick="exportTableCSV('AUDIT_LOG', 'amarnath-audit-log.csv')">⬇ Export Audit Log CSV</button>
+            </div>
+            <div id="adminAuditLogList"></div>
+          </div>
+
+          <!-- FULL SITE SETTINGS & BACKUP IMPORT/EXPORT -->
+          <div id="tab-settings" class="tab-pane">
+            <div class="card" style="margin-bottom:20px;">
+              <h4 style="color:var(--primary);margin-bottom:14px;">Edit All Website Info, 4 Phone Numbers, Hero, CEO Message & Rates</h4>
+              <form id="settingsForm">
+                <div class="grid-2">
+                  <div class="form-group"><label>Registered Business Name</label><input type="text" id="setCompanyName" /></div>
+                  <div class="form-group"><label>Header Tagline</label><input type="text" id="setTagline" /></div>
+                </div>
+                <div class="grid-3">
+                  <div class="form-group"><label>CEO Name</label><input type="text" id="setCeoName" /></div>
+                  <div class="form-group"><label>Workforce Count</label><input type="text" id="setWorkforce" /></div>
+                  <div class="form-group"><label>Field Teams Count</label><input type="text" id="setFieldTeamsCount" /></div>
+                </div>
+                <div class="form-group"><label>Top Announcement Bar</label><input type="text" id="setAnnouncement" /></div>
+                <div class="form-group"><label>Home Hero Headline</label><input type="text" id="setHeroTitle" /></div>
+                <div class="form-group"><label>Home Hero Subtitle</label><textarea id="setHeroSubtitle" rows="2"></textarea></div>
+                <div class="form-group"><label>CEO Message (About Page)</label><textarea id="setCeoMessage" rows="3"></textarea></div>
+                <div class="grid-4">
+                  <div class="form-group"><label>Phone 1 (Primary / WhatsApp)</label><input type="text" id="setPhone1" /></div>
+                  <div class="form-group"><label>Phone 2</label><input type="text" id="setPhone2" /></div>
+                  <div class="form-group"><label>Phone 3</label><input type="text" id="setPhone3" /></div>
+                  <div class="form-group"><label>Phone 4</label><input type="text" id="setPhone4" /></div>
+                </div>
+                <div class="grid-2">
+                  <div class="form-group"><label>GSTIN Number</label><input type="text" id="setGstin" /></div>
+                  <div class="form-group"><label>Corporate Email</label><input type="email" id="setEmail" /></div>
+                </div>
+                <div class="form-group"><label>Head Office Address</label><input type="text" id="setAddress" /></div>
+                <div class="grid-4">
+                  <div class="form-group"><label>1 kW Gross (₹)</label><input type="number" id="setPrice1" /></div>
+                  <div class="form-group"><label>2 kW Gross (₹)</label><input type="number" id="setPrice2" /></div>
+                  <div class="form-group"><label>3 kW Gross (₹)</label><input type="number" id="setPrice3" /></div>
+                  <div class="form-group"><label>5 kW Gross (₹)</label><input type="number" id="setPrice5" /></div>
+                </div>
+                <hr style="margin:16px 0;border:none;border-top:1px solid var(--border);" />
+                <div class="form-group"><label>Change Admin Password (leave blank to keep current)</label><input type="password" id="setNewPass" placeholder="Enter new password" /></div>
+                <button type="submit" class="btn">Save All Website Changes</button>
+              </form>
+            </div>
+
+
+            <div class="card" style="margin-bottom:20px;">
+              <h4 style="color:var(--primary);margin-bottom:12px;">Attendant Portal Login, AMC Rates, Referral Reward, Map & Quotation Settings</h4>
+              <form id="v7SettingsForm">
+                <div class="grid-2">
+                  <div class="form-group"><label>Attendant Portal Login ID</label><input type="text" id="setAttUser" placeholder="attendant" /></div>
+                  <div class="form-group"><label>Change Attendant Password (leave blank to keep current)</label><input type="password" id="setAttPass" placeholder="Enter new Attendant password" /></div>
+                </div>
+                <div class="grid-4">
+                  <div class="form-group"><label>Refer & Earn Reward</label><input type="text" id="setReferralReward" placeholder="₹2,500" /></div>
+                  <div class="form-group"><label>AMC Basic (₹/yr)</label><input type="number" id="setAmcBasic" /></div>
+                  <div class="form-group"><label>AMC Standard (₹/yr)</label><input type="number" id="setAmcStandard" /></div>
+                  <div class="form-group"><label>AMC Premium (₹/yr)</label><input type="number" id="setAmcPremium" /></div>
+                </div>
+                <div class="grid-2">
+                  <div class="form-group"><label>Google Map Search Query</label><input type="text" id="setMapQuery" /></div>
+                  <div class="form-group"><label>Google Maps Directions URL</label><input type="url" id="setMapDirUrl" /></div>
+                </div>
+                <div class="form-group"><label>Official PDF Quotation Scope & Terms</label><textarea id="setQuoteTerms" rows="2"></textarea></div>
+                <button type="submit" class="btn btn-accent">Save Attendant, AMC, Map & Quote Settings</button>
+              </form>
+            </div>
+
+
+            <div class="card" style="margin-bottom:20px;">
+              <h4 style="color:var(--primary);margin-bottom:10px;">👥 Role-Based Staff Logins (Accountant & HR/Operations)</h4>
+              <p style="font-size:0.84rem;color:var(--muted);margin-bottom:12px;">Separate restricted dashboard access for your Office Accountant and HR/Operations desk (CEO Admin retains full control).</p>
+              <form id="roleCredsForm">
+                <div class="grid-2">
+                  <div class="form-group"><label>Accountant Login ID</label><input type="text" id="setAccUser" /></div>
+                  <div class="form-group"><label>New Accountant Password (optional)</label><input type="password" id="setAccPass" placeholder="Leave blank to keep current" /></div>
+                </div>
+                <div class="grid-2">
+                  <div class="form-group"><label>HR & Operations Login ID</label><input type="text" id="setHrUser" /></div>
+                  <div class="form-group"><label>New HR/Ops Password (optional)</label><input type="password" id="setHrPass" placeholder="Leave blank to keep current" /></div>
+                </div>
+                <button type="submit" class="btn btn-sm btn-accent">Save Staff Role Credentials</button>
+              </form>
+            </div>
+            <div class="card">
+              <h4 style="color:var(--primary);margin-bottom:10px;">Backup & Restore Complete Website Data</h4>
+              <p style="font-size:0.86rem;color:var(--muted);margin-bottom:12px;">Export all settings, 4 phone numbers, teams, photos, projects & leads as JSON, or restore a backup file on another computer.</p>
+              <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+                <button class="btn btn-sm" onclick="pullFromCloudflare(true)">☁️ Pull Latest from Cloudflare</button>
+                <button class="btn btn-sm btn-outline" onclick="pushAllLocalToCloudflare()">⬆ Push All Local Data to Cloudflare</button>
+                <button class="btn btn-sm btn-accent" onclick="exportAllData()">⬇ Download Full v11 Backup JSON</button>
+                <label class="btn btn-sm btn-outline" style="cursor:pointer;">
+                  ⬆ Restore Backup JSON
+                  <input type="file" accept=".json" style="display:none;" onchange="importBackupJSON(this)" />
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="siteFooter"></div>
+
+  <script src="config.js"></script>
+  <script src="cloud-sync.js"></script>
+  <script src="i18n.js"></script>
+  <script src="layout.js"></script>
+  <script src="animations.js"></script>
+  <script src="admin.js"></script>
+  <script src="admin-v7.js"></script>
+  <script src="admin-v8.js"></script>
+  <script src="admin-v9.js"></script>
+  <script src="admin-v10.js"></script>
+</body>
+</html>

@@ -600,7 +600,8 @@ window.switchErpGroup = function (groupKey, keepCurrentTab) {
   const subBtns = Array.from(document.querySelectorAll("#erpSubtabs .tab-btn"));
   let firstVisible = null;
   subBtns.forEach(b => {
-    const match = b.getAttribute("data-group") === groupKey;
+    const roleOk = b.dataset.roleAllowed !== "0";
+    const match = roleOk && b.getAttribute("data-group") === groupKey;
     b.style.display = match ? "inline-flex" : "none";
     if (match && !firstVisible) firstVisible = b;
   });

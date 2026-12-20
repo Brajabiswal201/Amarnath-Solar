@@ -93,6 +93,8 @@
                 <div class="three-dot-menu" id="threeDotMenu" role="menu">
                   <a href="employees.html" role="menuitem">Employees Corner</a>
                   <a href="attendant.html" role="menuitem">Attendant Portal</a>
+                  <a href="hr.html" role="menuitem">HR Portal</a>
+                  <a href="accountant.html" role="menuitem">Accountant Portal</a>
                   <a href="admin.html" role="menuitem">Admin Console</a>
                 </div>
               </div>

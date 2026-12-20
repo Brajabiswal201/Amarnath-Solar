@@ -9,30 +9,62 @@ function refreshAdminV10() {
   applyRolePermissionsUI();
 }
 
-// 1. ROLE-BASED STAFF ACCESS (CEO ADMIN / ACCOUNTANT / HR & OPS)
+// 1. PORTAL-AWARE ROLE-BASED ACCESS (CEO ADMIN / ACCOUNTANT / HR & OPS)
+function getCurrentPortalType() {
+  return (document.body && document.body.getAttribute("data-portal")) || "ceo";
+}
+
+function getAllowedTabsForCurrentContext() {
+  const portal = getCurrentPortalType();
+  const role = sessionStorage.getItem("amarnath_admin_role_v10") || "CEO Admin";
+  const hrTabs = ["employees", "workers", "attendance", "staff", "careers", "dispatch", "discom", "inventory", "sitesurveys", "surveys", "tickets"];
+  const accTabs = ["ledger", "payroll", "expenses", "suppliers", "commissions", "attendance", "tools"];
+
+  if (portal === "hr") return hrTabs;
+  if (portal === "accountant") return accTabs;
+  if (role === "HR & Operations") return hrTabs;
+  if (role === "Accountant") return accTabs;
+  return null; // CEO Admin on admin.html sees all tabs
+}
+
 function initRoleBasedAdminLogin() {
   const form = document.getElementById("adminLoginForm");
   if (!form) return;
 
-  // Capture phase so Accountant & HR/Ops logins are checked cleanly alongside CEO Admin
   form.addEventListener("submit", e => {
     const u = (document.getElementById("loginUser")?.value || "").trim();
     const p = (document.getElementById("loginPass")?.value || "").trim();
     const rc = getRoleCreds();
+    const portal = getCurrentPortalType();
+    const errEl = document.getElementById("loginError");
+
+    const isAcc = (u === rc.accountantUser && p === rc.accountantPass);
+    const isHr = (u === rc.hrUser && p === rc.hrPass);
+
+    // Block cross-role login on dedicated portals
+    if (portal === "hr" && isAcc) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (errEl) { errEl.textContent = "Please use Accountant Portal for Accountant login."; errEl.style.display = "block"; }
+      return;
+    }
+    if (portal === "accountant" && isHr) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (errEl) { errEl.textContent = "Please use HR Portal for HR login."; errEl.style.display = "block"; }
+      return;
+    }
 
     let matchedRole = "";
-    if (u === rc.accountantUser && p === rc.accountantPass) {
-      matchedRole = "Accountant";
-    } else if (u === rc.hrUser && p === rc.hrPass) {
-      matchedRole = "HR & Operations";
-    }
+    if (isAcc) matchedRole = "Accountant";
+    else if (isHr) matchedRole = "HR & Operations";
 
     if (matchedRole) {
       e.preventDefault();
       e.stopImmediatePropagation();
       sessionStorage.setItem("amarnath_admin_auth", "1");
       sessionStorage.setItem("amarnath_admin_role_v10", matchedRole);
-      logAdminActivity("Role Login", `${matchedRole} logged into dashboard`);
+      logAdminActivity("Role Login", `${matchedRole} logged into ${portal.toUpperCase()} portal`);
       if (typeof updateAdminAuthView === "function") updateAdminAuthView();
       refreshAdminV10();
     } else {
@@ -42,23 +74,46 @@ function initRoleBasedAdminLogin() {
 }
 
 function applyRolePermissionsUI() {
+  const portal = getCurrentPortalType();
   const role = sessionStorage.getItem("amarnath_admin_role_v10") || "CEO Admin";
   const badge = document.getElementById("activeRoleBadge");
-  if (badge) badge.textContent = "Role: " + role;
+  if (badge) {
+    if (portal === "hr") badge.textContent = "Portal: HR & Operations";
+    else if (portal === "accountant") badge.textContent = "Portal: Accountant";
+    else badge.textContent = "Role: " + role;
+  }
 
-  const allowedByRole = {
-    "Accountant": ["ceo", "attendance", "payroll", "expenses", "ledger", "suppliers", "commissions", "tools"],
-    "HR & Operations": ["ceo", "workers", "attendance", "dispatch", "discom", "surveys", "sitesurveys", "careers", "staff", "employees", "inventory", "tickets"]
-  };
+  const allowed = getAllowedTabsForCurrentContext();
+  const subBtns = Array.from(document.querySelectorAll("#erpSubtabs .tab-btn"));
+  const allowedGroups = new Set();
 
-  const allowed = allowedByRole[role];
-  document.querySelectorAll(".admin-tabs .tab-btn").forEach(btn => {
+  subBtns.forEach(btn => {
     const oc = btn.getAttribute("onclick") || "";
     const m = oc.match(/switchAdminTab\('([^']+)'/);
-    if (!m) return;
-    const tabId = m[1];
-    btn.style.display = (!allowed || allowed.includes(tabId)) ? "" : "none";
+    const tabId = m ? m[1] : "";
+    const ok = !allowed || allowed.includes(tabId);
+    btn.dataset.roleAllowed = ok ? "1" : "0";
+    if (ok) allowedGroups.add(btn.getAttribute("data-group"));
   });
+
+  // Hide empty top-level groups and activate the first allowed group
+  let firstAllowedGroup = null;
+  let activeGroupStillAllowed = false;
+  document.querySelectorAll(".erp-group-btn").forEach(gb => {
+    const g = gb.getAttribute("data-erp-group");
+    const show = !allowed || allowedGroups.has(g);
+    gb.style.display = show ? "" : "none";
+    if (show && !firstAllowedGroup) firstAllowedGroup = g;
+    if (show && gb.classList.contains("active")) activeGroupStillAllowed = true;
+  });
+
+  const targetGroup = activeGroupStillAllowed
+    ? (document.querySelector(".erp-group-btn.active")?.getAttribute("data-erp-group") || firstAllowedGroup || "exec")
+    : (firstAllowedGroup || "exec");
+
+  if (typeof window.switchErpGroup === "function") {
+    window.switchErpGroup(targetGroup, false);
+  }
 }
 
 // 2. OFFICIAL EPC WORK ORDER & CUSTOMER AGREEMENT PDF GENERATOR

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Attendant Portal | M/S. Amarnath Solar</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0f4c3a" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="animations.css" />
+</head>
+<body data-page="attendant">
+  <div id="siteHeader"></div>
+
+  <section class="page-hero">
+    <div class="page-hero-inner">
+      <div class="breadcrumb"><a href="index.html">Home</a> / Attendant Portal</div>
+      <h1>Attendant Portal</h1>
+      <p>Daily digital attendance management for M/S. Amarnath Solar field and office workforce.</p>
+    </div>
+  </section>
+
+  <section class="container" style="padding-top:32px;padding-bottom:48px;">
+    <div id="attendantLoginView" class="login-card">
+      <h3 style="color:var(--primary);margin-bottom:6px;">Authorized Attendant Login</h3>
+      <p style="font-size:0.84rem;color:var(--muted);margin-bottom:16px;">Sign in with your Attendant credentials.</p>
+      <form id="attendantLoginForm">
+        <div class="form-group"><label>Attendant ID *</label><input type="text" id="attUser" required placeholder="Enter Attendant ID" /></div>
+        <div class="form-group"><label>Attendant Password *</label><input type="password" id="attPass" required placeholder="Enter Attendant Password" /></div>
+        <div id="attLoginError" style="color:var(--danger);font-size:0.85rem;margin-bottom:10px;display:none;"></div>
+        <button type="submit" class="btn btn-accent" style="width:100%;">Login to Attendance Sheet</button>
+      </form>
+    </div>
+
+    <div id="attendantDashView" style="display:none;">
+      <div class="card" style="margin-bottom:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+          <div>
+            <h3 style="color:var(--primary);margin:0;">Daily Digital Attendance Sheet</h3>
+            <small style="color:var(--muted);">Mark Present (P), Absent (A), or Half-Day (H)</small>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <span class="proj-tag cloud-sync-badge" style="margin:0;">💾 Local Mode</span>
+            <button type="button" class="btn btn-sm btn-outline" onclick="pullFromCloudflare(true)">☁️ Sync Now</button>
+            <button type="button" class="btn btn-sm btn-outline" onclick="attendantLogout()">Logout</button>
+          </div>
+        </div>
+
+        <div class="summary-strip" style="margin-bottom:16px;">
+          <div class="summary-box"><strong id="attSumTotal">0</strong><small>Total Workers</small></div>
+          <div class="summary-box"><strong id="attSumP" style="color:#15803d;">0</strong><small>Present (P)</small></div>
+          <div class="summary-box"><strong id="attSumA" style="color:#dc2626;">0</strong><small>Absent (A)</small></div>
+          <div class="summary-box"><strong id="attSumH" style="color:#d97706;">0</strong><small>Half-Day (H)</small></div>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px;">
+          <input type="date" id="attDateInput" onchange="renderAttendantWorkerList()" style="padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-weight:700;" />
+          <select id="attTeamFilter" onchange="renderAttendantWorkerList()" style="padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-weight:600;">
+            <option value="All">All Teams & Office Staff</option>
+          </select>
+          <input type="text" id="attWorkerSearch" class="search-input" style="flex:1;min-width:180px;" placeholder="Search worker name or ID..." oninput="renderAttendantWorkerList()" />
+          <button type="button" class="btn btn-sm btn-outline" onclick="markAllFilteredPresent()">✓ Mark Filtered Present</button>
+          <button type="button" class="btn btn-sm btn-accent" onclick="saveDailyAttendance()">💾 Save Attendance</button>
+        </div>
+
+        <div class="confirm-box" id="attSaveConfirm" style="margin-bottom:12px;"></div>
+        <div id="attWorkerList"></div>
+      </div>
+    </div>
+  </section>
+
+  <div id="siteFooter"></div>
+
+  <script src="config.js"></script>
+  <script src="cloud-sync.js"></script>
+  <script src="i18n.js"></script>
+  <script src="layout.js"></script>
+  <script src="animations.js"></script>
+  <script src="app.js"></script>
+  <script src="v7-features.js"></script>
+  <script src="v8-public.js"></script>
+  <script src="v9-public.js"></script>
+  <script src="v10-public.js"></script>
+</body>
+</html>

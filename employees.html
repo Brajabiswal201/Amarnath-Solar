@@ -47,7 +47,6 @@
       <button class="sec-tab-btn" data-tab-group="emp" onclick="switchSectionTab('emp', 'emp-duty', this)">📋 Duty & Staff Request</button>
       <button class="sec-tab-btn" data-tab-group="emp" onclick="switchSectionTab('emp', 'emp-safety', this)">🦺 Field Safety SOPs</button>
       <button class="sec-tab-btn" data-tab-group="emp" onclick="switchSectionTab('emp', 'emp-stars', this)">🏆 Star Performers</button>
-      <button class="sec-tab-btn" id="attendantTabBtn" data-tab-group="emp" onclick="switchSectionTab('emp', 'emp-attendant', this)">✅ Attendant Portal (Digital Duty)</button>
       <button class="sec-tab-btn" data-tab-group="emp" onclick="switchSectionTab('emp', 'emp-survey', this)">📐 Survey Team Form</button>
       <button class="sec-tab-btn" data-tab-group="emp" onclick="switchSectionTab('emp', 'emp-expense', this)">🧾 Field Expense Voucher</button>
       <button class="sec-tab-btn" data-tab-group="emp" onclick="switchSectionTab('emp', 'emp-qc', this)">✅ Final QC & Handover</button>
@@ -238,52 +237,6 @@
             <div><strong>Issue Date</strong><span id="dpOutDate">Today</span></div>
             <div><strong>Verify at Basta Office</strong><span id="dpVerifyPhone">+91 63706 27825</span></div>
           </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- TAB 7: DEDICATED ATTENDANT PORTAL (SEPARATE ID & PASSWORD — DIGITAL ATTENDANCE ONLY) -->
-    <div id="emp-attendant" class="sec-tab-pane" data-pane-group="emp">
-      <div id="attendantLoginView" class="login-card">
-        <h3 style="color:var(--primary);margin-bottom:6px;">📋 Authorized Attendant Login</h3>
-        <p style="font-size:0.84rem;color:var(--muted);margin-bottom:16px;">Dedicated portal for the Office Attendance & Duty Coordinator to mark daily digital attendance for all workers. Worker names are managed by Admin.</p>
-        <form id="attendantLoginForm">
-          <div class="form-group"><label>Attendant ID *</label><input type="text" id="attUser" required placeholder="Enter Attendant ID" /></div>
-          <div class="form-group"><label>Attendant Password *</label><input type="password" id="attPass" required placeholder="Enter Attendant Password" /></div>
-          <div id="attLoginError" style="color:var(--danger);font-size:0.85rem;margin-bottom:10px;display:none;"></div>
-          <button type="submit" class="btn btn-accent" style="width:100%;">Login to Digital Attendance Sheet</button>
-        </form>
-      </div>
-
-      <div id="attendantDashView" style="display:none;">
-        <div class="card" style="margin-bottom:16px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
-            <div>
-              <h3 style="color:var(--primary);margin:0;">✅ Daily Digital Attendance Sheet</h3>
-              <small style="color:var(--muted);">Attendant Mode: Mark Present (P) / Absent (A) / Half-Day (H) only. Worker Master entry is controlled by Admin Panel.</small>
-            </div>
-            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;"><span class="proj-tag cloud-sync-badge" style="margin:0;">💾 Local Mode</span><button type="button" class="btn btn-sm btn-outline" onclick="pullFromCloudflare(true)">☁️ Sync Now</button><button type="button" class="btn btn-sm btn-outline" onclick="attendantLogout()">Logout Attendant</button></div>
-          </div>
-
-          <div class="summary-strip" style="margin-bottom:16px;">
-            <div class="summary-box"><strong id="attSumTotal">0</strong><small>Total Workers</small></div>
-            <div class="summary-box"><strong id="attSumP" style="color:#15803d;">0</strong><small>Present (P)</small></div>
-            <div class="summary-box"><strong id="attSumA" style="color:#dc2626;">0</strong><small>Absent (A)</small></div>
-            <div class="summary-box"><strong id="attSumH" style="color:#d97706;">0</strong><small>Half-Day (H)</small></div>
-          </div>
-
-          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px;">
-            <input type="date" id="attDateInput" onchange="renderAttendantWorkerList()" style="padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-weight:700;" />
-            <select id="attTeamFilter" onchange="renderAttendantWorkerList()" style="padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-weight:600;">
-              <option value="All">All Teams & Office Staff</option>
-            </select>
-            <input type="text" id="attWorkerSearch" class="search-input" style="flex:1;min-width:180px;" placeholder="🔍 Search worker name or ID..." oninput="renderAttendantWorkerList()" />
-            <button type="button" class="btn btn-sm btn-outline" onclick="markAllFilteredPresent()">✓ Mark Filtered Present</button>
-            <button type="button" class="btn btn-sm btn-accent" onclick="saveDailyAttendance()">💾 Save Daily Attendance</button>
-          </div>
-
-          <div class="confirm-box" id="attSaveConfirm" style="margin-bottom:12px;"></div>
-          <div id="attWorkerList"></div>
         </div>
       </div>
     </div>
