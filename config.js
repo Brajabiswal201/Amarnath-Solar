@@ -9,6 +9,7 @@ const KEYS = {
   HR_NOTICES: "amarnath_solar_hr_notices_v6",
   STARS: "amarnath_solar_stars_v6",
   TEAMS: "amarnath_solar_teams_v6",
+  DUTY_ROSTER: "amarnath_solar_duty_roster_v24",
   TESTIMONIALS: "amarnath_solar_testimonials_v6",
   GALLERY: "amarnath_solar_gallery_v6",
   SETTINGS: "amarnath_solar_settings_v6",
@@ -132,26 +133,26 @@ const DEFAULT_VIDEOS = [
 ];
 
 const DEFAULT_TEAMS = [
-  { id: 1, name: "Field Team #01", structure: "1 Lead Technician + 3 Helper Techs", zone: "Basta & Balasore North" },
-  { id: 2, name: "Field Team #02", structure: "1 Lead Technician + 3 Helper Techs", zone: "Balasore South & Remuna" },
-  { id: 3, name: "Field Team #03", structure: "1 Lead Technician + 3 Helper Techs", zone: "Jaleswar & Bhograi" },
-  { id: 4, name: "Field Team #04", structure: "1 Lead Technician + 3 Helper Techs", zone: "Bhadrak Circle" },
-  { id: 5, name: "Field Team #05", structure: "1 Lead Technician + 3 Helper Techs", zone: "Baripada / Mayurbhanj" },
-  { id: 6, name: "Field Team #06", structure: "1 Lead Technician + 3 Helper Techs", zone: "Jajpur Zone" },
-  { id: 7, name: "Field Team #07", structure: "1 Lead Technician + 3 Helper Techs", zone: "Keonjhar Circle" },
-  { id: 8, name: "Field Team #08", structure: "1 Lead Technician + 3 Helper Techs", zone: "Bhubaneswar North" },
-  { id: 9, name: "Field Team #09", structure: "1 Lead Technician + 3 Helper Techs", zone: "Bhubaneswar South" },
-  { id: 10, name: "Field Team #10", structure: "1 Lead Technician + 3 Helper Techs", zone: "Cuttack City" },
-  { id: 11, name: "Field Team #11", structure: "1 Lead Technician + 3 Helper Techs", zone: "Puri / Khordha" },
-  { id: 12, name: "Field Team #12", structure: "1 Lead Technician + 3 Helper Techs", zone: "Kendrapara Zone" },
-  { id: 13, name: "Field Team #13", structure: "1 Lead Technician + 3 Helper Techs", zone: "Dhenkanal Circle" },
-  { id: 14, name: "Field Team #14", structure: "1 Lead Technician + 3 Helper Techs", zone: "Rourkela / Sundargarh" },
-  { id: 15, name: "Field Team #15", structure: "1 Lead Technician + 3 Helper Techs", zone: "Sambalpur Zone" },
-  { id: 16, name: "Field Team #16", structure: "1 Lead Technician + 3 Helper Techs", zone: "Jharsuguda Industrial" },
-  { id: 17, name: "Field Team #17", structure: "1 Lead Technician + 3 Helper Techs", zone: "Bargarh Circle" },
-  { id: 18, name: "Field Team #18", structure: "1 Lead Technician + 3 Helper Techs", zone: "Berhampur / Ganjam" },
-  { id: 19, name: "Field Team #19", structure: "1 Lead Technician + 3 Helper Techs", zone: "Commercial EPC Unit A" },
-  { id: 20, name: "Field Team #20", structure: "1 Lead Technician + 3 Helper Techs", zone: "Rapid O&M / AMC Squad" }
+  { id: 1, name: "Jitendra Team", lead: "Jitendra", members: "3 Helper Techs", structure: "1 Lead Technician + 3 Helper Techs", zone: "Rajghat / Basta" },
+  { id: 2, name: "Chandan Team", lead: "Chandan", members: "3 Helper Techs", structure: "1 Lead Technician + 3 Helper Techs", zone: "Basta Circle" },
+  { id: 3, name: "Satya Team", lead: "Satya", members: "3 Helper Techs", structure: "1 Lead Technician + 3 Helper Techs", zone: "Hatighar" },
+  { id: 4, name: "Sumon Team", lead: "Sumon", members: "3 Helper Techs", structure: "1 Lead Technician + 3 Helper Techs", zone: "Bhograi" },
+  { id: 5, name: "Sujay Team", lead: "Sujay", members: "3 Helper Techs", structure: "1 Lead Technician + 3 Helper Techs", zone: "Bhograi" },
+  { id: 6, name: "Srikanto Team", lead: "Srikanto", members: "3 Helper Techs", structure: "1 Lead Technician + 3 Helper Techs", zone: "Bhograi" },
+  { id: 7, name: "Shivshankar Team", lead: "Shivshankar", members: "3 Helper Techs", structure: "1 Lead Technician + 3 Helper Techs", zone: "Chandaneswar" },
+  { id: 8, name: "Bankim Team", lead: "Bankim", members: "3 Helper Techs", structure: "1 Lead Technician + 3 Helper Techs", zone: "Dehurda" },
+  { id: 9, name: "Rajesh Barik Team", lead: "Rajesh Barik", members: "3 Helper Techs", structure: "1 Lead Technician + 3 Helper Techs", zone: "Bhograi" },
+  { id: 10, name: "Satyabrata Sahu Team", lead: "Satyabrata Sahu", members: "3 Helper Techs", structure: "1 Lead Technician + 3 Helper Techs", zone: "Jamsuli" },
+  { id: 11, name: "Raj Kumar Team", lead: "Raj Kumar", members: "3 Helper Techs", structure: "1 Lead Technician + 3 Helper Techs", zone: "Hatighar" },
+  { id: 12, name: "Rabindra Behera Team", lead: "Rabindra Behera", members: "3 Helper Techs", structure: "1 Lead Technician + 3 Helper Techs", zone: "Bhograi" },
+  { id: 13, name: "Avijit Team", lead: "Avijit", members: "3 Helper Techs", structure: "1 Lead Technician + 3 Helper Techs", zone: "Dehurda" },
+  { id: 14, name: "Tofan Team", lead: "Tofan", members: "3 Helper Techs", structure: "1 Lead Technician + 3 Helper Techs", zone: "Jajpur" },
+  { id: 15, name: "Sagar Team", lead: "Sagar", members: "3 Helper Techs", structure: "1 Lead Technician + 3 Helper Techs", zone: "Sarghar" },
+  { id: 16, name: "Arupananda Team", lead: "Arupananda", members: "3 Helper Techs", structure: "1 Lead Technician + 3 Helper Techs", zone: "Sarghar" },
+  { id: 17, name: "Ranjan Biswal Team", lead: "Ranjan Biswal", members: "3 Helper Techs", structure: "1 Lead Technician + 3 Helper Techs", zone: "Bhograi" },
+  { id: 18, name: "Gopal Team", lead: "Gopal", members: "3 Helper Techs", structure: "1 Lead Technician + 3 Helper Techs", zone: "Bhograi" },
+  { id: 19, name: "Field Team #19", lead: "Lead Technician", members: "3 Helper Techs", structure: "1 Lead Technician + 3 Helper Techs", zone: "Balasore South" },
+  { id: 20, name: "Field Team #20", lead: "Lead Technician", members: "3 Helper Techs", structure: "1 Lead Technician + 3 Helper Techs", zone: "O&M / Rapid Support" }
 ];
 
 const DEFAULT_TESTIMONIALS = [
@@ -575,7 +576,7 @@ function syncAllTeamSelectsAndViews() {
       <div class="home-team-pill">
         <strong>${esc(t.name)}</strong>
         <span class="team-circle-badge">📍 ${esc(t.zone)}</span>
-        <small>${esc(t.structure || "1 Lead Technician + 3 Helper Techs")}</small>
+        <small>${esc(t.structure || "1 Lead Technician + 3 Helper Techs")}${t.lead ? " • Lead: " + esc(t.lead) : ""}</small>
       </div>
     `).join("");
   }

@@ -277,12 +277,16 @@
             </div>
 
             <div class="card" style="margin-bottom:20px;" id="teamEditorCard">
-              <h4 id="teamFormTitle" style="color:var(--primary);margin-bottom:10px;">Add / Edit Field Team & Circle</h4>
+              <h4 id="teamFormTitle" style="color:var(--primary);margin-bottom:10px;">Add / Edit Field Team, Circle & Team Members (Unlimited Teams)</h4>
               <form id="addTeamForm">
                 <input type="hidden" id="teamEditId" value="" />
                 <div class="grid-3">
-                  <div class="form-group"><label>Team Name *</label><input type="text" id="teamName" required placeholder="e.g., Field Team #01" /></div>
-                  <div class="form-group"><label>Circle / Operating Zone *</label><input type="text" id="teamZone" required placeholder="e.g., Balasore Circle" /></div>
+                  <div class="form-group"><label>Team Name *</label><input type="text" id="teamName" required placeholder="e.g., Jitendra Team" /></div>
+                  <div class="form-group"><label>Circle / Operating Zone *</label><input type="text" id="teamZone" required placeholder="e.g., Bhograi / Basta" /></div>
+                  <div class="form-group"><label>Team Lead Person Name</label><input type="text" id="teamLead" placeholder="e.g., Jitendra" /></div>
+                </div>
+                <div class="grid-2">
+                  <div class="form-group"><label>Team Members / Persons Names (comma separated)</label><input type="text" id="teamMembers" placeholder="e.g., Raju Das, Dipak Mallick, Tapas Patra" /></div>
                   <div class="form-group"><label>Team Structure</label><input type="text" id="teamStruct" value="1 Lead Technician + 3 Helper Techs" /></div>
                 </div>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;">

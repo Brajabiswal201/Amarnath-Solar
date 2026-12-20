@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Tomorrow's Duty Roster & WhatsApp Dispatch | M/S. Amarnath Solar</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0f4c3a" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="animations.css" />
+</head>
+<body data-page="duty-roster">
+  <div id="siteHeader"></div>
+
+  <section class="page-hero">
+    <div class="page-hero-inner">
+      <div class="breadcrumb"><a href="index.html">Home</a> / Tomorrow's Duty Roster</div>
+      <h1>Tomorrow's Duty Roster & WhatsApp Dispatch</h1>
+      <p>Assign teams, member count, site location, and material shift status — then send directly to WhatsApp in 1 click.</p>
+    </div>
+  </section>
+
+  <section class="container" style="padding-top:28px;padding-bottom:48px;">
+    <!-- LOGIN CARD (Accepts CEO Admin, HR, or Attendant credentials) -->
+    <div id="drLoginView" class="login-card">
+      <h3 style="color:var(--primary);margin-bottom:6px;">Authorized Duty Coordinator Login</h3>
+      <p style="font-size:0.84rem;color:var(--muted);margin-bottom:16px;">Sign in with Admin, HR, or Attendant credentials.</p>
+      <form id="drLoginForm">
+        <div class="form-group"><label>Username / ID *</label><input type="text" id="drUser" required placeholder="Enter Username / ID" /></div>
+        <div class="form-group"><label>Password *</label><input type="password" id="drPass" required placeholder="Enter Password" /></div>
+        <div id="drLoginError" style="color:var(--danger);font-size:0.85rem;margin-bottom:10px;display:none;"></div>
+        <button type="submit" class="btn btn-accent" style="width:100%;">Open Duty Roster</button>
+      </form>
+    </div>
+
+    <!-- MAIN DUTY ROSTER WORKSPACE -->
+    <div id="drDashView" style="display:none;">
+      <div class="card" style="margin-bottom:18px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+          <div>
+            <h3 style="color:var(--primary);margin:0;">Daily Team Duty Assignment</h3>
+            <small style="color:var(--muted);" id="drDateLabel">Tomorrow's Roster</small>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <span class="proj-tag cloud-sync-badge" style="margin:0;">💾 Local Mode</span>
+            <input type="date" id="drDateInput" onchange="renderDutyRosterList()" style="padding:8px 12px;border:1px solid var(--border);border-radius:8px;font-weight:700;" />
+            <button type="button" class="btn btn-sm btn-outline" onclick="pullFromCloudflare(true)">☁️ Sync</button>
+            <button type="button" class="btn btn-sm btn-outline" onclick="dutyRosterLogout()">Logout</button>
+          </div>
+        </div>
+
+        <form id="drEntryForm">
+          <input type="hidden" id="drEditIndex" value="" />
+          <div class="grid-2" style="gap:14px;">
+            <div class="form-group">
+              <label>1. Select Team *</label>
+              <select id="drTeamSelect" required onchange="onDrTeamChange()"></select>
+              <small id="drTeamMetaInfo" style="display:block;margin-top:4px;color:var(--primary-light);font-weight:600;font-size:0.8rem;"></small>
+            </div>
+            <div class="form-group">
+              <label>2. Members Going (Kitne Member) *</label>
+              <select id="drMembersSelect" required>
+                <option value="4 Members">4 Members (Full Team)</option>
+                <option value="3 Members">3 Members</option>
+                <option value="2 Members">2 Members</option>
+                <option value="1 Member">1 Member</option>
+                <option value="5 Members">5 Members</option>
+                <option value="6 Members">6 Members</option>
+                <option value="7 Members">7 Members</option>
+                <option value="8+ Members">8+ Members</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2" style="gap:14px;">
+            <div class="form-group">
+              <label>3. Place of Work / Site (Type karein) *</label>
+              <input type="text" id="drPlaceInput" list="drPlaceSuggestions" required placeholder="e.g., RAJGHAT, BASTA 3KW, BHOGRAI, HATIGHAR..." autocomplete="off" />
+              <datalist id="drPlaceSuggestions">
+                <option value="RAJGHAT"></option>
+                <option value="BASTA 3KW"></option>
+                <option value="BASTA 5KW"></option>
+                <option value="HATIGHAR"></option>
+                <option value="BHOGRAI"></option>
+                <option value="CHANDANESWAR"></option>
+                <option value="DEHURDA"></option>
+                <option value="JAMSULI"></option>
+                <option value="JAJPUR"></option>
+                <option value="SARGHAR"></option>
+                <option value="BALASORE"></option>
+                <option value="JALESWAR"></option>
+                <option value="BHADRAK"></option>
+                <option value="BARIPADA"></option>
+                <option value="SORO"></option>
+                <option value="REMUNA"></option>
+              </datalist>
+            </div>
+            <div class="form-group">
+              <label>4. Material Shift Status *</label>
+              <select id="drMaterialSelect" required>
+                <option value="Material Shifted ✅">Material Shifted ✅</option>
+                <option value="Material Pending ⏳">Material Pending ⏳</option>
+                <option value="Shift Tomorrow Morning 🚚">Shift Tomorrow Morning 🚚</option>
+                <option value="Only Survey / Inspection 📐">Only Survey / Inspection 📐</option>
+                <option value="Net-Meter / Service Only ⚡">Net-Meter / Service Only ⚡</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <button type="submit" id="drSubmitBtn" class="btn btn-accent">➕ Add Team to Duty List</button>
+            <button type="button" id="drCancelEditBtn" class="btn btn-outline btn-sm" style="display:none;" onclick="cancelDrEdit()">Cancel Edit</button>
+            <span id="drCountBadge" class="proj-tag" style="margin:0;">0 Teams Assigned</span>
+          </div>
+        </form>
+      </div>
+
+      <!-- ASSIGNED TEAMS LIST -->
+      <div class="card" style="margin-bottom:18px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <h4 style="color:var(--primary);margin:0;">Assigned Teams Queue</h4>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm btn-outline" onclick="copyPreviousDayRoster()">📋 Copy Previous Roster</button>
+            <button type="button" class="btn btn-sm btn-danger" onclick="clearDateRoster()">🗑️ Clear Date</button>
+          </div>
+        </div>
+        <div id="drAssignedList"></div>
+      </div>
+
+      <!-- DIRECT WHATSAPP PREVIEW & 1-CLICK SEND -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <h4 style="color:var(--primary);margin:0;">WhatsApp Message Preview</h4>
+          <select id="drWaFormat" onchange="updateWaPreview()" style="padding:7px 10px;border:1px solid var(--border);border-radius:8px;font-size:0.84rem;font-weight:600;">
+            <option value="detailed">Detailed (Team – Place | Members | Material)</option>
+            <option value="compact">Compact Screenshot Style (1. Team – PLACE)</option>
+          </select>
+        </div>
+        <textarea id="drWaPreview" rows="10" readonly style="width:100%;font-family:monospace;font-size:0.9rem;padding:12px;border:1px solid var(--border);border-radius:10px;background:#f8fafc;color:#0f172a;margin-bottom:14px;"></textarea>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-wa" onclick="sendRosterToWhatsApp()">📲 Send Directly to WhatsApp</button>
+          <button type="button" class="btn btn-outline" onclick="copyRosterText()">📋 Copy Message</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="siteFooter"></div>
+
+  <script src="config.js"></script>
+  <script src="cloud-sync.js"></script>
+  <script src="i18n.js"></script>
+  <script src="layout.js"></script>
+  <script src="animations.js"></script>
+  <script src="duty-roster.js"></script>
+</body>
+</html>

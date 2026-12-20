@@ -92,6 +92,7 @@
                 <button type="button" class="three-dot-btn" id="threeDotBtn" aria-label="Staff & Admin Menu" aria-haspopup="true" aria-expanded="false">⋮</button>
                 <div class="three-dot-menu" id="threeDotMenu" role="menu">
                   <a href="employees.html" role="menuitem">Employees Corner</a>
+                  <a href="duty-roster.html" role="menuitem">Tomorrow's Duty Roster</a>
                   <a href="attendant.html" role="menuitem">Attendant Portal</a>
                   <a href="hr.html" role="menuitem">HR Portal</a>
                   <a href="accountant.html" role="menuitem">Accountant Portal</a>

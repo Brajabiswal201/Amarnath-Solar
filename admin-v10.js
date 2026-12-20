@@ -62,8 +62,12 @@ function initRoleBasedAdminLogin() {
     if (matchedRole) {
       e.preventDefault();
       e.stopImmediatePropagation();
-      sessionStorage.setItem("amarnath_admin_auth", "1");
-      sessionStorage.setItem("amarnath_admin_role_v10", matchedRole);
+      if (typeof window.setAdminSession === "function") window.setAdminSession(matchedRole);
+      else {
+        sessionStorage.setItem("amarnath_solar_admin_session_v6", "1");
+        sessionStorage.setItem("amarnath_admin_role_v10", matchedRole);
+      }
+      if (errEl) errEl.style.display = "none";
       logAdminActivity("Role Login", `${matchedRole} logged into ${portal.toUpperCase()} portal`);
       if (typeof updateAdminAuthView === "function") updateAdminAuthView();
       refreshAdminV10();

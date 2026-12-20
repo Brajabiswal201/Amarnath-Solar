@@ -1,7 +1,14 @@
 // ================= 100% FULL-CONTROL CORPORATE ADMIN PORTAL (v6) =================
 let isAdminLoggedIn = sessionStorage.getItem("amarnath_solar_admin_session_v6") === "1";
 
+window.setAdminSession = function (roleName) {
+  isAdminLoggedIn = true;
+  sessionStorage.setItem("amarnath_solar_admin_session_v6", "1");
+  sessionStorage.setItem("amarnath_admin_role_v10", roleName || "CEO Admin");
+};
+
 function updateAdminAuthView() {
+  isAdminLoggedIn = sessionStorage.getItem("amarnath_solar_admin_session_v6") === "1";
   const loginView = document.getElementById("adminLoginView");
   const dashView = document.getElementById("adminDashView");
   const logoutBtn = document.getElementById("logoutBtn");
@@ -9,12 +16,17 @@ function updateAdminAuthView() {
   loginView.style.display = isAdminLoggedIn ? "none" : "block";
   dashView.style.display = isAdminLoggedIn ? "block" : "none";
   if (logoutBtn) logoutBtn.style.display = isAdminLoggedIn ? "inline-block" : "none";
-  if (isAdminLoggedIn) renderAdminDashboard();
+  if (isAdminLoggedIn) {
+    renderAdminDashboard();
+    if (typeof applyRolePermissionsUI === "function") applyRolePermissionsUI();
+  }
 }
 
 function adminLogout() {
   isAdminLoggedIn = false;
   sessionStorage.removeItem("amarnath_solar_admin_session_v6");
+  sessionStorage.removeItem("amarnath_admin_role_v10");
+  sessionStorage.removeItem("amarnath_admin_auth");
   updateAdminAuthView();
 }
 
@@ -146,7 +158,8 @@ function renderAdminDashboard() {
     <div class="req-card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
       <div>
         <strong>${esc(t.name)}</strong> — <span style="color:var(--primary-light);font-weight:700;">📍 ${esc(t.zone)}</span>
-        <div style="font-size:0.82rem;color:var(--muted);">${esc(t.structure)}</div>
+        <div style="font-size:0.82rem;color:var(--muted);">${esc(t.structure || "1 Lead Technician + 3 Helper Techs")}</div>
+        ${(t.lead || t.members) ? `<div style="font-size:0.8rem;color:#334155;margin-top:2px;">${t.lead ? "<strong>Lead:</strong> " + esc(t.lead) : ""}${t.lead && t.members ? " • " : ""}${t.members ? "<strong>Members:</strong> " + esc(t.members) : ""}</div>` : ""}
       </div>
       <div style="display:flex;gap:6px;">
         <button class="btn btn-sm btn-outline" onclick="editTeam(${t.id})">✏️ Edit</button>
@@ -440,6 +453,8 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("teamEditId").value = t.id;
     document.getElementById("teamName").value = t.name;
     document.getElementById("teamZone").value = t.zone;
+    if (document.getElementById("teamLead")) document.getElementById("teamLead").value = t.lead || "";
+    if (document.getElementById("teamMembers")) document.getElementById("teamMembers").value = t.members || "";
     document.getElementById("teamStruct").value = t.structure || "1 Lead Technician + 3 Helper Techs";
     const titleEl = document.getElementById("teamFormTitle");
     const btnEl = document.getElementById("teamSubmitBtn");
@@ -472,13 +487,15 @@ document.addEventListener("DOMContentLoaded", () => {
     const editId = (document.getElementById("teamEditId") && document.getElementById("teamEditId").value) || "";
     const newName = document.getElementById("teamName").value.trim();
     const newZone = document.getElementById("teamZone").value.trim();
+    const newLead = (document.getElementById("teamLead") && document.getElementById("teamLead").value.trim()) || "";
+    const newMembers = (document.getElementById("teamMembers") && document.getElementById("teamMembers").value.trim()) || "";
     const newStruct = document.getElementById("teamStruct").value.trim() || "1 Lead Technician + 3 Helper Techs";
 
     if (editId) {
       const idx = list.findIndex(x => String(x.id) === String(editId));
       if (idx !== -1) {
         const oldName = list[idx].name;
-        list[idx] = { ...list[idx], name: newName, zone: newZone, structure: newStruct };
+        list[idx] = { ...list[idx], name: newName, zone: newZone, lead: newLead, members: newMembers, structure: newStruct };
         setStore(KEYS.TEAMS, list);
         // Cascade renamed team name across Workers & Dispatch Board automatically
         if (oldName && oldName !== newName) {
@@ -507,6 +524,8 @@ document.addEventListener("DOMContentLoaded", () => {
     list.push({
       id: Date.now(),
       name: newName,
+      lead: newLead,
+      members: newMembers,
       structure: newStruct,
       zone: newZone
     });
