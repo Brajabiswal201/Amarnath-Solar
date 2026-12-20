@@ -87,7 +87,16 @@
               `).join("")}
               <a href="contact.html" class="btn">${esc(tr("nav_cta", "Free Site Survey"))}</a>
             </nav>
-            <button class="menu-toggle" id="menuToggle" aria-label="Open Navigation Menu">☰</button>
+            <div class="header-right-actions">
+              <div class="three-dot-wrap" id="threeDotWrap">
+                <button type="button" class="three-dot-btn" id="threeDotBtn" aria-label="Staff & Admin Menu" aria-haspopup="true" aria-expanded="false">⋮</button>
+                <div class="three-dot-menu" id="threeDotMenu" role="menu">
+                  <a href="employees.html#attendant" role="menuitem">Attendant Portal</a>
+                  <a href="admin.html" role="menuitem">Admin Console</a>
+                </div>
+              </div>
+              <button class="menu-toggle" id="menuToggle" aria-label="Open Navigation Menu">☰</button>
+            </div>
           </div>
           <div class="mobile-nav" id="mobileNav">
             <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;border-bottom:1px solid var(--border);margin-bottom:6px;">
@@ -105,7 +114,28 @@
       const menuToggle = document.getElementById("menuToggle");
       const mobileNav = document.getElementById("mobileNav");
       if (menuToggle && mobileNav) {
-        menuToggle.addEventListener("click", () => mobileNav.classList.toggle("open"));
+        menuToggle.addEventListener("click", () => {
+          mobileNav.classList.toggle("open");
+          const tdMenu = document.getElementById("threeDotMenu");
+          if (tdMenu) tdMenu.classList.remove("open");
+        });
+      }
+      const tdBtn = document.getElementById("threeDotBtn");
+      const tdMenu = document.getElementById("threeDotMenu");
+      if (tdBtn && tdMenu) {
+        tdBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const willOpen = !tdMenu.classList.contains("open");
+          tdMenu.classList.toggle("open", willOpen);
+          tdBtn.setAttribute("aria-expanded", String(willOpen));
+          if (willOpen && mobileNav) mobileNav.classList.remove("open");
+        });
+        document.addEventListener("click", (e) => {
+          if (!e.target.closest("#threeDotWrap")) {
+            tdMenu.classList.remove("open");
+            tdBtn.setAttribute("aria-expanded", "false");
+          }
+        });
       }
     }
 
