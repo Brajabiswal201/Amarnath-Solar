@@ -92,7 +92,7 @@
           <span>Direct Bank Subsidy under PM Surya Ghar</span>
         </div>
         <div class="stat-item">
-          <strong>250+ Workforce • 20 Teams</strong>
+          <strong id="heroTeamsStat">250+ Workforce • 20 Teams</strong>
           <span>Grew from 10 workers (Sept 2025) to Odisha's fastest-growing EPC crew</span>
         </div>
         <div class="stat-item">
@@ -125,67 +125,87 @@
     </div>
   </div>
 
-  <!-- ORGANIZED MULTI-PAGE QUICK EXPLORER -->
-  <section class="container">
-    <div class="section-title reveal reveal-up">
-      <span class="section-eyebrow">Explore M/S. Amarnath Solar</span>
-      <h2>Dedicated Pages for Clients, Teams & Partners</h2>
-      <p>Navigate directly to any section — cleanly organized into separate pages with interactive tools and tabs.</p>
+  <!-- CENTERED SWIPEABLE ALL-FUNCTIONS HUB (MIDDLE OF HOME PAGE) -->
+  <section class="fn-deck-section" id="homeFunctionsHub">
+    <div class="fn-deck-shell">
+      <div class="section-title reveal reveal-up" style="margin-bottom:18px;">
+        <span class="section-eyebrow">All-in-One Solar Platform</span>
+        <h2>Swipe Left or Right to Explore Every Function</h2>
+        <p>Calculators, Subsidy Tracker, Field Teams, Attendant Portal, Gallery, Service & Full Admin ERP — all accessible right here.</p>
+      </div>
+
+      <div class="fn-deck-topbar">
+        <span class="fn-swipe-hint">👈 Swipe Left / Right 👉</span>
+        <span class="fn-counter-pill" id="fnSlideCounter">01 / 12</span>
+      </div>
+
+      <div class="fn-viewport" id="fnViewport" aria-roledescription="carousel" aria-label="M/S. Amarnath Solar Functions">
+        <div class="fn-track" id="fnTrack"></div>
+      </div>
+
+      <div class="fn-controls">
+        <button type="button" class="fn-nav-btn" id="fnPrevBtn" aria-label="Previous Function">◀</button>
+        <div class="fn-dots" id="fnDots"></div>
+        <button type="button" class="fn-nav-btn" id="fnNextBtn" aria-label="Next Function">▶</button>
+      </div>
     </div>
+  </section>
 
-    <div class="grid-3">
-      <div class="card portal-card reveal reveal-up stagger-1">
-        <div>
-          <div class="portal-icon">🏢</div>
-          <h3 style="color:var(--primary);margin:12px 0 6px;">About Us & CEO Story</h3>
-          <p style="font-size:0.9rem;color:var(--muted);">Read CEO Mr. Arup Pradhan's journey (10 → 250+ workers), meet our Basta Head Office team, and verify our GSTIN & credentials.</p>
-        </div>
-        <a href="about.html" class="btn btn-outline btn-sm">Open About Us →</a>
+  <!-- LIVE SOLAR ENERGY FLOW ANIMATION ON HOME PAGE -->
+  <section class="container" id="homeSolarAnimation" style="padding-top:36px;padding-bottom:36px;">
+    <div class="section-title reveal reveal-up" style="margin-bottom:20px;">
+      <span class="section-eyebrow">Live Rooftop Solar Working</span>
+      <h2>How Your Rooftop Solar Powers Home & Credits Odisha Grid</h2>
+    </div>
+    <div class="solar-stage in-view">
+      <div style="text-align:center;margin-bottom:14px;">
+        <strong style="color:#fde68a;font-size:0.95rem;letter-spacing:0.5px;">LIVE SYSTEM FLOW: SUNLIGHT → PANELS → INVERTER → HOME & ODISHA GRID</strong>
       </div>
-
-      <div class="card portal-card reveal reveal-up stagger-2">
-        <div>
-          <div class="portal-icon">⚡</div>
-          <h3 style="color:var(--primary);margin:12px 0 6px;">Services, EMI & Calculator</h3>
-          <p style="font-size:0.9rem;color:var(--muted);">Explore EPC specs, live Solar Energy Flow, PM Surya Ghar packages, ROI Calculator, and Bank Loan EMI Calculator.</p>
-        </div>
-        <a href="services.html" class="btn btn-outline btn-sm">Open Services & Calc →</a>
-      </div>
-
-      <div class="card portal-card reveal reveal-up stagger-3">
-        <div>
-          <div class="portal-icon">👷</div>
-          <h3 style="color:var(--primary);margin:12px 0 6px;">Employees Corner</h3>
-          <p style="font-size:0.9rem;color:var(--muted);">Search our 20 Field Teams, check HR Notices, submit Leave/Tool requests, review Safety SOPs, and print Daily Site Duty Passes.</p>
-        </div>
-        <a href="employees.html" class="btn btn-outline btn-sm">Open Employees Corner →</a>
-      </div>
-
-      <div class="card portal-card reveal reveal-up stagger-1">
-        <div>
-          <div class="portal-icon">📸</div>
-          <h3 style="color:var(--primary);margin:12px 0 6px;">Photo Gallery Corner</h3>
-          <p style="font-size:0.9rem;color:var(--muted);">Search and filter site photos of Field Teams, Survey Wing, Completed Rooftops, Basta Office, and Safety Drills with Lightbox zoom.</p>
-        </div>
-        <a href="gallery.html" class="btn btn-outline btn-sm">Open Photo Gallery →</a>
-      </div>
-
-      <div class="card portal-card reveal reveal-up stagger-2">
-        <div>
-          <div class="portal-icon">🏗️</div>
-          <h3 style="color:var(--primary);margin:12px 0 6px;">Completed Projects</h3>
-          <p style="font-size:0.9rem;color:var(--muted);">Search and filter installations across Balasore, Basta, Bhadrak, Cuttack & Bhubaneswar with live kW & generation stats.</p>
-        </div>
-        <a href="projects.html" class="btn btn-outline btn-sm">View All Projects →</a>
-      </div>
-
-      <div class="card portal-card reveal reveal-up stagger-3">
-        <div>
-          <div class="portal-icon">🤝</div>
-          <h3 style="color:var(--primary);margin:12px 0 6px;">Careers, Partners & Updates</h3>
-          <p style="font-size:0.9rem;color:var(--muted);">Apply for Technician, Helper, Survey, or Office roles, calculate Channel Partner payouts, and read official subsidy news.</p>
-        </div>
-        <a href="careers.html" class="btn btn-outline btn-sm">Open Careers & Updates →</a>
+      <div class="solar-svg-wrap">
+        <svg viewBox="0 0 920 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g class="sun-rays-group">
+            <line x1="110" y1="26" x2="110" y2="44" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+            <line x1="110" y1="136" x2="110" y2="154" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+            <line x1="46" y1="90" x2="64" y2="90" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+            <line x1="156" y1="90" x2="174" y2="90" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+            <line x1="65" y1="45" x2="77" y2="57" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+            <line x1="143" y1="123" x2="155" y2="135" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+            <line x1="155" y1="45" x2="143" y2="57" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+            <line x1="77" y1="123" x2="65" y2="135" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <circle class="sun-core" cx="110" cy="90" r="34" fill="#f59e0b"/>
+          <text x="110" y="180" fill="#fde68a" font-size="13" font-weight="700" text-anchor="middle">1. SUNLIGHT</text>
+          <path class="light-beam" d="M150 105 L245 135" stroke="#fde68a" stroke-width="3"/>
+          <path class="light-beam" d="M145 120 L235 155" stroke="#fde68a" stroke-width="3"/>
+          <g class="float-badge">
+            <polygon points="240,120 385,120 365,195 220,195" fill="#1e3a8a" stroke="#60a5fa" stroke-width="3"/>
+            <line x1="276" y1="120" x2="256" y2="195" stroke="#60a5fa" stroke-width="1.5"/>
+            <line x1="312" y1="120" x2="292" y2="195" stroke="#60a5fa" stroke-width="1.5"/>
+            <line x1="348" y1="120" x2="328" y2="195" stroke="#60a5fa" stroke-width="1.5"/>
+            <line x1="233" y1="145" x2="378" y2="145" stroke="#60a5fa" stroke-width="1.5"/>
+            <line x1="226" y1="170" x2="371" y2="170" stroke="#60a5fa" stroke-width="1.5"/>
+          </g>
+          <text x="302" y="228" fill="#93c5fd" font-size="13" font-weight="700" text-anchor="middle">2. SOLAR PANELS (DC)</text>
+          <path d="M380 160 L465 160" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+          <path class="energy-wire" d="M380 160 L465 160" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+          <rect x="468" y="120" width="90" height="82" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="3"/>
+          <rect x="484" y="136" width="58" height="22" rx="4" fill="#064e3b"/>
+          <text x="513" y="151" fill="#34d399" font-size="11" font-weight="700" text-anchor="middle">DC → AC</text>
+          <circle cx="496" cy="180" r="5" fill="#10b981"/>
+          <circle cx="513" cy="180" r="5" fill="#f59e0b"/>
+          <circle cx="530" cy="180" r="5" fill="#38bdf8"/>
+          <text x="513" y="228" fill="#6ee7b7" font-size="13" font-weight="700" text-anchor="middle">3. INVERTER</text>
+          <path d="M560 160 L635 160 L635 98 L685 98" stroke="#334155" stroke-width="6" stroke-linecap="round" fill="none"/>
+          <path class="energy-wire" d="M560 160 L635 160 L635 98 L685 98" stroke="#34d399" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <path d="M635 160 L635 212 L685 212" stroke="#334155" stroke-width="6" stroke-linecap="round" fill="none"/>
+          <path class="energy-wire" d="M635 160 L635 212 L685 212" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <rect x="690" y="60" width="185" height="74" rx="12" fill="rgba(16,185,129,0.16)" stroke="#10b981" stroke-width="2"/>
+          <text x="782" y="92" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">🏠 Home / Factory</text>
+          <text x="782" y="114" fill="#a7f3d0" font-size="12" text-anchor="middle">AC, Machinery & Lights</text>
+          <rect x="690" y="174" width="185" height="74" rx="12" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-width="2"/>
+          <text x="782" y="206" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">⚡ Odisha DISCOM</text>
+          <text x="782" y="228" fill="#bae6fd" font-size="12" text-anchor="middle">Surplus Units Credited</text>
+        </svg>
       </div>
     </div>
   </section>
@@ -290,63 +310,17 @@
   </div>
 
 
-  <!-- ODISHA DISTRICT-WISE LOCAL SEO BOOSTER SECTION -->
-  <section class="alt-bg">
+  <!-- LIVE ADMIN-EDITABLE FIELD TEAMS & CIRCLES ACROSS ODISHA -->
+  <section class="alt-bg" id="homeTeamsSection">
     <div class="container">
       <div class="section-title">
-        <span class="section-eyebrow">Odisha-Wide Local Presence</span>
-        <h2>Rooftop Solar Installation Across All Odisha Districts</h2>
-        <p style="color:var(--muted);max-width:720px;margin:8px auto 0;">From our Gandhichhak, Basta Head Office in Balasore, our 20 Field Teams & Survey Wing serve homeowners and industries across TPNODL, TPCODL, TPWODL & TPSODL.</p>
+        <span class="section-eyebrow">Odisha-Wide Active Field Network</span>
+        <h2>Our Active Field Teams & Operating Circles</h2>
+        <p style="color:var(--muted);max-width:720px;margin:8px auto 0;">Managed live from our Gandhichhak, Basta Head Office across TPNODL, TPCODL, TPWODL & TPSODL. Every team name & circle below updates automatically from Admin Panel.</p>
       </div>
-      <div class="district-seo-grid">
-        <div class="district-card">
-          <span class="proj-tag">TPNODL</span>
-          <h3 style="font-size:1rem;color:var(--primary);margin:6px 0 4px;">Solar in Balasore & Basta HQ</h3>
-          <p style="font-size:0.83rem;color:var(--muted);margin-bottom:8px;">Gandhichhak Head Office • Same-Day Site Survey & Field Teams #01–#03</p>
-          <a href="contact.html#survey" style="font-size:0.82rem;font-weight:700;color:var(--primary);text-decoration:none;">Book Free Survey →</a>
-        </div>
-        <div class="district-card">
-          <span class="proj-tag">TPNODL</span>
-          <h3 style="font-size:1rem;color:var(--primary);margin:6px 0 4px;">Solar in Bhadrak District</h3>
-          <p style="font-size:0.83rem;color:var(--muted);margin-bottom:8px;">Residential PM Surya Ghar & Cold Storage Solar • Field Team #04</p>
-          <a href="contact.html#survey" style="font-size:0.82rem;font-weight:700;color:var(--primary);text-decoration:none;">Book Free Survey →</a>
-        </div>
-        <div class="district-card">
-          <span class="proj-tag">TPNODL</span>
-          <h3 style="font-size:1rem;color:var(--primary);margin:6px 0 4px;">Solar in Baripada & Mayurbhanj</h3>
-          <p style="font-size:0.83rem;color:var(--muted);margin-bottom:8px;">Homes, Rice Mills & Elevated Rooftop Solar • Field Team #05</p>
-          <a href="contact.html#survey" style="font-size:0.82rem;font-weight:700;color:var(--primary);text-decoration:none;">Book Free Survey →</a>
-        </div>
-        <div class="district-card">
-          <span class="proj-tag">TPNODL</span>
-          <h3 style="font-size:1rem;color:var(--primary);margin:6px 0 4px;">Solar in Jajpur & Keonjhar</h3>
-          <p style="font-size:0.83rem;color:var(--muted);margin-bottom:8px;">Turnkey On-Grid & Commercial Solar Plants • Field Teams #06–#07</p>
-          <a href="contact.html#survey" style="font-size:0.82rem;font-weight:700;color:var(--primary);text-decoration:none;">Book Free Survey →</a>
-        </div>
-        <div class="district-card">
-          <span class="proj-tag">TPCODL</span>
-          <h3 style="font-size:1rem;color:var(--primary);margin:6px 0 4px;">Solar in Bhubaneswar & Khordha</h3>
-          <p style="font-size:0.83rem;color:var(--muted);margin-bottom:8px;">High-Rise Hybrid & Net-Metered Solar • Field Teams #08–#09</p>
-          <a href="contact.html#survey" style="font-size:0.82rem;font-weight:700;color:var(--primary);text-decoration:none;">Book Free Survey →</a>
-        </div>
-        <div class="district-card">
-          <span class="proj-tag">TPCODL</span>
-          <h3 style="font-size:1rem;color:var(--primary);margin:6px 0 4px;">Solar in Cuttack & Puri</h3>
-          <p style="font-size:0.83rem;color:var(--muted);margin-bottom:8px;">Cyclone-Tested 150+ km/h Coastal Solar • Field Teams #10–#11</p>
-          <a href="contact.html#survey" style="font-size:0.82rem;font-weight:700;color:var(--primary);text-decoration:none;">Book Free Survey →</a>
-        </div>
-        <div class="district-card">
-          <span class="proj-tag">TPWODL</span>
-          <h3 style="font-size:1rem;color:var(--primary);margin:6px 0 4px;">Solar in Rourkela & Sambalpur</h3>
-          <p style="font-size:0.83rem;color:var(--muted);margin-bottom:8px;">Industrial Shed & Residential Solar EPC • Field Teams #14–#15</p>
-          <a href="contact.html#survey" style="font-size:0.82rem;font-weight:700;color:var(--primary);text-decoration:none;">Book Free Survey →</a>
-        </div>
-        <div class="district-card">
-          <span class="proj-tag">TPSODL</span>
-          <h3 style="font-size:1rem;color:var(--primary);margin:6px 0 4px;">Solar in Berhampur & Ganjam</h3>
-          <p style="font-size:0.83rem;color:var(--muted);margin-bottom:8px;">Turnkey Rooftop & Subsidy Filing • Field Team #18</p>
-          <a href="contact.html#survey" style="font-size:0.82rem;font-weight:700;color:var(--primary);text-decoration:none;">Book Free Survey →</a>
-        </div>
+      <div class="home-teams-grid" id="homeTeamsGrid"></div>
+      <div style="text-align:center;margin-top:22px;">
+        <a href="employees.html" class="btn btn-outline btn-sm">Search All Teams & Employees Corner →</a>
       </div>
     </div>
   </section>

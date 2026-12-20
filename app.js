@@ -580,3 +580,195 @@ document.addEventListener("DOMContentLoaded", () => {
   bindPublicForms();
   initScrollAnimations();
 });
+
+
+// ================= v15: GLOBAL LIVE TEAMS & CIRCLES SYNC ACROSS ENTIRE SITE =================
+function syncAllTeamSelectsAndViews() {
+  const teams = getStore(KEYS.TEAMS, DEFAULT_TEAMS);
+  const s = typeof getSettings === "function" ? getSettings() : { workforceCount: "250+" };
+
+  // 1. Live team count on Home Page hero & growth strip
+  const statTeams = document.getElementById("statTeams");
+  if (statTeams) statTeams.textContent = teams.length + " Teams";
+  const heroTeamsStat = document.getElementById("heroTeamsStat");
+  if (heroTeamsStat) heroTeamsStat.textContent = (s.workforceCount || "250+") + " Workforce • " + teams.length + " Teams";
+
+  // 2. Live Teams & Circles showcase grid on Home Page
+  const homeGrid = document.getElementById("homeTeamsGrid");
+  if (homeGrid) {
+    homeGrid.innerHTML = teams.map(t => `
+      <div class="home-team-pill">
+        <strong>${esc(t.name)}</strong>
+        <span class="team-circle-badge">📍 ${esc(t.zone)}</span>
+        <small>${esc(t.structure || "1 Lead Technician + 3 Helper Techs")}</small>
+      </div>
+    `).join("");
+  }
+
+  // 3. Re-sync Employees Corner grid if present
+  if (typeof renderTwentyFieldTeams === "function" && document.getElementById("twentyTeamsGrid")) {
+    const dp = document.getElementById("dpTeam");
+    if (dp) dp.dataset.loaded = "";
+    renderTwentyFieldTeams();
+  }
+
+  // 4. Populate ALL team <select> dropdowns across Employees & Admin pages
+  const selectIds = ["dpTeam", "expTeam", "qcTeam", "dspTeam", "tlTeam", "chTeam"];
+  const extraOpts = '<option value="Survey Team">Survey Team</option><option value="Basta Head Office">Basta Head Office</option>';
+  selectIds.forEach(id => {
+    const sel = document.getElementById(id);
+    if (!sel) return;
+    const prevVal = sel.value;
+    sel.innerHTML = teams.map(t => `<option value="${esc(t.name)}">${esc(t.name)} (${esc(t.zone)})</option>`).join("") + extraOpts;
+    if (prevVal && Array.from(sel.options).some(o => o.value === prevVal)) {
+      sel.value = prevVal;
+    }
+  });
+}
+
+// ================= v15: CENTERED SWIPEABLE ALL-FUNCTIONS CAROUSEL ON HOME PAGE =================
+(function initHomeFunctionsCarousel() {
+  const HOME_FUNCTIONS = [
+    { icon: "⚡", cat: "Calculator & Subsidy", title: "PM Surya Ghar Subsidy, ROI & EMI Calculator", desc: "Calculate exact ₹30,000–₹78,000 DBT subsidy, monthly electricity bill savings, payback period, and bank loan EMI in seconds.", tags: ["Up to ₹78,000 Subsidy", "Bill Savings Graph", "Bank Loan EMI"], href: "services.html#calc-tab", cta: "Open Calculator →" },
+    { icon: "🏠", cat: "Smart Estimator", title: "Rooftop Size & Panel Fit Estimator", desc: "Enter your rooftop length & width to check exact solar kW capacity, required panel count, and cyclone-safe structure spacing.", tags: ["Sq.ft to kW", "Panel Layout", "Instant Result"], href: "services.html", cta: "Estimate Rooftop →" },
+    { icon: "🔋", cat: "Power Backup", title: "Hybrid Solar & Battery Backup Sizer", desc: "Plan fans, lights, AC, and inverter-battery backup hours for Odisha power cuts with lithium or tubular battery sizing.", tags: ["Hybrid Inverter", "Backup Hours", "Odisha Ready"], href: "services.html", cta: "Size Hybrid System →" },
+    { icon: "⚖️", cat: "Compare Tech", title: "Solar Panel & Inverter Comparison Tool", desc: "Compare Mono PERC vs TOPCon Bifacial panels and top inverter warranties side-by-side before choosing your plant.", tags: ["TOPCon vs Mono", "25-Yr Warranty", "Side-by-Side"], href: "services.html", cta: "Compare Panels →" },
+    { icon: "📄", cat: "Instant Quote", title: "Branded PDF Quotation & Commercial ROI", desc: "Generate an official M/S. Amarnath Solar GST quotation PDF plus 40% Accelerated Depreciation ROI for C&I factories.", tags: ["PDF Download", "GSTIN Verified", "40% Dep. ROI"], href: "services.html#calc-tab", cta: "Generate PDF Quote →" },
+    { icon: "📍", cat: "Customer Portal", title: "Live 5-Stage Customer Status Tracker", desc: "Track your solar installation live from Site Survey → Portal Filing → Rooftop Installation → Net Meter → DBT Subsidy.", tags: ["5 Live Stages", "All 4 DISCOMs", "Real-Time"], href: "projects.html", cta: "Track My Solar →" },
+    { icon: "👷", cat: "Field Workforce", title: "Employees Corner, Live Teams & Duty Pass", desc: "Search all active Field Teams & Circles, read HR Notices, submit Leave/Tool requests, and print Daily Site Duty Passes.", tags: ["Live Teams & Circles", "Duty Pass", "Safety SOP"], href: "employees.html", cta: "Open Employees Corner →" },
+    { icon: "📋", cat: "Attendance & QC", title: "Dedicated Attendant Portal & Monthly CSV", desc: "Mark daily Present/Absent/Half-Day attendance for 250+ workers, export Monthly ✔/❌/½ Excel Matrix, and submit 8-Point QC.", tags: ["Monthly CSV Matrix", "Staff ID Card", "8-Point QC"], href: "employees.html", cta: "Open Attendant Portal →" },
+    { icon: "📸", cat: "Visual Proof", title: "Photo, Video & Before/After Gallery", desc: "Explore rooftop installations, interactive Before/After slider, Survey Wing, Basta Office, and site videos with Lightbox zoom.", tags: ["Before/After Slider", "Video Gallery", "Lightbox Zoom"], href: "gallery.html", cta: "Open Gallery →" },
+    { icon: "🛠️", cat: "Support & AMC", title: "Service Tickets, AMC Plans & Digital Card", desc: "Raise service or net-meter complaints, book 5-Year AMC maintenance, download our 1-Click .vcf contact, or get Basta HQ directions.", tags: ["Service Tickets", "5-Yr AMC", "1-Click .vcf"], href: "contact.html", cta: "Open Support & Contact →" },
+    { icon: "🤝", cat: "Growth & Jobs", title: "Careers, Refer & Earn + Partner Payouts", desc: "Apply for Technician, Helper, Survey, or Office roles, earn referral rewards, and check Channel Partner commissions.", tags: ["250+ Team Jobs", "Refer & Earn", "Partner Payouts"], href: "careers.html", cta: "Open Careers & Partners →" },
+    { icon: "🔐", cat: "Cloud ERP Suite", title: "Admin Panel, Payroll, Store & GST Billing", desc: "CEO Dashboard, Editable Teams & Circles, Auto Salary Slips, Basta Store Inventory, GST Invoices, and live Cloudflare Cloud Sync.", tags: ["Cloudflare Live Sync", "Payroll & Store", "GST Invoices"], href: "admin.html", cta: "Open Admin ERP →" }
+  ];
+
+  function setupCarousel() {
+    const viewport = document.getElementById("fnViewport");
+    const track = document.getElementById("fnTrack");
+    const dotsWrap = document.getElementById("fnDots");
+    const counterEl = document.getElementById("fnSlideCounter");
+    const prevBtn = document.getElementById("fnPrevBtn");
+    const nextBtn = document.getElementById("fnNextBtn");
+    if (!viewport || !track || !dotsWrap) return;
+
+    const total = HOME_FUNCTIONS.length;
+    let current = 0;
+
+    track.innerHTML = HOME_FUNCTIONS.map((fn, idx) => `
+      <div class="fn-slide${idx === 0 ? " is-active" : ""}" data-idx="${idx}">
+        <div class="fn-card">
+          <div class="fn-icon-circle">${fn.icon}</div>
+          <span class="fn-cat-badge">${esc(fn.cat)}</span>
+          <h3>${esc(fn.title)}</h3>
+          <p>${esc(fn.desc)}</p>
+          <div class="fn-tags">${fn.tags.map(t => `<span class="fn-tag">${esc(t)}</span>`).join("")}</div>
+          <a href="${fn.href}" class="btn btn-accent">${esc(fn.cta)}</a>
+        </div>
+      </div>
+    `).join("");
+
+    dotsWrap.innerHTML = HOME_FUNCTIONS.map((_, idx) =>
+      `<button type="button" class="fn-dot${idx === 0 ? " is-active" : ""}" data-idx="${idx}" aria-label="Function ${idx + 1}"></button>`
+    ).join("");
+
+    const slides = Array.from(track.children);
+    const dots = Array.from(dotsWrap.children);
+
+    function goTo(index) {
+      current = (index + total) % total;
+      track.style.transform = `translate3d(${-current * 100}%, 0, 0)`;
+      slides.forEach((sl, i) => sl.classList.toggle("is-active", i === current));
+      dots.forEach((dt, i) => dt.classList.toggle("is-active", i === current));
+      if (counterEl) {
+        counterEl.textContent = String(current + 1).padStart(2, "0") + " / " + String(total).padStart(2, "0");
+      }
+    }
+
+    if (prevBtn) prevBtn.addEventListener("click", () => goTo(current - 1));
+    if (nextBtn) nextBtn.addEventListener("click", () => goTo(current + 1));
+    dotsWrap.addEventListener("click", (e) => {
+      const btn = e.target.closest(".fn-dot");
+      if (btn) goTo(Number(btn.dataset.idx));
+    });
+
+    // Smooth Touch & Mouse Swipe (horizontal lock only, never blocks vertical scroll)
+    let startX = 0, startY = 0, dx = 0, isDragging = false, axisLocked = null;
+
+    function onStart(x, y) {
+      startX = x; startY = y; dx = 0; isDragging = true; axisLocked = null;
+    }
+
+    function onMove(x, y, e) {
+      if (!isDragging) return;
+      const diffX = x - startX;
+      const diffY = y - startY;
+      if (!axisLocked) {
+        if (Math.abs(diffX) > 8 || Math.abs(diffY) > 8) {
+          axisLocked = Math.abs(diffX) >= Math.abs(diffY) ? "x" : "y";
+        }
+      }
+      if (axisLocked === "x") {
+        if (e && e.cancelable) e.preventDefault();
+        viewport.classList.add("is-dragging");
+        dx = diffX;
+        const pct = (dx / Math.max(1, viewport.clientWidth)) * 100;
+        track.style.transform = `translate3d(${-current * 100 + pct}%, 0, 0)`;
+      }
+    }
+
+    function onEnd() {
+      if (!isDragging) return;
+      isDragging = false;
+      viewport.classList.remove("is-dragging");
+      if (axisLocked === "x") {
+        const threshold = Math.min(60, viewport.clientWidth * 0.16);
+        if (dx < -threshold) goTo(current + 1);
+        else if (dx > threshold) goTo(current - 1);
+        else goTo(current);
+      }
+      axisLocked = null;
+      dx = 0;
+    }
+
+    viewport.addEventListener("touchstart", (e) => {
+      if (e.touches.length === 1) onStart(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    viewport.addEventListener("touchmove", (e) => {
+      if (e.touches.length === 1) onMove(e.touches[0].clientX, e.touches[0].clientY, e);
+    }, { passive: false });
+    viewport.addEventListener("touchend", onEnd, { passive: true });
+    viewport.addEventListener("touchcancel", onEnd, { passive: true });
+
+    viewport.addEventListener("mousedown", (e) => {
+      if (e.target.closest("a, button")) return;
+      onStart(e.clientX, e.clientY);
+    });
+    window.addEventListener("mousemove", (e) => { if (isDragging) onMove(e.clientX, e.clientY); }, { passive: true });
+    window.addEventListener("mouseup", onEnd, { passive: true });
+
+    viewport.setAttribute("tabindex", "0");
+    viewport.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") goTo(current - 1);
+      if (e.key === "ArrowRight") goTo(current + 1);
+    });
+
+    goTo(0);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => {
+      setupCarousel();
+      syncAllTeamSelectsAndViews();
+    });
+  } else {
+    setupCarousel();
+    syncAllTeamSelectsAndViews();
+  }
+
+  // Re-sync live teams & circles whenever Cloudflare KV cloud sync finishes pulling fresh data!
+  window.addEventListener("amarnath:cloudSynced", syncAllTeamSelectsAndViews);
+  window.addEventListener("storage", (e) => {
+    if (!e.key || e.key === KEYS.TEAMS) syncAllTeamSelectsAndViews();
+  });
+})();

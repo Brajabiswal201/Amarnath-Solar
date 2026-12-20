@@ -143,14 +143,18 @@ function renderAdminDashboard() {
   `).join("") : `<p style="color:var(--muted);">No star performers listed.</p>`;
 
   document.getElementById("adminTeamsList").innerHTML = teams.length ? teams.map(t => `
-    <div class="req-card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+    <div class="req-card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
       <div>
-        <strong>${esc(t.name)}</strong> — <span style="color:var(--primary-light);font-weight:600;">${esc(t.zone)}</span>
+        <strong>${esc(t.name)}</strong> — <span style="color:var(--primary-light);font-weight:700;">📍 ${esc(t.zone)}</span>
         <div style="font-size:0.82rem;color:var(--muted);">${esc(t.structure)}</div>
       </div>
-      <button class="btn btn-sm btn-danger" onclick="deleteFromList('TEAMS', ${t.id})">Delete</button>
+      <div style="display:flex;gap:6px;">
+        <button class="btn btn-sm btn-outline" onclick="editTeam(${t.id})">✏️ Edit</button>
+        <button class="btn btn-sm btn-danger" onclick="deleteFromList('TEAMS', ${t.id})">Delete</button>
+      </div>
     </div>
   `).join("") : `<p style="color:var(--muted);">No field teams listed.</p>`;
+  if (typeof syncAllTeamSelectsAndViews === "function") syncAllTeamSelectsAndViews();
 
   document.getElementById("adminTestimonialsList").innerHTML = testimonials.length ? testimonials.map(t => `
     <div class="req-card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
@@ -429,19 +433,88 @@ document.addEventListener("DOMContentLoaded", () => {
     alert("Star Performer added to Employees Corner!");
   });
 
+  window.editTeam = function (id) {
+    const list = getStore(KEYS.TEAMS, DEFAULT_TEAMS);
+    const t = list.find(x => String(x.id) === String(id));
+    if (!t) return;
+    document.getElementById("teamEditId").value = t.id;
+    document.getElementById("teamName").value = t.name;
+    document.getElementById("teamZone").value = t.zone;
+    document.getElementById("teamStruct").value = t.structure || "1 Lead Technician + 3 Helper Techs";
+    const titleEl = document.getElementById("teamFormTitle");
+    const btnEl = document.getElementById("teamSubmitBtn");
+    const cancelEl = document.getElementById("teamCancelEditBtn");
+    if (titleEl) titleEl.textContent = "✏️ Editing Team: " + t.name + " (" + t.zone + ")";
+    if (btnEl) btnEl.textContent = "💾 Save Team Changes";
+    if (cancelEl) cancelEl.style.display = "inline-flex";
+    const card = document.getElementById("teamEditorCard");
+    if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+
+  window.cancelEditTeam = function () {
+    const form = document.getElementById("addTeamForm");
+    if (form) form.reset();
+    const editId = document.getElementById("teamEditId");
+    if (editId) editId.value = "";
+    const structEl = document.getElementById("teamStruct");
+    if (structEl) structEl.value = "1 Lead Technician + 3 Helper Techs";
+    const titleEl = document.getElementById("teamFormTitle");
+    const btnEl = document.getElementById("teamSubmitBtn");
+    const cancelEl = document.getElementById("teamCancelEditBtn");
+    if (titleEl) titleEl.textContent = "Add / Edit Field Team & Circle (Syncs Everywhere on Site)";
+    if (btnEl) btnEl.textContent = "Add Field Team";
+    if (cancelEl) cancelEl.style.display = "none";
+  };
+
   bindForm("addTeamForm", (e) => {
     e.preventDefault();
     const list = getStore(KEYS.TEAMS, DEFAULT_TEAMS);
+    const editId = (document.getElementById("teamEditId") && document.getElementById("teamEditId").value) || "";
+    const newName = document.getElementById("teamName").value.trim();
+    const newZone = document.getElementById("teamZone").value.trim();
+    const newStruct = document.getElementById("teamStruct").value.trim() || "1 Lead Technician + 3 Helper Techs";
+
+    if (editId) {
+      const idx = list.findIndex(x => String(x.id) === String(editId));
+      if (idx !== -1) {
+        const oldName = list[idx].name;
+        list[idx] = { ...list[idx], name: newName, zone: newZone, structure: newStruct };
+        setStore(KEYS.TEAMS, list);
+        // Cascade renamed team name across Workers & Dispatch Board automatically
+        if (oldName && oldName !== newName) {
+          if (typeof KEYS.WORKERS !== "undefined") {
+            const workers = getStore(KEYS.WORKERS, []);
+            let wChanged = false;
+            workers.forEach(w => { if (w.team === oldName) { w.team = newName; wChanged = true; } });
+            if (wChanged) setStore(KEYS.WORKERS, workers);
+          }
+          const dispKey = "amarnath_solar_dispatch_v9";
+          const disp = getStore(dispKey, []);
+          if (Array.isArray(disp) && disp.length) {
+            let dChanged = false;
+            disp.forEach(d => { if (d.team === oldName) { d.team = newName; dChanged = true; } });
+            if (dChanged) setStore(dispKey, disp);
+          }
+        }
+        cancelEditTeam();
+        renderAdminDashboard();
+        if (typeof syncAllTeamSelectsAndViews === "function") syncAllTeamSelectsAndViews();
+        alert("Team Name & Circle updated everywhere across the site!");
+        return;
+      }
+    }
+
     list.push({
       id: Date.now(),
-      name: document.getElementById("teamName").value.trim(),
-      structure: document.getElementById("teamStruct").value.trim() || "1 Lead Technician + 3 Helper Techs",
-      zone: document.getElementById("teamZone").value.trim()
+      name: newName,
+      structure: newStruct,
+      zone: newZone
     });
     setStore(KEYS.TEAMS, list);
-    e.target.reset();
+    cancelEditTeam();
     renderAdminDashboard();
-    alert("Field Team added to Employees Corner!");
+    if (typeof syncAllTeamSelectsAndViews === "function") syncAllTeamSelectsAndViews();
+    alert("Field Team added & synced everywhere on the site!");
   });
 
   bindForm("addTestimonialForm", (e) => {

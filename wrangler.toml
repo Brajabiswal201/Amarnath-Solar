@@ -5,6 +5,7 @@ compatibility_date = "2026-12-19"
 [assets]
 directory = "."
 binding = "ASSETS"
+
 [[kv_namespaces]]
 binding = "AMARNATH_DB"
 id = "d5cb444d133843cb9b27d81fd952ce3b"

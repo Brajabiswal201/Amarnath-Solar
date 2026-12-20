@@ -257,15 +257,19 @@
               </div>
             </div>
 
-            <div class="card" style="margin-bottom:20px;">
-              <h4 style="color:var(--primary);margin-bottom:10px;">Add Field Team to Roster</h4>
+            <div class="card" style="margin-bottom:20px;" id="teamEditorCard">
+              <h4 id="teamFormTitle" style="color:var(--primary);margin-bottom:10px;">Add / Edit Field Team & Circle (Syncs Everywhere on Site)</h4>
               <form id="addTeamForm">
+                <input type="hidden" id="teamEditId" value="" />
                 <div class="grid-3">
-                  <div class="form-group"><label>Team Name *</label><input type="text" id="teamName" required placeholder="e.g., Field Team #21" /></div>
-                  <div class="form-group"><label>Structure</label><input type="text" id="teamStruct" value="1 Lead Technician + 3 Helper Techs" /></div>
-                  <div class="form-group"><label>Zone / District *</label><input type="text" id="teamZone" required placeholder="e.g., Balasore Circle" /></div>
+                  <div class="form-group"><label>Team Name *</label><input type="text" id="teamName" required placeholder="e.g., Field Team #01" /></div>
+                  <div class="form-group"><label>Circle / Operating Zone *</label><input type="text" id="teamZone" required placeholder="e.g., Balasore Circle" /></div>
+                  <div class="form-group"><label>Team Structure</label><input type="text" id="teamStruct" value="1 Lead Technician + 3 Helper Techs" /></div>
                 </div>
-                <button type="submit" class="btn btn-sm">Add Field Team</button>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="submit" id="teamSubmitBtn" class="btn btn-sm">Add Field Team</button>
+                  <button type="button" id="teamCancelEditBtn" class="btn btn-outline btn-sm" style="display:none;" onclick="cancelEditTeam()">Cancel Edit</button>
+                </div>
               </form>
             </div>
 
