@@ -1,10 +1,10 @@
 // Lightweight Network-First Service Worker for M/S. Amarnath Solar PWA
-const CACHE_NAME = "amarnath-solar-v30-flat";
+const CACHE_NAME = "amarnath-solar-v31-flat";
 const PRECACHE_URLS = [
   "./index.html",
   "./style.css",
   "./animations.css",
-  "./logo.svg"
+  "./logo.png"
 ];
 
 self.addEventListener("install", event => {

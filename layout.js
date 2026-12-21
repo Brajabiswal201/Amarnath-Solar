@@ -75,7 +75,7 @@
         <header>
           <div class="nav-container">
             <a href="index.html" class="brand">
-              <img src="logo.svg" alt="${esc(s.companyName)} Logo" width="38" height="38" />
+              <img src="logo.png" alt="${esc(s.companyName)} Logo" width="38" height="38" />
               <div class="brand-text">
                 <strong>${esc(s.companyName)}</strong>
                 <small>${esc(s.tagline)}</small>

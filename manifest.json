@@ -1,7 +1,7 @@
 {
-  "name": "M/S. Amarnath Solar — Odisha Rooftop Solar EPC",
+  "name": "M/S. Amarnath Solar \u2014 Odisha Rooftop Solar EPC",
   "short_name": "Amarnath Solar",
-  "description": "Official app & portal for M/S. Amarnath Solar (Gandhichhak, Basta, Balasore, Odisha) — PM Surya Ghar Solar Calculator, Quotations, Status Tracker & Employees Corner.",
+  "description": "Official app & portal for M/S. Amarnath Solar (Gandhichhak, Basta, Balasore, Odisha) \u2014 PM Surya Ghar Solar Calculator, Quotations, Status Tracker & Employees Corner.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#ffffff",
@@ -9,9 +9,9 @@
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "logo.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "logo.png",
+      "sizes": "256x256",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]
