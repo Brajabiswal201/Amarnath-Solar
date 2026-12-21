@@ -1,2 +1,11 @@
-# Amarnath-Solar
-Amarnath solar website
+# Amarnath Solar
+
+Public website and internal operations portal for M/S. Amarnath Solar.
+
+## Project documentation
+
+- [Project map, current architecture, risks and improvement roadmap](docs/PROJECT_MAP.md)
+
+## Important
+
+Before production use with confidential employee or financial records, review the security and data-integrity actions in the project map. Do not commit passwords, API tokens or other secrets.
