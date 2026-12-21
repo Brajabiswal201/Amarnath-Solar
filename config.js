@@ -11,6 +11,9 @@ const KEYS = {
   TEAMS: "amarnath_solar_teams_v6",
   DUTY_ROSTER: "amarnath_solar_duty_roster_v24",
   HOME_BANNERS: "amarnath_solar_home_banners_v25",
+  CMS_CONFIG: "amarnath_solar_cms_v27",
+  SALARY_RATES: "amarnath_solar_salary_rates_v30",
+  TADA: "amarnath_solar_tada_v30",
   TESTIMONIALS: "amarnath_solar_testimonials_v6",
   GALLERY: "amarnath_solar_gallery_v6",
   SETTINGS: "amarnath_solar_settings_v6",
@@ -599,6 +602,7 @@ function syncAllTeamSelectsAndViews() {
       sel.value = prevVal;
     }
   });
+  if (typeof window.renderTadaTeamSelects === "function") window.renderTadaTeamSelects();
 }
 
 document.addEventListener("DOMContentLoaded", syncAllTeamSelectsAndViews);
@@ -686,6 +690,7 @@ window.addEventListener("amarnath:cloudSynced", syncAllTeamSelectsAndViews);
     tracking = false;
     const dx = e.changedTouches[0].clientX - sx;
     const dy = e.changedTouches[0].clientY - sy;
+    if (window.__AMARNATH_CMS__ && window.__AMARNATH_CMS__.animations && window.__AMARNATH_CMS__.animations.tabSwipe === false) return;
     if (Math.abs(dx) >= 58 && Math.abs(dx) > Math.abs(dy) * 1.45) {
       stepTab(dx < 0 ? 1 : -1);
     }

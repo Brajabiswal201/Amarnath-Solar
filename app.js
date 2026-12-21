@@ -804,23 +804,13 @@ function syncAllTeamSelectsAndViews() {
       </div>
     `).join("");
 
-    // Click to preview full-screen in Lightbox
+    // Tap any homepage banner/photo -> go directly to full Photo Gallery page
+    let hbTapX = 0, hbTapY = 0;
+    track.addEventListener("pointerdown", (e) => { hbTapX = e.clientX; hbTapY = e.clientY; }, { passive: true });
     track.onclick = (e) => {
-      const card = e.target.closest(".hb-card");
-      if (!card) return;
-      const item = banners[Number(card.dataset.hbIdx)];
-      if (!item) return;
-      const overlay = document.getElementById("lightboxOverlay");
-      const lbImg = document.getElementById("lbImg");
-      const lbTitle = document.getElementById("lbTitle");
-      const lbMeta = document.getElementById("lbMeta");
-      const lbDesc = document.getElementById("lbDesc");
-      if (overlay && lbImg) {
-        lbImg.src = item.image;
-        if (lbTitle) lbTitle.textContent = item.title || "M/S. Amarnath Solar";
-        if (lbMeta) lbMeta.textContent = item.badge || "Event & Photo Highlight";
-        if (lbDesc) lbDesc.textContent = item.subtitle || "";
-        overlay.classList.add("open");
+      if (Math.abs(e.clientX - hbTapX) > 12 || Math.abs(e.clientY - hbTapY) > 12) return;
+      if (e.target.closest(".hb-card")) {
+        window.location.href = "gallery.html";
       }
     };
 
@@ -860,11 +850,18 @@ function syncAllTeamSelectsAndViews() {
           const dt = Math.min(40, now - lastTs);
           lastTs = now;
           const halfW = track.scrollWidth / 2;
-          if (!isPointerDown && Date.now() > pausedUntil && halfW > viewport.clientWidth) {
-            // Left-to-right visual flow (cards glide smoothly left -> right)
-            viewport.scrollLeft -= (dt * 0.042);
-            if (viewport.scrollLeft <= 1) {
-              viewport.scrollLeft = halfW;
+          const cmsA = (window.__AMARNATH_CMS__ && window.__AMARNATH_CMS__.animations) || {};
+          const allowAuto = cmsA.bannerAutoScroll !== false;
+          const speedMap = { slow: 0.022, medium: 0.042, fast: 0.075 };
+          const spd = speedMap[cmsA.bannerSpeed] || 0.042;
+          const dir = cmsA.bannerDir || "ltr";
+          if (allowAuto && !isPointerDown && Date.now() > pausedUntil && halfW > viewport.clientWidth) {
+            if (dir === "rtl") {
+              viewport.scrollLeft += (dt * spd);
+              if (viewport.scrollLeft >= halfW) viewport.scrollLeft = 1;
+            } else {
+              viewport.scrollLeft -= (dt * spd);
+              if (viewport.scrollLeft <= 1) viewport.scrollLeft = halfW;
             }
           }
           rafId = requestAnimationFrame(tick);
@@ -881,4 +878,67 @@ function syncAllTeamSelectsAndViews() {
     renderHomeBanners();
   }
   window.addEventListener("amarnath:cloudSynced", renderHomeBanners);
+})();
+
+
+// ================= v26 UNIVERSAL CLICKABLE HOME ELEMENTS -> APPROPRIATE PAGES =================
+(function initHomeClickableRouting() {
+  if (!document.body || document.body.getAttribute("data-page") !== "home") return;
+
+  let downX = 0, downY = 0;
+  document.addEventListener("pointerdown", (e) => {
+    downX = e.clientX;
+    downY = e.clientY;
+  }, { passive: true });
+
+  document.addEventListener("click", (e) => {
+    // Ignore drags/swipes or direct clicks on links/buttons/inputs
+    if (window.__AMARNATH_CMS__ && window.__AMARNATH_CMS__.animations && window.__AMARNATH_CMS__.animations.clickableHomeCards === false) return;
+    if (Math.abs(e.clientX - downX) > 14 || Math.abs(e.clientY - downY) > 14) return;
+    if (e.target.closest("a, button, input, select, textarea, .lightbox-overlay")) return;
+
+    // 1. Any explicit data-go element (Hero stats, Growth strip pills, Solar animation, 6-Step cards)
+    const goEl = e.target.closest("[data-go]");
+    if (goEl) {
+      window.location.href = goEl.getAttribute("data-go");
+      return;
+    }
+
+    // 2. Whole Middle Swipeable Function Card (.fn-card) -> its tool page
+    const fnCard = e.target.closest(".fn-card");
+    if (fnCard) {
+      const link = fnCard.querySelector("a[href]");
+      if (link) {
+        window.location.href = link.getAttribute("href");
+        return;
+      }
+    }
+
+    // 3. Home Page Photo Gallery Highlights -> full gallery.html (instead of only lightbox)
+    const galCard = e.target.closest("#galleryGrid .gallery-card, #galleryGrid .card, #galleryGrid img");
+    if (galCard) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      window.location.href = "gallery.html";
+      return;
+    }
+
+    // 4. Home Page Featured Projects cards -> projects.html
+    if (e.target.closest("#projectsGrid .card, #projectsGrid .proj-card")) {
+      window.location.href = "projects.html";
+      return;
+    }
+
+    // 5. Home Page Testimonials cards -> projects.html
+    if (e.target.closest("#testimonialsGrid .card, #testimonialsGrid .test-card")) {
+      window.location.href = "projects.html";
+      return;
+    }
+
+    // 6. Home Page Active Field Teams & Circles pills -> employees.html
+    if (e.target.closest("#homeTeamsGrid .home-team-pill")) {
+      window.location.href = "employees.html";
+      return;
+    }
+  }, true); // Capture phase so Home Page gallery clicks route cleanly to gallery.html!
 })();

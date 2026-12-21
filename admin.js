@@ -402,13 +402,16 @@ document.addEventListener("DOMContentLoaded", () => {
       alert("Photo published to Gallery!");
     };
     if (fileInput && fileInput.files && fileInput.files[0]) {
-      if (fileInput.files[0].size > 1500000) {
-        alert("Please upload an image smaller than 1.5 MB (or paste an image URL).");
+      if (fileInput.files[0].size > 10000000) {
+        alert("Please upload an image smaller than 10 MB.");
         return;
       }
-      const reader = new FileReader();
-      reader.onload = () => savePhoto(reader.result);
-      reader.readAsDataURL(fileInput.files[0]);
+      compressImageFileToDataUrl(fileInput.files[0], 1280, 0.80, async (compressedDataUrl) => {
+        const up = typeof window.uploadMediaToCloud === "function"
+          ? await window.uploadMediaToCloud(compressedDataUrl, "gallery")
+          : { url: compressedDataUrl, storage: "local" };
+        savePhoto(up.url);
+      });
     } else {
       savePhoto(urlInput);
     }
@@ -735,7 +738,12 @@ document.addEventListener("DOMContentLoaded", () => {
       };
 
       if (fileInput && fileInput.files && fileInput.files[0]) {
-        compressImageFileToDataUrl(fileInput.files[0], 1100, 0.78, saveBanner);
+        compressImageFileToDataUrl(fileInput.files[0], 1100, 0.78, async (compressedDataUrl) => {
+          const up = typeof window.uploadMediaToCloud === "function"
+            ? await window.uploadMediaToCloud(compressedDataUrl, "banners")
+            : { url: compressedDataUrl, storage: "local" };
+          saveBanner(up.url);
+        });
       } else {
         saveBanner(urlVal);
       }

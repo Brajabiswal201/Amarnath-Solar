@@ -9,3 +9,11 @@ binding = "ASSETS"
 [[kv_namespaces]]
 binding = "AMARNATH_DB"
 id = "d5cb444d133843cb9b27d81fd952ce3b"
+
+# Cloudflare R2 Media Cloud (10 GB Free):
+# Step 1: Create bucket "amarnath-solar-media" in Cloudflare Dashboard -> R2
+# Step 2: Worker Settings -> Bindings -> Add R2 Bucket -> Variable name: AMARNATH_MEDIA
+# (Or uncomment the 3 lines below after creating the bucket)
+# [[r2_buckets]]
+# binding = "AMARNATH_MEDIA"
+# bucket_name = "amarnath-solar-media"

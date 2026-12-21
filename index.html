@@ -74,7 +74,8 @@
   <div id="siteHeader"></div>
 
   <!-- HERO SECTION -->
-  <section class="hero">
+  <main id="homeSectionsRoot">
+  <section class="hero" data-cms-sec="hero">
     <div class="hero-inner">
       <div>
         <span id="heroBadgeDisplay" class="hero-badge hero-anim hero-delay-1">GST Registered (21CPZPP9259L1ZS) • Gandhichhak, Basta, Balasore</span>
@@ -87,15 +88,15 @@
       </div>
 
       <div class="hero-stats hero-anim hero-delay-5">
-        <div class="stat-item">
+        <div class="stat-item clickable-el" data-go="services.html">
           <strong>Up to ₹78,000</strong>
           <span>Direct Bank Subsidy under PM Surya Ghar</span>
         </div>
-        <div class="stat-item">
+        <div class="stat-item clickable-el" data-go="about.html">
           <strong id="heroTeamsStat">250+ Workforce • 20 Teams</strong>
           <span>Grew from 10 workers (Sept 2025) to Odisha's fastest-growing EPC crew</span>
         </div>
-        <div class="stat-item">
+        <div class="stat-item clickable-el" data-go="contact.html">
           <strong id="heroPhoneDisplay">+91 63706 27825 / +91 94384 89664</strong>
           <span id="heroPhoneSubDisplay">Also call: +91 63709 59991 • +91 77358 69473</span>
         </div>
@@ -104,21 +105,21 @@
   </section>
 
   <!-- GROWTH & SCALE STRIP -->
-  <div class="growth-strip">
+  <div class="growth-strip" data-cms-sec="growth">
     <div class="growth-inner">
-      <div class="growth-pill">
+      <div class="growth-pill clickable-el" data-go="about.html">
         <strong id="statFounded">September 2025</strong>
         <span>Founded with 10 Workers</span>
       </div>
-      <div class="growth-pill">
+      <div class="growth-pill clickable-el" data-go="about.html">
         <strong id="statWorkforce">250+</strong>
         <span>Active Skilled Workforce</span>
       </div>
-      <div class="growth-pill">
+      <div class="growth-pill clickable-el" data-go="employees.html">
         <strong id="statTeams">20 Teams</strong>
         <span>1 Lead Tech + 3 Helpers Each</span>
       </div>
-      <div class="growth-pill">
+      <div class="growth-pill clickable-el" data-go="services.html">
         <strong>All 4 DISCOMs</strong>
         <span>TPNODL • TPCODL • TPWODL • TPSODL</span>
       </div>
@@ -126,7 +127,7 @@
   </div>
 
   <!-- HOMEPAGE ADMIN-ONLY AUTO-SCROLL PHOTO & EVENT BANNER SHOWCASE -->
-  <section class="home-banner-showcase" id="homeBannerShowcaseSection" style="display:none;" aria-label="Events & Photo Highlights">
+  <section class="home-banner-showcase" id="homeBannerShowcaseSection" data-cms-sec="banners" style="display:none;" aria-label="Events & Photo Highlights">
     <div class="home-banner-shell">
       <button type="button" class="hb-arrow hb-prev" id="hbPrevBtn" aria-label="Scroll Left">◀</button>
       <div class="home-banner-viewport" id="homeBannerViewport">
@@ -137,7 +138,7 @@
   </section>
 
   <!-- CENTERED SWIPEABLE ALL-FUNCTIONS HUB (MIDDLE OF HOME PAGE) -->
-  <section class="fn-deck-section" id="homeFunctionsHub">
+  <section class="fn-deck-section" id="homeFunctionsHub" data-cms-sec="tools">
     <div class="fn-deck-shell">
       <div class="section-title reveal reveal-up" style="margin-bottom:18px;">
         <span class="section-eyebrow">All-in-One Solar Platform</span>
@@ -162,12 +163,12 @@
   </section>
 
   <!-- LIVE SOLAR ENERGY FLOW ANIMATION ON HOME PAGE -->
-  <section class="container" id="homeSolarAnimation" style="padding-top:36px;padding-bottom:36px;">
+  <section class="container" id="homeSolarAnimation" data-cms-sec="animation" style="padding-top:36px;padding-bottom:36px;">
     <div class="section-title reveal reveal-up" style="margin-bottom:20px;">
       <span class="section-eyebrow">Live Rooftop Solar Working</span>
       <h2>How Your Rooftop Solar Powers Home & Credits Odisha Grid</h2>
     </div>
-    <div class="solar-stage in-view">
+    <div class="solar-stage in-view clickable-el" data-go="services.html" title="Explore Solar Services & Calculators">
       <div style="text-align:center;margin-bottom:14px;">
         <strong style="color:#fde68a;font-size:0.95rem;letter-spacing:0.5px;">LIVE SYSTEM FLOW: SUNLIGHT → PANELS → INVERTER → HOME & ODISHA GRID</strong>
       </div>
@@ -221,7 +222,7 @@
   </section>
 
   <!-- 6-STEP INSTALLATION PROCESS -->
-  <section class="alt-bg">
+  <section class="alt-bg" data-cms-sec="steps">
     <div class="container">
       <div class="section-title reveal reveal-up">
         <span class="section-eyebrow">End-to-End Turnkey EPC</span>
@@ -229,32 +230,32 @@
         <p>Zero subcontracting delays — handled completely in-house by our Basta Office, Survey Team, and 20 Field Teams.</p>
       </div>
       <div class="step-grid">
-        <div class="step-card reveal reveal-up stagger-1">
+        <div class="step-card reveal reveal-up stagger-1 clickable-el" data-go="contact.html">
           <div class="step-num">1</div>
           <h3 style="color:var(--primary);font-size:1.02rem;margin-bottom:6px;">Free Site Survey</h3>
           <p style="font-size:0.88rem;color:var(--muted);">Our dedicated Survey Team inspects your rooftop area, shadow profile, and electricity bill at zero cost.</p>
         </div>
-        <div class="step-card reveal reveal-up stagger-2">
+        <div class="step-card reveal reveal-up stagger-2 clickable-el" data-go="services.html#calc-tab">
           <div class="step-num">2</div>
           <h3 style="color:var(--primary);font-size:1.02rem;margin-bottom:6px;">3D Layout & GST Quote</h3>
           <p style="font-size:0.88rem;color:var(--muted);">Receive a transparent GST quotation (21CPZPP9259L1ZS) with subsidy breakdown and bank loan options.</p>
         </div>
-        <div class="step-card reveal reveal-up stagger-3">
+        <div class="step-card reveal reveal-up stagger-3 clickable-el" data-go="services.html">
           <div class="step-num">3</div>
           <h3 style="color:var(--primary);font-size:1.02rem;margin-bottom:6px;">DISCOM & Portal Filing</h3>
           <p style="font-size:0.88rem;color:var(--muted);">Our office coordinators complete PM Surya Ghar registration and TPNODL/TPCODL/TPWODL/TPSODL feasibility.</p>
         </div>
-        <div class="step-card reveal reveal-up stagger-1">
+        <div class="step-card reveal reveal-up stagger-1 clickable-el" data-go="projects.html">
           <div class="step-num">4</div>
           <h3 style="color:var(--primary);font-size:1.02rem;margin-bottom:6px;">Cyclone-Grade Installation</h3>
           <p style="font-size:0.88rem;color:var(--muted);">A 4-member Field Team (1 Lead Tech + 3 Helpers) installs HDG mounting, Tier-1 panels, ACDB/DCDB, and earthing.</p>
         </div>
-        <div class="step-card reveal reveal-up stagger-2">
+        <div class="step-card reveal reveal-up stagger-2 clickable-el" data-go="projects.html">
           <div class="step-num">5</div>
           <h3 style="color:var(--primary);font-size:1.02rem;margin-bottom:6px;">Bi-Directional Net Meter</h3>
           <p style="font-size:0.88rem;color:var(--muted);">Head of Technician verifies testing & safety, followed by DISCOM net-meter commissioning and app setup.</p>
         </div>
-        <div class="step-card reveal reveal-up stagger-3">
+        <div class="step-card reveal reveal-up stagger-3 clickable-el" data-go="services.html">
           <div class="step-num">6</div>
           <h3 style="color:var(--primary);font-size:1.02rem;margin-bottom:6px;">DBT Subsidy & 5-Yr AMC</h3>
           <p style="font-size:0.88rem;color:var(--muted);">Direct bank subsidy (up to ₹78,000) credited to your account, backed by our local Odisha AMC support team.</p>
@@ -264,7 +265,7 @@
   </section>
 
   <!-- FEATURED PROJECTS PREVIEW -->
-  <section class="container">
+  <section class="container" data-cms-sec="projects">
     <div class="section-title reveal reveal-up">
       <span class="section-eyebrow">Recent Work</span>
       <h2>Featured Solar Installations in Odisha</h2>
@@ -277,7 +278,7 @@
   </section>
 
   <!-- CUSTOMER TESTIMONIALS (Admin Managed) -->
-  <section class="alt-bg">
+  <section class="alt-bg" data-cms-sec="testimonials">
     <div class="container">
       <div class="section-title reveal reveal-up">
         <span class="section-eyebrow">Odisha Customer Trust</span>
@@ -288,7 +289,7 @@
   </section>
 
   <!-- PHOTO GALLERY PREVIEW -->
-  <section class="container">
+  <section class="container" data-cms-sec="gallery">
     <div class="section-title reveal reveal-up">
       <span class="section-eyebrow">Life & Work at M/S. Amarnath Solar</span>
       <h2>Photo Gallery Highlights</h2>
@@ -321,7 +322,7 @@
 
 
   <!-- LIVE ADMIN-EDITABLE FIELD TEAMS & CIRCLES ACROSS ODISHA -->
-  <section class="alt-bg" id="homeTeamsSection">
+  <section class="alt-bg" id="homeTeamsSection" data-cms-sec="teams">
     <div class="container">
       <div class="section-title">
         <span class="section-eyebrow">Odisha-Wide Active Field Network</span>
@@ -335,6 +336,8 @@
     </div>
   </section>
 
+  </main>
+
   <div id="siteFooter"></div>
 
   <script src="config.js"></script>
@@ -347,5 +350,6 @@
   <script src="v8-public.js"></script>
   <script src="v9-public.js"></script>
   <script src="v10-public.js"></script>
+  <script src="cms-engine.js"></script>
 </body>
 </html>

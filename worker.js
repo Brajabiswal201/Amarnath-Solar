@@ -1,4 +1,4 @@
-// ================= UNIFIED CLOUDFLARE WORKER: STATIC WEBSITE + /api/store KV SYNC =================
+// ================= UNIFIED CLOUDFLARE WORKER: STATIC WEBSITE + KV SYNC + R2 MEDIA CLOUD =================
 const ALLOWED_KEYS = new Set([
   "amarnath_solar_surveys_v6", "amarnath_solar_leads_v6", "amarnath_solar_careers_v6",
   "amarnath_solar_staff_req_v6", "amarnath_solar_projects_v6", "amarnath_solar_updates_v6",
@@ -11,7 +11,9 @@ const ALLOWED_KEYS = new Set([
   "amarnath_solar_payroll_adv_v8", "amarnath_solar_dispatch_v9", "amarnath_solar_qc_reports_v9",
   "amarnath_solar_discom_pipe_v9", "amarnath_solar_tool_issues_v9", "amarnath_solar_commissions_v9",
   "amarnath_solar_suppliers_v10", "amarnath_solar_overtime_v10", "amarnath_solar_pending_reviews_v10",
-  "amarnath_solar_role_creds_v10", "amarnath_solar_audit_log_v10", "amarnath_solar_duty_roster_v24", "amarnath_solar_home_banners_v25"
+  "amarnath_solar_role_creds_v10", "amarnath_solar_audit_log_v10",
+  "amarnath_solar_duty_roster_v24", "amarnath_solar_home_banners_v25", "amarnath_solar_cms_v27",
+  "amarnath_solar_salary_rates_v30", "amarnath_solar_tada_v30"
 ]);
 
 function jsonRes(obj, status = 200) {
@@ -24,10 +26,98 @@ function jsonRes(obj, status = 200) {
   });
 }
 
+function base64ToUint8Array(base64) {
+  const binStr = atob(base64);
+  const len = binStr.length;
+  const bytes = new Uint8Array(len);
+  for (let i = 0; i < len; i++) {
+    bytes[i] = binStr.charCodeAt(i);
+  }
+  return bytes;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
+    // 1. CLOUDFLARE R2 MEDIA CLOUD STATUS
+    if (url.pathname === "/api/media/status" && request.method === "GET") {
+      const r2 = env && env.AMARNATH_MEDIA;
+      return jsonRes({
+        ok: true,
+        r2Connected: Boolean(r2),
+        bucketBinding: "AMARNATH_MEDIA"
+      });
+    }
+
+    // 2. CLOUDFLARE R2 MEDIA UPLOAD (POST /api/media/upload)
+    if (url.pathname === "/api/media/upload" && request.method === "POST") {
+      const r2 = env && env.AMARNATH_MEDIA;
+      if (!r2) {
+        return jsonRes({
+          ok: false,
+          fallback: true,
+          message: "R2 bucket binding AMARNATH_MEDIA not configured yet."
+        }, 200);
+      }
+      try {
+        const body = await request.json();
+        const dataUrl = String(body && body.dataUrl ? body.dataUrl : "");
+        const match = dataUrl.match(/^data:(image\/(?:jpeg|jpg|png|webp|gif));base64,(.+)$/i);
+        if (!match) {
+          return jsonRes({ ok: false, error: "Invalid image data" }, 400);
+        }
+        const mime = match[1].toLowerCase() === "image/jpg" ? "image/jpeg" : match[1].toLowerCase();
+        const extMap = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/gif": "gif" };
+        const ext = extMap[mime] || "jpg";
+        const folder = String(body.folder || "gallery").replace(/[^a-z0-9_-]/gi, "").slice(0, 24) || "gallery";
+        const rand = Math.random().toString(36).slice(2, 8);
+        const key = `${folder}/${Date.now()}-${rand}.${ext}`;
+        const bytes = base64ToUint8Array(match[2]);
+        if (bytes.byteLength > 8 * 1024 * 1024) {
+          return jsonRes({ ok: false, error: "Image exceeds 8 MB limit" }, 413);
+        }
+        await r2.put(key, bytes, {
+          httpMetadata: {
+            contentType: mime,
+            cacheControl: "public, max-age=31536000, immutable"
+          }
+        });
+        return jsonRes({
+          ok: true,
+          storage: "cloudflare-r2",
+          key,
+          url: `/media/${key}`,
+          bytes: bytes.byteLength
+        });
+      } catch (err) {
+        return jsonRes({ ok: false, fallback: true, error: String(err && err.message ? err.message : err) }, 200);
+      }
+    }
+
+    // 3. SERVE STORED R2 MEDIA FILES (GET /media/<key>)
+    if (url.pathname.startsWith("/media/") && request.method === "GET") {
+      const r2 = env && env.AMARNATH_MEDIA;
+      if (!r2) {
+        return new Response("R2 Media Storage Not Bound", { status: 404 });
+      }
+      const key = decodeURIComponent(url.pathname.slice("/media/".length));
+      if (!key || key.includes("..")) {
+        return new Response("Invalid media path", { status: 400 });
+      }
+      const obj = await r2.get(key);
+      if (!obj) {
+        return new Response("Media Not Found", { status: 404 });
+      }
+      const headers = new Headers();
+      obj.writeHttpMetadata(headers);
+      if (!headers.get("Content-Type")) headers.set("Content-Type", "image/jpeg");
+      headers.set("Cache-Control", "public, max-age=31536000, immutable");
+      headers.set("ETag", obj.httpEtag);
+      return new Response(obj.body, { headers });
+    }
+
+    // 4. CLOUDFLARE KV STORE API (/api/store)
     if (url.pathname === "/api/store") {
       const db = env && env.AMARNATH_DB;
       if (!db) {

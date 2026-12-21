@@ -201,3 +201,43 @@
   window.pullFromCloudflare = pullFromCloudflare;
   window.pushAllLocalToCloudflare = pushAllLocalToCloudflare;
 })();
+
+
+// ================= v30 CLOUDFLARE R2 EXTERNAL MEDIA CLOUD UPLOADER =================
+window.uploadMediaToCloud = async function (dataUrl, folder = "gallery") {
+  if (!dataUrl || typeof dataUrl !== "string" || !dataUrl.startsWith("data:image/")) {
+    return { url: dataUrl, storage: "direct" };
+  }
+  try {
+    const res = await fetch("/api/media/upload", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ dataUrl, folder })
+    });
+    if (res.ok) {
+      const json = await res.json();
+      if (json && json.ok && json.url) {
+        return { url: json.url, storage: "cloudflare-r2", key: json.key };
+      }
+    }
+  } catch (_) {}
+  return { url: dataUrl, storage: "kv-fallback" };
+};
+
+window.checkR2MediaStatus = async function () {
+  const badge = document.getElementById("r2MediaStatusBadge");
+  if (!badge) return;
+  try {
+    const res = await fetch("/api/media/status");
+    const json = res.ok ? await res.json() : null;
+    if (json && json.r2Connected) {
+      badge.innerHTML = '<span style="display:inline-flex;align-items:center;gap:6px;background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;padding:5px 12px;border-radius:999px;font-size:0.78rem;font-weight:700;">☁️ Cloudflare R2 Media Cloud: Active (10 GB Free — Photos auto-stored in R2)</span>';
+    } else {
+      badge.innerHTML = '<span style="display:inline-flex;align-items:center;gap:6px;background:#fffbeb;color:#92400e;border:1px solid #fde68a;padding:5px 12px;border-radius:999px;font-size:0.78rem;font-weight:700;">☁️ Cloudflare R2 Ready: Bind R2 bucket <code>AMARNATH_MEDIA</code> in Cloudflare Worker Settings to store photos in R2 (currently safe auto-compressed fallback)</span>';
+    }
+  } catch (_) {}
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+  if (document.getElementById("r2MediaStatusBadge")) window.checkR2MediaStatus();
+});
