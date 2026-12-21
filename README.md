@@ -5,6 +5,7 @@ Public website and internal operations portal for M/S. Amarnath Solar.
 ## Project documentation
 
 - [Project map, current architecture, risks and improvement roadmap](docs/PROJECT_MAP.md)
+- [Phase 0 security runbook and role permissions](docs/SECURITY_PHASE0.md)
 
 ## Important
 
