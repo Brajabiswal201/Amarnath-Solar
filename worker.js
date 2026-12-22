@@ -1,19 +1,13 @@
+import { getActiveCompanyIdentity } from "./auth.js";
+
 // ================= UNIFIED CLOUDFLARE WORKER: STATIC WEBSITE + KV SYNC + R2 MEDIA CLOUD =================
-const ALLOWED_KEYS = new Set([
-  "amarnath_solar_surveys_v6", "amarnath_solar_leads_v6", "amarnath_solar_careers_v6",
-  "amarnath_solar_staff_req_v6", "amarnath_solar_projects_v6", "amarnath_solar_updates_v6",
-  "amarnath_solar_hr_notices_v6", "amarnath_solar_stars_v6", "amarnath_solar_teams_v6",
-  "amarnath_solar_testimonials_v6", "amarnath_solar_gallery_v6", "amarnath_solar_settings_v6",
-  "amarnath_solar_admin_pass_v6", "amarnath_solar_workers_v7", "amarnath_solar_attendance_v7",
-  "amarnath_solar_attendant_creds_v7", "amarnath_solar_trackers_v7", "amarnath_solar_videos_v7",
-  "amarnath_solar_referrals_v7", "amarnath_solar_tickets_v7", "amarnath_solar_inventory_v8",
-  "amarnath_solar_expenses_v8", "amarnath_solar_site_surveys_v8", "amarnath_solar_ledger_v8",
-  "amarnath_solar_payroll_adv_v8", "amarnath_solar_dispatch_v9", "amarnath_solar_qc_reports_v9",
-  "amarnath_solar_discom_pipe_v9", "amarnath_solar_tool_issues_v9", "amarnath_solar_commissions_v9",
-  "amarnath_solar_suppliers_v10", "amarnath_solar_overtime_v10", "amarnath_solar_pending_reviews_v10",
-  "amarnath_solar_role_creds_v10", "amarnath_solar_audit_log_v10",
-  "amarnath_solar_duty_roster_v24", "amarnath_solar_home_banners_v25", "amarnath_solar_cms_v27",
-  "amarnath_solar_salary_rates_v30", "amarnath_solar_tada_v30"
+const PUBLIC_KEYS = new Set([
+  "amarnath_solar_projects_v6", "amarnath_solar_updates_v6",
+  "amarnath_solar_hr_notices_v6", "amarnath_solar_stars_v6",
+  "amarnath_solar_teams_v6", "amarnath_solar_testimonials_v6",
+  "amarnath_solar_gallery_v6", "amarnath_solar_settings_v6",
+  "amarnath_solar_videos_v7", "amarnath_solar_referrals_v7",
+  "amarnath_solar_home_banners_v25", "amarnath_solar_cms_v27"
 ]);
 
 function jsonRes(obj, status = 200) {
@@ -39,6 +33,12 @@ function base64ToUint8Array(base64) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    // Media management is disabled on the public hostname until authenticated
+    // company permissions are wired to these routes.
+    if (url.pathname === "/api/media/status" || url.pathname === "/api/media/upload") {
+      return jsonRes({ ok: false, error: "Media management requires an authenticated company session." }, 403);
+    }
 
     // 1. CLOUDFLARE R2 MEDIA CLOUD STATUS
     if (url.pathname === "/api/media/status" && request.method === "GET") {
@@ -117,6 +117,16 @@ export default {
       return new Response(obj.body, { headers });
     }
 
+    // 4. PRIVATE API: authenticated company session only (data routes added after caller migration).
+    if (url.pathname.startsWith("/api/private/")) {
+      const identity = await getActiveCompanyIdentity(request, env);
+      if (!identity.ok) return jsonRes({ ok: false, error: identity.error }, identity.status);
+      if (url.pathname === "/api/private/session" && request.method === "GET") {
+        return jsonRes({ ok: true, user: identity.user });
+      }
+      return jsonRes({ ok: false, error: "Private endpoint not available." }, 404);
+    }
+
     // 4. CLOUDFLARE KV STORE API (/api/store)
     if (url.pathname === "/api/store") {
       const db = env && env.AMARNATH_DB;
@@ -127,7 +137,7 @@ export default {
       try {
         if (request.method === "GET") {
           const data = {};
-          const keysArr = Array.from(ALLOWED_KEYS);
+          const keysArr = Array.from(PUBLIC_KEYS);
           const vals = await Promise.all(keysArr.map(k => db.get(k)));
           keysArr.forEach((k, idx) => {
             if (vals[idx] !== null && vals[idx] !== undefined) {
@@ -140,7 +150,7 @@ export default {
         if (request.method === "POST") {
           const body = await request.json();
           const key = body && body.key;
-          if (!key || !ALLOWED_KEYS.has(key)) {
+          if (!key || !PUBLIC_KEYS.has(key)) {
             return jsonRes({ ok: false, error: "Invalid key" }, 400);
           }
           const valStr = typeof body.value === "string" ? body.value : JSON.stringify(body.value);
@@ -153,7 +163,7 @@ export default {
           const entries = body && body.entries && typeof body.entries === "object" ? body.entries : {};
           let count = 0;
           for (const [k, v] of Object.entries(entries)) {
-            if (ALLOWED_KEYS.has(k) && v !== undefined) {
+            if (PUBLIC_KEYS.has(k) && v !== undefined) {
               await db.put(k, typeof v === "string" ? v : JSON.stringify(v));
               count++;
             }
