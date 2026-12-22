@@ -33,7 +33,7 @@ async function getJwks(teamDomain) {
 }
 
 export async function getActiveCompanyIdentity(request, env) {
-  const teamDomain = String(env.ACCESS_TEAM_DOMAIN || "").trim().replace(/^https?:\\/\\//, "").replace(/\\/$/, "");
+  const teamDomain = String(env.ACCESS_TEAM_DOMAIN || "").trim().replace("https://", "").replace("http://", "").replace(/\/+$/, "");
   const audience = String(env.ACCESS_AUD || "").trim();
   if (!teamDomain || !audience || !env.AMARNATH_DB) {
     return { ok: false, status: 503, error: "Private authentication is not configured." };
