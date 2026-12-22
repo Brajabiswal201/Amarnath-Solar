@@ -1,3 +1,5 @@
+import { getActiveCompanyIdentity } from "./auth.js";
+
 // ================= UNIFIED CLOUDFLARE WORKER: STATIC WEBSITE + KV SYNC + R2 MEDIA CLOUD =================
 const ALLOWED_KEYS = new Set([
   "amarnath_solar_surveys_v6", "amarnath_solar_leads_v6", "amarnath_solar_careers_v6",
@@ -115,6 +117,16 @@ export default {
       headers.set("Cache-Control", "public, max-age=31536000, immutable");
       headers.set("ETag", obj.httpEtag);
       return new Response(obj.body, { headers });
+    }
+
+    // 4. PRIVATE API: authenticated company session only (data routes added after caller migration).
+    if (url.pathname.startsWith("/api/private/")) {
+      const identity = await getActiveCompanyIdentity(request, env);
+      if (!identity.ok) return jsonRes({ ok: false, error: identity.error }, identity.status);
+      if (url.pathname === "/api/private/session" && request.method === "GET") {
+        return jsonRes({ ok: true, user: identity.user });
+      }
+      return jsonRes({ ok: false, error: "Private endpoint not available." }, 404);
     }
 
     // 4. CLOUDFLARE KV STORE API (/api/store)
