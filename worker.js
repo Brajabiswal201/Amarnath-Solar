@@ -34,6 +34,12 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
+    // Media management is disabled on the public hostname until authenticated
+    // company permissions are wired to these routes.
+    if (url.pathname === "/api/media/status" || url.pathname === "/api/media/upload") {
+      return jsonRes({ ok: false, error: "Media management requires an authenticated company session." }, 403);
+    }
+
     // 1. CLOUDFLARE R2 MEDIA CLOUD STATUS
     if (url.pathname === "/api/media/status" && request.method === "GET") {
       const r2 = env && env.AMARNATH_MEDIA;
