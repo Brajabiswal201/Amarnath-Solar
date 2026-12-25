@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#073b2d"/><stop offset=".58" stop-color="#08734f"/><stop offset="1" stop-color="#0b4939"/></linearGradient>
+ <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe56b"/><stop offset="1" stop-color="#f59e0b"/></linearGradient>
+ <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#174d8b"/><stop offset="1" stop-color="#092c55"/></linearGradient>
+ <filter id="shadow"><feGaussianBlur stdDeviation="10"/></filter>
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<circle cx="1035" cy="160" r="105" fill="#ffdb58" opacity=".22"/>
+<circle cx="1035" cy="160" r="70" fill="url(#sun)"/>
+<path d="M0 490 Q260 420 510 500 T1200 450 V630 H0Z" fill="#063629" opacity=".65"/>
+<!-- rooftop and solar array -->
+<path d="M570 360 L925 170 L1200 300 V510 H570Z" fill="#e9eee8"/>
+<path d="M545 355 L930 145 L1200 270" fill="none" stroke="#d5ddd7" stroke-width="28" stroke-linejoin="round"/>
+<path d="M650 310 L932 164 L1157 275 L875 424Z" fill="url(#panel)" stroke="#b7d5e8" stroke-width="7"/>
+<g stroke="#a8c8df" stroke-width="4" opacity=".9">
+ <path d="M744 262 L968 372 M838 213 L1062 323 M930 165 L1154 275"/>
+ <path d="M724 271 L1005 125 M800 309 L1081 163 M876 347 L1157 201"/>
+</g>
+<path d="M570 360 L570 520 L1200 520 V300 L1157 275 L875 424Z" fill="#f7f8f4"/>
+<rect x="800" y="430" width="120" height="90" fill="#c4d1cb"/><rect x="820" y="448" width="35" height="72" fill="#55766c"/><rect x="865" y="448" width="35" height="72" fill="#55766c"/>
+<!-- logo area -->
+<rect x="48" y="42" width="92" height="92" rx="22" fill="#fff"/>
+<circle cx="94" cy="82" r="19" fill="#f59e0b"/>
+<path d="M55 105 L94 88 L132 105 L124 117 H63Z" fill="#174d8b"/>
+<g stroke="#fff" stroke-width="2"><path d="M73 102 L80 116 M94 94 V117 M114 102 L108 116 M63 109 H125"/></g>
+<text x="165" y="91" font-family="Arial,sans-serif" font-size="54" font-weight="700" fill="#fff">M/S. Amarnath Solar</text>
+<text x="168" y="130" font-family="Arial,sans-serif" font-size="25" font-weight="600" fill="#d4eee1">Odisha Rooftop Solar EPC &amp; PM Surya Ghar Partner</text>
+<path d="M52 176 H590" stroke="#facc15" stroke-width="6" stroke-linecap="round"/>
+<text x="55" y="255" font-family="Arial,sans-serif" font-size="58" font-weight="700" fill="#fff">Powering Odisha</text>
+<text x="55" y="322" font-family="Arial,sans-serif" font-size="58" font-weight="700" fill="#fff">Homes &amp; Industries</text>
+<text x="55" y="389" font-family="Arial,sans-serif" font-size="58" font-weight="700" fill="#ffdc28">with Rooftop Solar</text>
+<g font-family="Arial,sans-serif" font-weight="700">
+ <rect x="55" y="425" width="220" height="94" rx="16" fill="#fff"/><text x="165" y="462" font-size="22" text-anchor="middle" fill="#087345">UP TO ₹78,000</text><text x="165" y="492" font-size="21" text-anchor="middle" fill="#173d30">SUBSIDY*</text>
+ <rect x="290" y="425" width="220" height="94" rx="16" fill="#fff"/><text x="400" y="462" font-size="22" text-anchor="middle" fill="#087345">END-TO-END</text><text x="400" y="492" font-size="21" text-anchor="middle" fill="#173d30">EPC SERVICE</text>
+</g>
+<rect x="55" y="535" width="1090" height="2" fill="#facc15" opacity=".9"/>
+<text x="55" y="580" font-family="Arial,sans-serif" font-size="23" font-weight="600" fill="#fff">Gandhichhak, Basta, Balasore, Odisha</text>
+<text x="620" y="580" font-family="Arial,sans-serif" font-size="23" font-weight="600" fill="#fff">+91 63706 27825  |  amarnathsolar.in</text>
+<text x="55" y="612" font-family="Arial,sans-serif" font-size="12" fill="#c7e3d5">*Subsidy subject to applicable scheme eligibility and approval.</text>
+</svg>
