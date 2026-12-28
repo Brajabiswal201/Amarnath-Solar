@@ -9,7 +9,7 @@ function refreshAdminV9() {
   renderAdminCommissions();
 }
 
-// 1. CEO EXECUTIVE KPI & REVENUE DASHBOARD (FOR MR. ARUP PRADHAN)
+// 1. CEO EXECUTIVE KPI & REVENUE DASHBOARD (FOR MR. ARUPANANDA PRADHAN)
 function renderCeoDashboard() {
   const el = document.getElementById("ceoDashboardContent");
   if (!el) return;
