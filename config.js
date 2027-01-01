@@ -410,7 +410,14 @@ function getSettings() {
     : DEFAULT_SETTINGS.phones;
   const amcPlans = { ...DEFAULT_SETTINGS.amcPlans, ...(saved.amcPlans || {}) };
   const prices = { ...DEFAULT_SETTINGS.prices, ...(saved.prices || {}) };
-  return { ...DEFAULT_SETTINGS, ...saved, phones, amcPlans, prices };
+  const merged = { ...DEFAULT_SETTINGS, ...saved, phones, amcPlans, prices };
+
+  // Company-wide CEO name correction: migrate any previously saved value.
+  if (/^\s*(Mr\.?\s*)?Arup(?:ananda)?\s+Pradhan\s*$/i.test(String(merged.ceoName || ""))) {
+    merged.ceoName = "Mr. Arupananda Pradhan";
+    try { setStore(KEYS.SETTINGS, merged); } catch (_) {}
+  }
+  return merged;
 }
 
 function getAttendantCreds() {
