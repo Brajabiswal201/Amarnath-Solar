@@ -1106,7 +1106,7 @@ function renderAdminWebsiteManager() {
         <div class="grid-2">
           ${cmsTxt("advHeroBadge", "Hero Top Badge Override", adv.heroBadgeText, "GST Registered • Gandhichhak, Basta, Balasore")}
           ${cmsTxt("advHeroHeadline", "Hero Main Headline Override", adv.heroHeadlineOverride, "Powering Odisha Homes & Industries...")}
-          ${cmsTxt("advHeroSub", "Hero Subtitle Paragraph Override", adv.heroSubOverride, "Led by CEO Mr. Arup Pradhan...")}
+          ${cmsTxt("advHeroSub", "Hero Subtitle Paragraph Override", adv.heroSubOverride, "Led by CEO Mr. Arupananda Pradhan...")}
           ${cmsTxt("advHeroStat1", "Hero Stat #1 Headline Override", adv.heroStat1, "Up to ₹78,000")}
           ${cmsTxt("advHeroStat2", "Hero Stat #2 Headline Override", adv.heroStat2, "250+ Workforce")}
         </div>
