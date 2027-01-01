@@ -583,7 +583,7 @@ document.addEventListener("DOMContentLoaded", () => {
       ...prev,
       companyName: document.getElementById("setCompanyName").value.trim() || "M/S. Amarnath Solar",
       tagline: document.getElementById("setTagline").value.trim(),
-      ceoName: document.getElementById("setCeoName").value.trim() || "Mr. Arupananda Pradhan",
+      ceoName: document.getElementById("setCeoName").value.trim() || "Mr. Arup Pradhan",
       workforceCount: document.getElementById("setWorkforce").value.trim() || "250+",
       fieldTeamsCount: document.getElementById("setFieldTeamsCount").value.trim() || "20",
       announcement: document.getElementById("setAnnouncement").value.trim(),

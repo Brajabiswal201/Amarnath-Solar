@@ -35,8 +35,8 @@ const DEFAULT_SETTINGS = {
   announcement: "☀️ PM Surya Ghar Muft Bijli Yojana: Up to ₹78,000 Direct Bank Subsidy across Odisha • Gandhichhak, Basta, Balasore Head Office",
   heroBadge: "GST Registered (21CPZPP9259L1ZS) • Gandhichhak, Basta, Balasore",
   heroTitle: "Powering Odisha Homes & Industries with Reliable Rooftop Solar",
-  heroSubtitle: "Led by CEO Mr. Arupananda Pradhan, M/S. Amarnath Solar delivers turnkey residential, commercial, and industrial solar plants with complete TPNODL, TPCODL, TPWODL & TPSODL net metering and PM Surya Ghar subsidy processing.",
-  ceoName: "Mr. Arupananda Pradhan",
+  heroSubtitle: "Led by CEO Mr. Arup Pradhan, M/S. Amarnath Solar delivers turnkey residential, commercial, and industrial solar plants with complete TPNODL, TPCODL, TPWODL & TPSODL net metering and PM Surya Ghar subsidy processing.",
+  ceoName: "Mr. Arup Pradhan",
   firmSubtitle: "M/S. Amarnath Solar • Founded September 2025",
   ceoMessage: "When we began in September 2025 with 10 committed workers in Basta, Balasore, our promise was simple: never compromise on mounting strength, electrical safety, or customer transparency. Today, with ~250 dedicated team members and 20 active field squads across Odisha, every rooftop we commission carries our personal guarantee of 25-year performance and timely local service.",
   foundedDate: "September 2025",
@@ -268,7 +268,7 @@ const DEFAULT_UPDATES = [
     tag: "Company Milestone",
     date: "Dec 2026",
     title: "250+ Workforce & 20 Active Field Execution Teams from Basta, Balasore",
-    desc: "Founded in September 2025 with 10 workers under CEO Mr. Arupananda Pradhan, M/S. Amarnath Solar now deploys 20 field teams and a dedicated Survey Wing."
+    desc: "Founded in September 2025 with 10 workers under CEO Mr. Arup Pradhan, M/S. Amarnath Solar now deploys 20 field teams and a dedicated Survey Wing."
   },
   {
     id: 3,
@@ -410,14 +410,7 @@ function getSettings() {
     : DEFAULT_SETTINGS.phones;
   const amcPlans = { ...DEFAULT_SETTINGS.amcPlans, ...(saved.amcPlans || {}) };
   const prices = { ...DEFAULT_SETTINGS.prices, ...(saved.prices || {}) };
-  const merged = { ...DEFAULT_SETTINGS, ...saved, phones, amcPlans, prices };
-
-  // Company-wide CEO name correction: migrate any previously saved value.
-  if (/^\s*(Mr\.?\s*)?Arup(?:ananda)?\s+Pradhan\s*$/i.test(String(merged.ceoName || ""))) {
-    merged.ceoName = "Mr. Arupananda Pradhan";
-    try { setStore(KEYS.SETTINGS, merged); } catch (_) {}
-  }
-  return merged;
+  return { ...DEFAULT_SETTINGS, ...saved, phones, amcPlans, prices };
 }
 
 function getAttendantCreds() {
